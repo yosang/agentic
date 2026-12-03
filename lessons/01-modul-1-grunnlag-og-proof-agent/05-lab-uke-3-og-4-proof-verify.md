@@ -71,10 +71,10 @@ const configPath = process.argv[3];
  * @returns {string}
  */
 function runGit(args) {
-  return execFileSync("git", args, {
-    cwd: path.resolve(targetRepo),
-    encoding: "utf8",
-  }).trim();
+    return execFileSync("git", args, {
+        cwd: path.resolve(targetRepo),
+        encoding: "utf8",
+    }).trim();
 }
 
 /**
@@ -86,8 +86,8 @@ const changedFiles = changedRaw ? changedRaw.split(/\r?\n/) : [];
 const diffText = runGit(["diff"]);
 
 if (changedFiles.length === 0) {
-  console.log("Ingen ucommitede endringer funnet i arbeidsmappen.");
-  process.exit(0);
+    console.log("Ingen ucommitede endringer funnet i arbeidsmappen.");
+    process.exit(0);
 }
 
 /**
@@ -95,22 +95,22 @@ if (changedFiles.length === 0) {
  * Load the project's rules from the JSON file (or use basic defaults if none was passed)
  */
 let config = {
-  project: path.basename(path.resolve(targetRepo)),
-  thresholds: { minFilesChanged: 3, alwaysVerify: [] },
-  rules: [],
+    project: path.basename(path.resolve(targetRepo)),
+    thresholds: { minFilesChanged: 3, alwaysVerify: [] },
+    rules: [],
 };
 
 if (configPath && fs.existsSync(configPath)) {
-  config = JSON.parse(fs.readFileSync(configPath, "utf8"));
+    config = JSON.parse(fs.readFileSync(configPath, "utf8"));
 }
 
 // Mark review as required if enough files changed, or if any important file (like server.js) was touched
 const sensitiveHits = changedFiles.filter((file) =>
-  config.thresholds.alwaysVerify.some((pattern) => file.includes(pattern))
+    config.thresholds.alwaysVerify.some((pattern) => file.includes(pattern))
 );
 
 const shouldVerify =
-  changedFiles.length >= config.thresholds.minFilesChanged || sensitiveHits.length > 0;
+    changedFiles.length >= config.thresholds.minFilesChanged || sensitiveHits.length > 0;
 
 /**
  * Last stage (Output)
@@ -127,16 +127,16 @@ console.log("");
 console.log("## Endrede filer");
 
 for (const file of changedFiles) {
-  console.log(`- ${file}`);
+    console.log(`- ${file}`);
 }
 
 if (config.rules.length > 0) {
-  console.log("");
-  console.log("## Regler som skal sjekkes");
+    console.log("");
+    console.log("## Regler som skal sjekkes");
 
-  for (const rule of config.rules) {
-    console.log(`- ${rule}`);
-  }
+    for (const rule of config.rules) {
+        console.log(`- ${rule}`);
+    }
 }
 
 console.log("");

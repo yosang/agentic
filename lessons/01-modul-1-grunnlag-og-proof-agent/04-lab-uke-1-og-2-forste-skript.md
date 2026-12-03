@@ -88,28 +88,28 @@ const IGNORED_DIRS = new Set(["node_modules", ".git", ".next"]);
  * @returns {string[]} Array of file paths to check
  */
 function collectFiles(targetPath) {
-  const stat = fs.statSync(targetPath);
+    const stat = fs.statSync(targetPath);
 
-  if (stat.isFile()) {
-    return [targetPath];
-  }
-
-  const results = [];
-
-  for (const entry of fs.readdirSync(targetPath, { withFileTypes: true })) {
-    if (IGNORED_DIRS.has(entry.name)) continue;
-
-    const fullPath = path.join(targetPath, entry.name);
-
-    // Recurse into subfolders so nested files are included regardless of depth
-    if (entry.isDirectory()) {
-      results.push(...collectFiles(fullPath));
-    } else if (ALLOWED_EXTENSIONS.has(path.extname(entry.name))) {
-      results.push(fullPath);
+    if (stat.isFile()) {
+        return [targetPath];
     }
-  }
 
-  return results;
+    const results = [];
+
+    for (const entry of fs.readdirSync(targetPath, { withFileTypes: true })) {
+        if (IGNORED_DIRS.has(entry.name)) continue;
+
+        const fullPath = path.join(targetPath, entry.name);
+
+        // Recurse into subfolders so nested files are included regardless of depth
+        if (entry.isDirectory()) {
+            results.push(...collectFiles(fullPath));
+        } else if (ALLOWED_EXTENSIONS.has(path.extname(entry.name))) {
+            results.push(fullPath);
+        }
+    }
+
+    return results;
 }
 
 /**
@@ -118,43 +118,43 @@ function collectFiles(targetPath) {
  * @returns {Array<{ filePath: string, lineNumber: number, rule: string, text: string }>}
  */
 function checkFile(filePath) {
-  // Handle both Windows (CRLF) and Mac/Linux (LF) line endings
-  const lines = fs.readFileSync(filePath, "utf8").split(/\r?\n/);
-  const findings = [];
+    // Handle both Windows (CRLF) and Mac/Linux (LF) line endings
+    const lines = fs.readFileSync(filePath, "utf8").split(/\r?\n/);
+    const findings = [];
 
-  let inCodeBlock = false;
+    let inCodeBlock = false;
 
-  lines.forEach((line, index) => {
-    const lineNumber = index + 1;
+    lines.forEach((line, index) => {
+        const lineNumber = index + 1;
 
-    // Skip fenced code blocks in Markdown so real code examples are not flagged
-    if (line.trim().startsWith("```")) {
-      inCodeBlock = !inCodeBlock;
-      return;
-    }
+        // Skip fenced code blocks in Markdown so real code examples are not flagged
+        if (line.trim().startsWith("```")) {
+            inCodeBlock = !inCodeBlock;
+            return;
+        }
 
-    if (inCodeBlock) return;
+        if (inCodeBlock) return;
 
-    // Flag em dash (—) and en dash (–), not regular hyphens (-)
-    if (line.includes("—") || line.includes("–")) {
-      findings.push({ filePath, lineNumber, rule: "Inneholder tankestrek", text: line.trim() });
-    }
+        // Flag em dash (—) and en dash (–), not regular hyphens (-)
+        if (line.includes("—") || line.includes("–")) {
+            findings.push({ filePath, lineNumber, rule: "Inneholder tankestrek", text: line.trim() });
+        }
 
-    // Flag middot (·), not regular periods (.)
-    if (line.includes("·")) {
-      findings.push({ filePath, lineNumber, rule: "Inneholder midtpunkt", text: line.trim() });
-    }
+        // Flag middot (·), not regular periods (.)
+        if (line.includes("·")) {
+            findings.push({ filePath, lineNumber, rule: "Inneholder midtpunkt", text: line.trim() });
+        }
 
-    // Match colons inside Markdown (# Heading:) or HTML (<h1>Heading:</h1>) headings
-    const isMarkdownHeading = /^#{1,6}\s+.*:/.test(line);
-    const isHtmlHeading = /<h[1-6][^>]*>[^<]*:[^<]*<\/h[1-6]>/i.test(line);
+        // Match colons inside Markdown (# Heading:) or HTML (<h1>Heading:</h1>) headings
+        const isMarkdownHeading = /^#{1,6}\s+.*:/.test(line);
+        const isHtmlHeading = /<h[1-6][^>]*>[^<]*:[^<]*<\/h[1-6]>/i.test(line);
 
-    if (isMarkdownHeading || isHtmlHeading) {
-      findings.push({ filePath, lineNumber, rule: "Kolon i overskrift", text: line.trim() });
-    }
-  });
+        if (isMarkdownHeading || isHtmlHeading) {
+            findings.push({ filePath, lineNumber, rule: "Kolon i overskrift", text: line.trim() });
+        }
+    });
 
-  return findings;
+    return findings;
 }
 
 /**
@@ -164,8 +164,8 @@ function checkFile(filePath) {
 const target = process.argv[2];
 
 if (!target) {
-  console.error("Bruk: node check-copy.mjs <fil-eller-mappe>");
-  process.exit(2);
+    console.error("Bruk: node check-copy.mjs <fil-eller-mappe>");
+    process.exit(2);
 }
 
 const files = collectFiles(path.resolve(target));
@@ -175,11 +175,11 @@ const allFindings = files.flatMap(checkFile);
 
 // Exit 1 lets CI pipelines and coding agents detect failure deterministically
 if (allFindings.length > 0) {
-  for (const item of allFindings) {
-    console.log(`${item.filePath}:${item.lineNumber} [${item.rule}] ${item.text}`);
-  }
-  console.error(`\nFant ${allFindings.length} regelbrudd.`);
-  process.exit(1);
+    for (const item of allFindings) {
+        console.log(`${item.filePath}:${item.lineNumber} [${item.rule}] ${item.text}`);
+    }
+    console.error(`\nFant ${allFindings.length} regelbrudd.`);
+    process.exit(1);
 }
 
 console.log(`OK Sjekket ${files.length} filer uten funn.`);
