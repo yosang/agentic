@@ -216,3 +216,15 @@ Når testen har fanget feilen, ruller du tilbake testendringen med en kommando.
 ```bash
 git checkout -- demo-app/server.js
 ```
+
+## Gevinsten i en vanlig arbeidsdag
+
+Tenk på `proof-verify` som en gratis seniorkollega som tar kodegjennomgang før du kjører `git commit`, men kun når endringen faktisk er stor eller kritisk nok til at det betyr noe.
+
+Når ferdighetene ligger sammen i `.agents/skills/` i et prosjekt, utfyller de hverandre i tre steg.
+
+1. Arbeideragenten bygger selve funksjonen innenfor rammene i `AGENTS.md` (og `clean-ui` hvis du rører grensesnittet) og kjører testene i prosjektet.
+2. Hvis HTML eller Markdown ble endret, garanterer `copy-guard` (`check-copy.mjs`) mekanisk at ingen tankestreker, midtpunkt eller kolon i overskrifter slapp forbi.
+3. Før commit sjekker `prepare-diff.mjs` hva som faktisk er endret. Rørte du bare en liten CSS fil eller en tekstlinje, svarer den `VALGFRI` med null friksjon. Endret du tre eller flere filer, eller rørte en kritisk fil som `server.js`, `auth` eller `.env`, blir kontroll `PÅKREVD`, og en helt separat kontrollagent uten arbeiderens chathistorikk leser kun den rå diffen mot reglene i `proof.json` og gir `PASS`, `FAIL` eller `PARTIAL`.
+
+Resultatet er at du beholder full fart på ufarlige småendringer, samtidig som du har en uavhengig portvakt som fanger glemte `return;`, manglende tilgangssjekker og tause regresjoner før du pusher til `main`.
