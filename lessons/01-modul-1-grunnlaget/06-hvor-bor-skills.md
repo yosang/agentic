@@ -51,7 +51,7 @@ my-website/
 
 ### Steg 3 Lag siden på nytt i en ny chat
 
-Du trenger ikke bytte mappe i editoren. Start bare en ny chat der du står og send nøyaktig denne bestillingen, helt uten å nevne verken `AGENTS.md` eller `clean-ui`.
+Start en ny chat og send nøyaktig denne bestillingen, helt uten å nevne verken `AGENTS.md` eller `clean-ui`.
 
 > Lag en enkel produktside inne i `lab/my-website/` med header, introduksjon med to knapper, et rutenett med fire kort, et sidefelt og en footer.
 
