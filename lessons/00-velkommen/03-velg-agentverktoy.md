@@ -1,6 +1,6 @@
 ---
 title: "Velg agentverktøy"
-description: "Ny til agentisk utvikling? Her er gratis verktøy du kan bruke gjennom hele workshopen uten å legge inn betalingskort."
+description: "Her er gratis verktøy du kan bruke gjennom hele workshopen uten å legge inn betalingskort."
 order: 3
 duration: "6 min"
 kind: "fagstoff"
