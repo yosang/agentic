@@ -16,6 +16,8 @@ Du skal bygge en gjenbrukbar **Proof Agent** ferdighet kalt `proof-verify` inne 
 
 Vi bruker JSON for manifestet i denne første øvelsen fordi Node kan lese JSON med `JSON.parse()` helt uten eksterne biblioteker.
 
+Et fast sjekkskript som `copy-guard` er suverent på enkle regler som tankestreker og kolon, men et vanlig skript kan ikke forstå forretningslogikk eller sikkerhet. Det kan ikke vurdere om en ny rute mangler tilgangskontroll eller om en glemt `return;` krasjer serveren. Det er akkurat det gapet `proof-verify` dekker. Skriptet `prepare-diff.mjs` henter den rå sannheten fra Git sammen med prosjektets regler fra JSON filen, og en helt fersk kontrollagent bruker skjønn på diffen uten å bli påvirket av arbeideragentens forklaringer. Samme ferdighet fungerer på alle fremtidige prosjekter bare ved å bytte ut den lille JSON manifestfilen.
+
 ## Steg 1 Opprett mappene og prosjektfilteret
 
 Kjør kommandoen for operativsystemet ditt fra roten av prosjektet.
@@ -214,9 +216,3 @@ Når testen har fanget feilen, ruller du tilbake testendringen med en kommando.
 ```bash
 git checkout -- demo-app/server.js
 ```
-
-## Hvorfor du trenger proof-verify ved siden av copy-guard
-
-Et fast sjekkskript som `copy-guard` er suverent på enkle regler som tankestreker og kolon, men et vanlig skript kan ikke forstå forretningslogikk eller sikkerhet. Det kan ikke vurdere om en ny rute mangler tilgangskontroll eller om en glemt `return;` krasjer serveren.
-
-Det er akkurat det gapet `proof-verify` dekker. Skriptet `prepare-diff.mjs` henter den rå sannheten fra Git sammen med prosjektets regler fra JSON filen, og en helt fersk kontrollagent bruker skjønn på diffen uten å bli påvirket av arbeideragentens forklaringer. Samme ferdighet fungerer på alle fremtidige prosjekter bare ved å bytte ut den lille JSON manifestfilen.
