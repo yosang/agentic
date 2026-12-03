@@ -1,6 +1,6 @@
 ---
 title: "Lab 3 Bygg ditt første sjekkskript"
-description: "Komplett steg for steg øvelse der du oppretter din første SKILL.md mappe, skriver et sjekkskript i Node uten pakker, og fanger ekte feil i demo-app."
+description: "Nå lager vi en ny SKILL.md mappe kalt copy-guard, kobler på et deterministisk sjekkskript i Node uten pakker, og fanger ekte feil i demo-app."
 order: 4
 duration: "35 min"
 kind: "lab"
