@@ -1,5 +1,5 @@
 ---
-title: "Lab 5 Tilstandsfil og kjedet kontroll"
+title: "Lab 5 Tilstandsfil"
 description: "Bygg en mekanisk fasesjekk som i Data Forge sin verify.py, og koble feature-slice sammen med proof-verify."
 order: 1
 duration: "35 min"
@@ -109,4 +109,4 @@ Nå har du alle delene som trengs for å kjøre hele sløyfen fra Data Forge og 
    (`prepare-diff.mjs`) og start en uavhengig kontrollagent før du foreslår commit.
 ```
 
-Med den ene linjen har du koblet sammen planlegging, smal bygging, automatisk testkjøring og uavhengig kontroll i én sammenhengende kjede.
+Med den ene linjen har du koblet sammen planlegging, smal bygging, automatisk testkjøring og uavhengig kontroll i en sammenhengende kjede.

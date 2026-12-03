@@ -100,7 +100,7 @@ if (outputPath) {
 
 ### Hvorfor dette mønsteret er så nyttig
 
-- Hvis en kommando (som `typecheck` eller `lint`) ikke finnes i `package.json`, setter skriptet verdien til `null` i stedet for å gjette. Det følger Data Forge prinsippet om å markere manglende ting tydelig fremfor å finne på noe.
+- Hvis en kommando (som `typecheck` eller `lint`) ikke finnes i `package.json`, setter skriptet verdien til `null` fremfor å gjette. Det følger Data Forge prinsippet om å markere manglende felt tydelig.
 - Skriptet kan skrive rett til terminalen eller lagre manifestet til en fil når du sender med et andre argument.
 
 ## Steg 3 Skriv SKILL.md for project-init

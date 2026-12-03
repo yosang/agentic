@@ -1,5 +1,5 @@
 {
-  "title": "Modul 1 Grunnlag og Proof Agent",
-  "summary": "Start helt fra bunnen av. Lær hva en SKILL.md mappe er, bygg ditt første deterministiske sjekkskript i Node, og sett opp en uavhengig kontrollagent mot demo-app.",
+  "title": "Modul 1 Proof Agent",
+  "summary": "Lær hva en SKILL.md mappe er, bygg ditt første deterministiske sjekkskript i Node, og sett opp en uavhengig kontrollagent mot demo-app.",
   "order": 1
 }

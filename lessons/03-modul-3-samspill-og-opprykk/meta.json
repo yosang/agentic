@@ -1,5 +1,5 @@
 {
-  "title": "Modul 3 Samspill, CI og gjenbruk",
+  "title": "Modul 3 Samspill",
   "summary": "Lær hvordan du lagrer tilstand mellom økter, kjeder sammen bygging og uavhengig kontroll, legger sjekkene i GitHub Actions og tar ferdighetene i bruk på egne prosjekter.",
   "order": 3
 }

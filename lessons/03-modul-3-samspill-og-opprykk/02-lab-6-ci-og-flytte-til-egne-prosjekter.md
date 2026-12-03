@@ -1,5 +1,5 @@
 ---
-title: "Lab 6 GitHub Actions og bruk i egne prosjekter"
+title: "Lab 6 GitHub Actions"
 description: "Kjør sjekkskriptene dine automatisk i CI, og lær hvordan du flytter ferdighetene fra lab/ over i dine egne prosjekter."
 order: 2
 duration: "25 min"
@@ -12,7 +12,7 @@ En lokal ferdighet hjelper deg mens du sitter i editoren. Når du i tillegg legg
 
 ## Steg 1 Legg til en enkel GitHub Actions arbeidsflyt
 
-Opprett mappen `.github/workflows/` i roten av et prosjekt (du kan teste rett her i repoet) og lag filen `.github/workflows/skills-check.yml`.
+Opprett mappen `.github/workflows/` i roten av et prosjekt (du kan teste rett her i prosjektet) og lag filen `.github/workflows/skills-check.yml`.
 
 ```yaml
 name: Skills og kvalitetssjekk
@@ -49,7 +49,7 @@ Når du har testet ferdighetene i `lab/skills/` og er trygg på hvordan de virke
 
 | Metode | Hvor du legger mappen | Når det passer best |
 | :--- | :--- | :--- |
-| Per prosjekt | `.agents/skills/<ferdighet>/` inne i prosjektet | Når du samarbeider med andre eller vil at alle i repoet skal bruke samme arbeidsflyt |
+| Per prosjekt | `.agents/skills/<ferdighet>/` inne i prosjektet | Når du samarbeider med andre eller vil at alle i prosjektet skal bruke samme arbeidsflyt |
 | Globalt på din maskin | `~/.gemini/config/skills/<ferdighet>/` (Antigravity) eller tilsvarende mappe i din editor | Når du vil ha dine egne verktøy tilgjengelig i alle prosjekter du åpner |
 
 ## Sjekkliste før du flytter en ferdighet ut av lab

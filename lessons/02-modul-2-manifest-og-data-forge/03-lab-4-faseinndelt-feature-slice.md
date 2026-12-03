@@ -8,7 +8,7 @@ kind: "lab"
 
 ## Dette skal du bygge i denne øvelsen
 
-Nå skal du lage din første ekte flertrinns arbeidsflyt på Nivå 2 og 3. I stedet for å putte alt i én lang `SKILL.md`, splitter du oppskriften i tre små fasefiler under `references/` slik `forge-builder` gjør i Data Forge.
+Nå skal du lage din første ekte flertrinns arbeidsflyt på Nivå 2 og 3. Du splitter oppskriften i tre små fasefiler under `references/` slik `forge-builder` gjør i Data Forge, fremfor å legge alt i en lang `SKILL.md`.
 
 ```text
 lab/skills/feature-slice/
@@ -103,7 +103,7 @@ feil kode før planen er godkjent.
 Les prosjektets manifestfil før du starter. Hvis den ikke finnes, kjør
 `project-init` først.
 
-## Faser som lastes én om gangen
+## Faser som lastes en om gangen
 
 | Fase | Fil som skal leses | Stoppunkt |
 | :--- | :--- | :--- |

@@ -1,5 +1,5 @@
 ---
-title: "Hvorfor Agent Skills og første oppsett"
+title: "Hvorfor Agent Skills"
 description: "Start fra null. Forstå forskjellen på chat, AGENTS.md og SKILL.md, og verifiser at øvingsprosjektet demo-app kjører lokalt."
 order: 1
 duration: "12 min"
@@ -30,7 +30,7 @@ min-ferdighet/
 └── scripts/          # Små skript i Node eller Bash som gjør eksakte sjekker
 ```
 
-Grunnen til at denne strukturen fungerer så godt heter gradvis innlasting, på engelsk *progressive disclosure*. En agent leser filene i tre steg i stedet for å laste alt på én gang.
+Grunnen til at denne strukturen fungerer så godt heter gradvis innlasting, på engelsk *progressive disclosure*. En agent leser filene i tre steg og laster kun det som trengs.
 
 | Steg | Hva agenten leser | Hvorfor det sparer kontekst |
 | :--- | :--- | :--- |
@@ -40,11 +40,11 @@ Grunnen til at denne strukturen fungerer så godt heter gradvis innlasting, på 
 
 Fordi alt er vanlige tekstfiler og standard skript, fungerer den samme mappen på tvers av Antigravity, GitHub Copilot, Claude Code og Cursor. Det er kjernen i prinsippet *Build once, run on any agent*.
 
-## Sjekk at verktøyene og demo-app er klare
+## Sjekk oppsettet i demo-app
 
-I denne workshopen bruker vi øvingsprosjektet `demo-app/` som ligger rett i dette repoet. Det har null eksterne avhengigheter og krever kun Node 20 eller nyere.
+I denne workshopen bruker vi øvingsprosjektet `demo-app/` som ligger rett i dette prosjektet. Det har null eksterne avhengigheter og krever kun Node 20 eller nyere.
 
-Åpne terminalen i roten av dette repoet og kjør disse to kommandoene.
+Åpne terminalen i roten av dette prosjektet og kjør disse to kommandoene.
 
 ```bash
 node -v
@@ -57,4 +57,4 @@ Du skal se et versjonsnummer som `v22.x.x` (eller `v20.x.x`) og følgende svar f
 Alle tester i demo-app bestod.
 ```
 
-Hvis du vil se selve øvingsappen i nettleseren, kan du starte den med `npm start` inne i `demo-app/` og åpne `http://localhost:4000`, og deretter trykke `Ctrl + C` for å stoppe den igjen. Du er nå klar for neste leksjon.
+Hvis du vil se øvingsappen i nettleseren, starter du den med `npm start` inne i `demo-app/`, åpner `http://localhost:4000`, og trykker `Ctrl + C` for å stoppe den igjen.

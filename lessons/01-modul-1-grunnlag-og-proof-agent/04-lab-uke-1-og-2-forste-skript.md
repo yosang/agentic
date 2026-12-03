@@ -17,7 +17,7 @@ Du trenger ikke installere en eneste npm pakke. Alt bruker innebygde moduler i N
 
 ## Steg 1 Opprett mappene
 
-Kjør kommandoen under i terminalen fra roten av dette repoet.
+Kjør kommandoen under i terminalen fra roten av dette prosjektet.
 
 På Windows PowerShell bruker du denne kommandoen.
 

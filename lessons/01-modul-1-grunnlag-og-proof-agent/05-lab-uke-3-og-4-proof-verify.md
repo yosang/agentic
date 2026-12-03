@@ -18,7 +18,7 @@ Vi bruker JSON for manifestet i denne første øvelsen fordi Node kan lese JSON 
 
 ## Steg 1 Opprett mappene og prosjektfilteret
 
-Kjør kommandoen for operativsystemet ditt fra roten av repoet.
+Kjør kommandoen for operativsystemet ditt fra roten av prosjektet.
 
 Windows PowerShell.
 
@@ -152,7 +152,7 @@ Agenten som skrev koden får aldri godkjenne sitt eget arbeid.
    for å hente rå `git diff` og prosjektets regler.
 2. Start en separat subagent uten chathistorikk fra byggingen. Gi den kun den
    opprinnelige bestillingen og kontrollpakken fra steg 1.
-3. Krev at kontrollagenten svarer med nøyaktig én overskrift øverst i svaret
+3. Krev at kontrollagenten svarer med nøyaktig en overskrift øverst i svaret
    (`### PASS`, `### FAIL` eller `### PARTIAL`).
 
 ## Krav til kontrollagenten
@@ -166,7 +166,7 @@ Agenten som skrev koden får aldri godkjenne sitt eget arbeid.
 
 ## Steg 4 Test Proof Agent mot en bevisst feil i demo-app
 
-For at `git diff` skal ha noe å sammenligne mot, må mappen være et Git repo med minst én commit. Hvis du ikke har kjørt `git init` i denne mappen ennå, gjør du det nå.
+For at `git diff` skal ha noe å sammenligne mot, må mappen være et Git prosjekt med minst en commit. Hvis du ikke har kjørt `git init` i denne mappen ennå, gjør du det nå.
 
 ```bash
 git init
@@ -186,10 +186,8 @@ Du skal se at skriptet automatisk markerer `Kritiske treff: demo-app/server.js` 
 
 Lim utskriften inn i en **helt ny chat** (eller be Antigravity om å sende den til en uavhengig subagent) med beskjeden *Kontroller denne diffen etter reglene i `lab/skills/proof-verify/SKILL.md`*. Kontrollagenten skal da umiddelbart svare `### FAIL` og peke rett på den manglende tokensjekken i `demo-app/server.js`.
 
-Når testen har fanget feilen, ruller du tilbake testendringen med én kommando.
+Når testen har fanget feilen, ruller du tilbake testendringen med en kommando.
 
 ```bash
 git checkout -- demo-app/server.js
 ```
-
-Gratulerer. Du har nå fullført hele Modul 1 og bygget både ditt første deterministiske skript og din første uavhengige Proof Agent fra bunnen av.
