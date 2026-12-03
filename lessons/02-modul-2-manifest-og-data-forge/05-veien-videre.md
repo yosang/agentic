@@ -104,8 +104,12 @@ Nå bruker du både det oppgraderte `feature-slice` oppsettet og regelen fra for
 
 Observer forskjellen fra første runde i Lab 4.
 
-1. Fordi du startet i en frisk chat, stopper agenten etter Fase 1 og ber om godkjenning før den rører en eneste fil.
-2. Når du godkjenner planen, bygger den `DELETE /api/tasks/:id` og tester med JSDoc og luft mellom logiske steg.
-3. I Fase 3 kjører den automatisk både `npm run format` og `npm test` fra manifestet.
+1. Fordi `feature-slice/SKILL.md` sjekker alderen på filene, oppdager agenten selv at `demo-app.manifest.json` er eldre enn `package.json` og `discover.mjs`, og regenererer manifestet med `npm run format` før den lager planen.
+
+![Agenten oppdager at manifestet er utdatert, oppdaterer det selv med npm run format og stopper ved Fase 1](/images/manifest-auto-refresh.jpg)
+
+2. Fordi du startet i en frisk chat, stopper agenten etter Fase 1 og ber om godkjenning før den rører en eneste fil.
+3. Når du godkjenner planen, bygger den `DELETE /api/tasks/:id` og tester med JSDoc og ryddig formatering etter logiske steg.
+4. I Fase 3 kjører den automatisk både `npm run format` og `npm test` fra manifestet.
 
 Åpne `demo-app/server.js` etterpå og se på koden. Nå skal den ligge ferdig formatert med 4 mellomrom, god lesbarhet og beståtte tester uten at du har ryddet et eneste mellomrom for hånd. Test gjerne `DELETE http://localhost:4000/api/tasks/1` i Postman også.
