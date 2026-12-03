@@ -8,7 +8,7 @@ kind: "lab"
 
 ## Slutt å håndformatere KI skrevet kode
 
-Når en `feature-slice` er ferdig, går du alltid inn i `demo-app/server.js` for å lese koden med egne øyne. Da legger du fort merke til at språkmodeller ofte skriver tettpakket kode med ujevnt innrykk.
+Når en `feature-slice` er ferdig, går du alltid inn for å lese koden den har laget med egne øyne. Da legger du fort merke til at språkmodeller ofte skriver kode som er vanskelig å lese, den er gjerne tettpakket med ujevnt innrykk.
 
 Ikke lag en egen `SKILL.md` for å mase på modellen om mellomrom. Formatering er mekanisk presisjon som hører hjemme i et verktøy, ikke i en prompt. Her kobler du **Prettier** inn i `demo-app`, manifestet og Fase 3 av `feature-slice`, og tester resultatet på en helt ny funksjon.
 
