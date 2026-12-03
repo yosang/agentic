@@ -100,8 +100,9 @@ feil kode før planen er godkjent.
 
 ## Forutsetning
 
-Les prosjektets manifestfil før du starter. Hvis den ikke finnes, kjør
-`project-init` først.
+Les prosjektets manifestfil før du starter. Hvis den ikke finnes, eller hvis
+`package.json` eller `discover.mjs` er nyere enn manifestet, kjør
+`project-init` (`discover.mjs`) først slik at manifestet alltid er oppdatert.
 
 ## Faser som lastes en om gangen
 

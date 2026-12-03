@@ -75,13 +75,7 @@ Gå tilbake til roten av prosjektet (`cd ..`) og legg til en linje under `comman
     format: scripts.format ? "npm run format" : null,
 ```
 
-Kjør `discover.mjs` på nytt slik at manifestet oppdateres automatisk.
-
-```bash
-node lab/skills/project-init/scripts/discover.mjs demo-app lab/manifests/demo-app.manifest.json
-```
-
-Åpne `lab/manifests/demo-app.manifest.json` og bekreft at `"format": "npm run format"` nå ligger under `commands`.
+Du trenger ikke kjøre `discover.mjs` manuelt nå. Fordi `feature-slice/SKILL.md` fra Lab 4 sjekker om `package.json` eller `discover.mjs` er nyere enn manifestet, vil agenten selv regenerere `demo-app.manifest.json` neste gang du bruker den i Steg 6.
 
 ## Steg 5 Koble formatering inn i Fase 3 og lesbarhet inn i Fase 2
 
