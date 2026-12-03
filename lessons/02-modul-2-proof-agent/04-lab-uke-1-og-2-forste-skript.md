@@ -241,7 +241,7 @@ Du kan bruke nøyaktig det samme skriptet på et hvilket som helst annet prosjek
 
 Når du etter hvert har flere ferdigheter liggende i `.agents/skills/` (for eksempel både `clean-ui` fra Lab 2 og `copy-guard` fra denne labben), er agenten ikke begrenset til en om gangen. Den velger ut fra hva oppgaven din treffer i `description`.
 
-- Ber du om å bygge eller rydde opp en nettside, treffer begge. Agenten bruker `clean-ui` for design, kort og luft, og kjører `copy-guard` (`check-copy.mjs`) til slutt for å garantere null tankestreker, midtpunkt eller kolon i overskrifter.
+- Ber du om å bygge eller rydde opp en nettside, treffer begge. Agenten bruker `clean-ui` for design, kort og luft, og kjører `copy-guard` (`check-copy.mjs`) til slutt for å garantere null tankestreker, midtpunkt eller kolon i overskrifter. Hvis agenten glipper på `clean-ui` (fordi reglene der er ren tekst), fungerer den mekaniske sjekken i `copy-guard` som et sikkerhetsnett som garanterer et konkret resultat.
 - Ber du derimot om å oppdatere `README.md` eller en Markdown leksjon, treffer kun `copy-guard`, og `clean-ui` åpnes ikke i det hele tatt.
 
 En god vane i egne prosjekter er å gi hver ferdighet en tydelig jobb uten overlapp (design og CSS i `clean-ui`, språkregler og skript i `copy-guard`) slik at de utfyller hverandre rent.
