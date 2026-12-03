@@ -44,11 +44,13 @@ Hvis du vil gjennom det kjapt, klarer du hele kurset på en rolig helg. Tar du e
 
 Du kan lese og krysse av gjennom hele workshopen på [agentic.yosmel.no](https://agentic.yosmel.no). Progresjonen lagres automatisk i nettleseren din via `localStorage`.
 
-For å løse de praktiske oppgavene i `lab/` og teste mot `demo-app/`, kloner du prosjektet fra GitHub og åpner det lokalt i editoren din.
+For å løse de praktiske oppgavene i `lab/` og teste mot `demo-app/`, **forker** du først [github.com/yosang/agentic](https://github.com/yosang/agentic) til din egen GitHub konto, og kloner deretter din egen fork lokalt.
 
 ```bash
-git clone https://github.com/yosang/agentic.git
+git clone https://github.com/<ditt-brukernavn>/agentic.git
 cd agentic
 ```
 
-Vil du også kjøre selve kursportalen lokalt på maskinen, kjører du `npm install` og `npm run dev` i samme mappe.
+Da kan du committe og pushe dine egne løsninger underveis. Vil du også kjøre selve kursportalen lokalt, kjører du `npm install` og `npm run dev` i samme mappe.
+
+Finner du en feil eller en kommando som oppfører seg rart på maskinen din, opprett gjerne en **Issue** på [github.com/yosang/agentic/issues](https://github.com/yosang/agentic/issues). Har du en forbedring eller et nytt eksempel som kan hjelpe andre, send inn en **Pull Request** så kan workshopen vokse sammen med klassen.

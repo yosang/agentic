@@ -6,14 +6,22 @@ Praktisk kursportal og øvingsprosjekt for å lære flyttbare `SKILL.md` ferdigh
 - `demo-app/` er et lite, selvstendig øvingsprosjekt uten eksterne pakker som alle øvelsene testes mot.
 - `lab/` er mappen der du bygger dine egne ferdigheter, skript og manifester.
 
-## Kom i gang lokalt
+## Kom i gang
+
+Les kurset direkte på [agentic.yosmel.no](https://agentic.yosmel.no) (progresjonen lagres automatisk i `localStorage`), eller **fork** dette prosjektet til din egen GitHub konto og klon din egen fork for å løse oppgavene i `lab/` lokalt.
 
 ```bash
+git clone https://github.com/<ditt-brukernavn>/agentic.git
+cd agentic
 npm install
 npm run dev
 ```
 
 Åpne `http://localhost:3000` i nettleseren.
+
+## Bidra
+
+Finner du feil i fagstoffet eller øvelsene, opprett gjerne en Issue. Har du forbedringer eller nye eksempler, send inn en Pull Request.
 
 ## Kommandoer
 
