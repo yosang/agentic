@@ -61,6 +61,22 @@ Se hva som skjer. Agenten finner selv både `AGENTS.md` og `.agents/skills/clean
 
 > Åpner du `lab/my-website/` som eget workspace i editoren (slik du gjør i vanlige egne prosjekter), trenger du ikke engang nevne mappenavnet. Da holder det med *"Lag en enkel produktside med header, introduksjon med to knapper, et rutenett med fire kort, et sidefelt og en footer."*
 
+## Hvorfor ikke bare skrive en vanlig prompt
+
+Etter en liten test som denne er det helt naturlig å tenke at en vanlig prompt i chatten hadde vært raskere. Det er verdt å ta de tre vanligste innvendingene på alvor med en gang.
+
+### Kunne jeg ikke bare skrevet alt i en vanlig prompt
+
+Jo, for en engangs nettside du lager på ti minutter og aldri rører igjen, er en vanlig prompt raskere. Poenget med `AGENTS.md` og `.agents/skills/` slår først inn så snart prosjektet varer lenger enn en kveld, eller når du samarbeider med andre. I en vanlig chat forsvinner rammene når fanen lukkes, slik at du må kopiere og lime inn en stadig lengre instruks på hver ny chat. Når rammene ligger i Git sammen med koden, kan du åpne en helt fersk samtale to uker senere og få samme resultat på en kort setning.
+
+### Bruker ikke agenten kontekst på å lese filene uansett
+
+Tenk at et ekte prosjekt har fem ferdigheter (design, sikkerhet, database, testing og deploy) på rundt 60 linjer hver, altså 300 linjer til sammen. Når du i en ny chat ber agenten skrive ren logikk, for eksempel en JavaScript funksjon for handlekurv og rabattkoder eller et nytt API endepunkt, åpner den **aldri** `clean-ui/SKILL.md`. Den leser bare de to linjene i `description`, ser at oppgaven ikke handler om design eller tekst, og hopper rett over hele filen. Du betaler kun kontekst for det ene verktøyet som trengs akkurat nå, aldri hele verktøyboden på en gang.
+
+### Hvorfor ikke bare fortsette i samme chat så den husker alt
+
+Fordi lange chatter er hovedgrunnen til at KI skrevet kode blir rotete. Alle gamle feilforsøk, avviste utkast og urelaterte filer blir med videre på hvert eneste svar. Hele styrken med `AGENTS.md` og `.agents/skills/` er at du kan **kaste chatten og starte en helt ren samtale for hver nye oppgave** med lav støy, uten å miste hukommelsen om hvordan prosjektet skal bygges.
+
 ## Prosjekt mot globalt og ditt eget skills bibliotek
 
 Vil du heller at en ferdighet skal være tilgjengelig i **alle** prosjekter du åpner på maskinen, legger du den i editorens globale skills mappe under hjemmemappen din (`C:\Users\<brukernavn>\.gemini\config\skills\` på Windows, `~/.gemini/config/skills/` på Mac og Linux i Antigravity).
