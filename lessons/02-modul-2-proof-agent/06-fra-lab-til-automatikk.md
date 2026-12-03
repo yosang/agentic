@@ -51,6 +51,8 @@ Se hva som skjer. Agenten oppdager selv `.agents/skills/proof-verify/SKILL.md`, 
 
 ![Agenten kjører prepare-diff.mjs selv, starter uavhengig Proof Agent og returnerer FAIL på manglende return i server.js](/images/proof-agent-auto-fail.jpg)
 
+![Kontrollagenten oppsummerer øvrige sjekker, uregistrerte filer i Git og anbefalt tiltak før commit](/images/proof-agent-auto-fail-2.png)
+
 Rull tilbake testfeilen i `demo-app/server.js` når du har bekreftet resultatet.
 
 ```bash
