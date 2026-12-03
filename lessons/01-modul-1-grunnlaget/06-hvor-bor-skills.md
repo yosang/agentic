@@ -49,17 +49,17 @@ my-website/
 └── AGENTS.md
 ```
 
-### Steg 3 Åpne my-website som eget workspace og lag siden på nytt
+### Steg 3 Lag siden på nytt i en ny chat
 
-Åpne selve mappen `lab/my-website/` som eget workspace i editoren (**File -> Open Folder -> `lab/my-website`**), slik at `.agents/skills/` ligger helt i roten editoren skanner.
+Du trenger ikke bytte mappe i editoren. Start bare en ny chat der du står og send nøyaktig denne bestillingen, helt uten å nevne verken `AGENTS.md` eller `clean-ui`.
 
-Start en ny chat og send nøyaktig denne bestillingen, helt uten å nevne verken `AGENTS.md` eller `clean-ui`.
+> Lag en enkel produktside inne i `lab/my-website/` med header, introduksjon med to knapper, et rutenett med fire kort, et sidefelt og en footer.
 
-> Lag en enkel produktside med header, introduksjon med to knapper, et rutenett med fire kort, et sidefelt og en footer.
+Se hva som skjer. Agenten finner selv både `AGENTS.md` og `.agents/skills/clean-ui/SKILL.md` og bygger modulær CSS uten badges, tankestreker og pynt på første forsøk.
 
-Se hva som skjer. Agenten bygger både modulær CSS etter `AGENTS.md` og ren tekst uten badges, tankestreker og pynt etter `clean-ui` på første forsøk.
+![Agenten finner både AGENTS.md og SKILL.md i lab/my-website helt uten at du nevner dem i bestillingen](/images/agents-and-skill-auto.jpg)
 
-Når du er ferdig med testen, åpner du hovedmappen (`agentic`) igjen i editoren for resten av workshopen.
+> Åpner du `lab/my-website/` som eget workspace i editoren (slik du gjør i vanlige egne prosjekter), trenger du ikke engang nevne mappenavnet. Da holder det med *"Lag en enkel produktside med header, introduksjon med to knapper, et rutenett med fire kort, et sidefelt og en footer."*
 
 ## Prosjekt mot globalt og ditt eget skills bibliotek
 
