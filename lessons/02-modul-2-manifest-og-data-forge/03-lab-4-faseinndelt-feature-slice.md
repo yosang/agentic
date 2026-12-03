@@ -114,14 +114,18 @@ Les prosjektets manifestfil før du starter. Hvis den ikke finnes, kjør
 
 ## Steg 4 Prøv feature-slice på en ekte oppgave i demo-app
 
-Åpne en ny chat i editoren din og gi denne oppgaven.
+Pass på at øvingsprosjektet ditt er åpnet som aktivt workspace i editoren. Åpne en ny chat og send denne korte bestillingen.
 
-> Bruk `lab/skills/feature-slice/SKILL.md` sammen med `lab/manifests/demo-app.manifest.json` til å legge til et `POST /api/tasks` endepunkt i `demo-app/server.js` som lar oss opprette en ny oppgave med `title` og returnerer `201 Created`, samt `400` hvis `title` mangler.
+> Bruk `lab/skills/feature-slice` til å legge til et `POST /api/tasks` endepunkt i `demo-app/server.js` som lar oss opprette en ny oppgave med `title` og returnerer `201 Created`, samt `400` hvis `title` mangler.
 
-Observer hva som skjer.
+Legg merke til at du ikke engang trenger å nevne `demo-app.manifest.json` i meldingen. Når du står i riktig workspace, finner agenten selv `SKILL.md`, leser manifestet og laster *kun* `phase-1-plan.md` før den stopper for din godkjenning.
+
+![Fase 1 plan fra feature-slice der agenten leser manifestet og stopper før kode skrives](/images/feature-slice-phase-1.jpg)
+
+Observer hele løpet når du svarer *kjør på*.
 
 1. Agenten stopper etter Fase 1 og viser en kort 10 linjers plan uten å ha rørt en eneste fil ennå.
-2. Når du svarer *kjør på*, implementerer den kun endepunktet og legger til en ny test i `demo-app/test.mjs`.
+2. Når du godkjenner planen, implementerer den kun endepunktet og legger til tester i `demo-app/test.mjs`.
 3. I Fase 3 leser den `"test": "npm test"` fra manifestet, kjører testen automatisk og bekrefter grønt resultat.
 
 Du har nå bygget din egen miniatyrutgave av Data Forge, helt uavhengig av hvilket prosjekt du jobber i.
