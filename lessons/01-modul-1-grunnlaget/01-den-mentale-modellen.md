@@ -1,7 +1,7 @@
 ---
 title: "Den mentale modellen"
 description: "Hvorfor et stort kontekstvindu skaper støy, og hvordan du fordeler arbeidet rent mellom chat, AGENTS.md, verktøy og Agent Skills."
-order: 0
+order: 1
 duration: "6 min"
 kind: "fagstoff"
 ---

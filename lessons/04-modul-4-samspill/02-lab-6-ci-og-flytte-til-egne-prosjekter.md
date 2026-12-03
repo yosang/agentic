@@ -1,5 +1,5 @@
 ---
-title: "Lab 6 GitHub Actions"
+title: "Lab 7 GitHub Actions"
 description: "Kjør sjekkskriptene dine automatisk i CI, og lær hvordan du flytter ferdighetene fra lab/ over i dine egne prosjekter."
 order: 2
 duration: "25 min"

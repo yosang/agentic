@@ -1,5 +1,5 @@
 ---
-title: "Lab 7 Hooks"
+title: "Lab 8 Hooks"
 description: "Løft sjekkene fra Nivå 1 til Nivå 2 med en slank AGENTS.md og Nivå 3 med deterministiske livssyklus hooks."
 order: 3
 duration: "25 min"
@@ -8,7 +8,7 @@ kind: "lab"
 
 ## Fra frivillig oppdagelse til fast automatikk
 
-I Modul 1 så du de tre nivåene av automatikk. Frem til nå har alt ligget på **Nivå 1** (`SKILL.md` mapper der modellen selv vurderer når den skal aktivere ferdigheten). I denne siste labben tar du i bruk **Nivå 2** (`AGENTS.md`) og **Nivå 3** (livssyklus hooks).
+I Modul 2 så du de tre nivåene av automatikk. For sjekkskriptene dine har alt hittil ligget på **Nivå 1** (`SKILL.md` mapper der modellen selv vurderer når den skal aktivere ferdigheten). I denne labben kobler du sjekkskriptene inn i **Nivå 2** (`AGENTS.md`) og **Nivå 3** (livssyklus hooks).
 
 ## Steg 1 Skriv en slank AGENTS.md på Nivå 2
 

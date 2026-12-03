@@ -1,5 +1,5 @@
 ---
-title: "Lab 3 Bygg prosjektskanneren project-init"
+title: "Lab 4 Bygg prosjektskanneren project-init"
 description: "Skriv et skript som skanner et vilkårlig Node prosjekt og automatisk genererer project.manifest.json, akkurat som forge-init i Data Forge."
 order: 2
 duration: "35 min"

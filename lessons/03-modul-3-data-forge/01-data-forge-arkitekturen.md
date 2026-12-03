@@ -16,7 +16,7 @@ En enkel test avgjør om du har trukket grensen riktig. Hvis du kan dele ferdigh
 
 ## Fire ideer som løfter arbeidsflyten din
 
-| Prinsipp i Data Forge | Hva det betyr i praksis | Hva du bygger i Modul 2 |
+| Prinsipp i Data Forge | Hva det betyr i praksis | Hva du bygger i Modul 3 |
 | :--- | :--- | :--- |
 | Oppdagelse fremfor skriving | `forge-init` skanner kodebasen og genererer manifestet automatisk fremfor at du fyller ut lange konfigurasjonsfiler for hånd | `project-init` som skanner `package.json` og mappestrukturen i et vilkårlig prosjekt |
 | Ett felles kjørelag | Ferdighetene gjetter aldri om et prosjekt bruker Vitest, Jest eller Node test, men leser testkommandoen fra manifestet | Manifestfeltet `commands.test` og `commands.start` som andre ferdigheter kaller |

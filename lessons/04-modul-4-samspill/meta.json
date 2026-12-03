@@ -1,0 +1,5 @@
+{
+  "title": "Modul 4 Samspill",
+  "summary": "Lær hvordan du lagrer tilstand mellom økter, kjeder sammen bygging og uavhengig kontroll, legger sjekkene i GitHub Actions og setter opp hooks.",
+  "order": 4
+}

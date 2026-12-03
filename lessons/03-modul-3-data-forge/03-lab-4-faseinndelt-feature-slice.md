@@ -1,5 +1,5 @@
 ---
-title: "Lab 4 Faseinndelt bygging med feature-slice"
+title: "Lab 5 Faseinndelt bygging med feature-slice"
 description: "Bygg en 3 fasers arbeidsflyt med egne filer i references/ per fase, og bruk den til å legge til en ny funksjon i demo-app."
 order: 3
 duration: "40 min"

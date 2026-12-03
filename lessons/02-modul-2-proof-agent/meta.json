@@ -1,0 +1,5 @@
+{
+  "title": "Modul 2 Proof Agent",
+  "summary": "Ta steget inn i Node skript. Bygg ditt første deterministiske sjekkskript, sett opp en uavhengig kontrollagent mot demo-app, og lær hvordan ferdigheter oppdages automatisk.",
+  "order": 2
+}

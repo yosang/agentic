@@ -1,5 +1,5 @@
 ---
-title: "Lab 2 Bygg din egen Proof Agent"
+title: "Lab 3 Bygg din egen Proof Agent"
 description: "Skriv et skript som pakker git diff og prosjektregler, og test en uavhengig kontrollagent som fanger en ekte sikkerhetsfeil i demo-app."
 order: 5
 duration: "45 min"
