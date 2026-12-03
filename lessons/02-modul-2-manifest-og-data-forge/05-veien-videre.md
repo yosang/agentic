@@ -1,0 +1,104 @@
+---
+title: "Veien videre"
+description: "Koble Prettier inn i manifestet og Fase 3 av feature-slice, og test forskjellen ved å bygge et nytt DELETE endepunkt i en frisk chat."
+order: 5
+duration: "20 min"
+kind: "lab"
+---
+
+## Slutt å håndformatere KI skrevet kode
+
+Når en `feature-slice` er ferdig, går du alltid inn i `demo-app/server.js` for å lese koden med egne øyne. Da legger du fort merke til at språkmodeller ofte skriver tettpakket kode med ujevnt innrykk.
+
+Ikke lag en egen `SKILL.md` for å mase på modellen om mellomrom. Formatering er mekanisk presisjon som hører hjemme i et verktøy, ikke i en prompt. Her kobler du **Prettier** inn i `demo-app`, manifestet og Fase 3 av `feature-slice`, og tester resultatet på en helt ny funksjon.
+
+## Steg 1 Installer Prettier som dev verktøy i demo-app
+
+Kjør denne kommandoen inne i `demo-app/`.
+
+```bash
+cd demo-app
+npm install --save-dev prettier
+```
+
+## Steg 2 Opprett demo-app/.prettierrc
+
+Opprett filen `demo-app/.prettierrc` og lim inn innholdet under.
+
+```json
+{
+  "tabWidth": 4,
+  "semi": true,
+  "singleQuote": false,
+  "printWidth": 100
+}
+```
+
+## Steg 3 Legg til format kommando i demo-app/package.json
+
+Oppdater `scripts` blokken i `demo-app/package.json` slik at den ser slik ut.
+
+```json
+"scripts": {
+  "start": "node server.js",
+  "test": "node test.mjs",
+  "format": "prettier --write ."
+}
+```
+
+Test kommandoen inne i `demo-app/`.
+
+```bash
+npm run format
+```
+
+Prettier formaterer nå `server.js`, `test.mjs` og `public/index.html` med 4 mellomroms innrykk på under et sekund.
+
+## Steg 4 La project-init oppdage format kommandoen
+
+Gå tilbake til roten av prosjektet (`cd ..`) og legg til en linje under `commands` i `lab/skills/project-init/scripts/discover.mjs`.
+
+```javascript
+    format: scripts.format ? "npm run format" : null,
+```
+
+Kjør `discover.mjs` på nytt slik at manifestet oppdateres automatisk.
+
+```bash
+node lab/skills/project-init/scripts/discover.mjs demo-app lab/manifests/demo-app.manifest.json
+```
+
+Åpne `lab/manifests/demo-app.manifest.json` og bekreft at `"format": "npm run format"` nå ligger under `commands`.
+
+## Steg 5 Koble formatering inn i Fase 3 og lesbarhet inn i Fase 2
+
+Oppdater punkt 1 i `lab/skills/feature-slice/references/phase-3-verify.md` slik at Fase 3 alltid formaterer koden før testene kjøres.
+
+```markdown
+1. Kjør alle tilgjengelige kommandoer fra `manifest.commands` i rekkefølgen
+   `format`, `test`, `typecheck`, `lint`, `build`. Hopp kun over kommandoer
+   som er `null`.
+```
+
+Legg deretter til ett punkt nederst i `lab/skills/feature-slice/references/phase-2-build.md` for de to tingene en formaterer *ikke* kan gjøre for deg.
+
+```markdown
+5. Legg til en kort JSDoc blokk over nye hjelpefunksjoner og tomme linjer
+   mellom logiske steg så koden er lett å lese ved manuell gjennomgang.
+```
+
+## Steg 6 Test forskjellen med et nytt DELETE endepunkt
+
+Nå bruker du både det oppgraderte `feature-slice` oppsettet og regelen fra forrige leksjon om å starte en **helt ny chat** for en ny funksjon.
+
+Åpne en ny chat i editoren med øvingsprosjektet som aktivt workspace og send denne bestillingen.
+
+> Bruk `lab/skills/feature-slice` til å legge til et `DELETE /api/tasks/:id` endepunkt i `demo-app/server.js` som sletter oppgaven med gitt `id` og returnerer `204 No Content`, samt `404` hvis oppgaven ikke finnes.
+
+Observer forskjellen fra første runde i Lab 4.
+
+1. Fordi du startet i en frisk chat, stopper agenten etter Fase 1 og ber om godkjenning før den rører en eneste fil.
+2. Når du godkjenner planen, bygger den `DELETE /api/tasks/:id` og tester med JSDoc og luft mellom logiske steg.
+3. I Fase 3 kjører den automatisk både `npm run format` og `npm test` fra manifestet.
+
+Åpne `demo-app/server.js` etterpå og se på koden. Nå skal den ligge ferdig formatert med 4 mellomrom, god lesbarhet og beståtte tester uten at du har ryddet et eneste mellomrom for hånd. Test gjerne `DELETE http://localhost:4000/api/tasks/1` i Postman også.
