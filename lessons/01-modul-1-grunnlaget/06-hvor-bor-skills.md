@@ -63,7 +63,7 @@ Se hva som skjer. Agenten finner selv både `AGENTS.md` og `.agents/skills/clean
 
 ## Hvorfor ikke bare skrive en vanlig prompt
 
-Etter en liten test som denne er det helt naturlig å tenke at en vanlig prompt i chatten hadde vært raskere. Det er verdt å ta de tre vanligste innvendingene på alvor med en gang.
+Etter en liten test som denne er det helt naturlig å tenke at en vanlig prompt i chatten hadde vært raskere.
 
 ### Kunne jeg ikke bare skrevet alt i en vanlig prompt
 
