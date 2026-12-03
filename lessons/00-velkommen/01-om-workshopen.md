@@ -1,6 +1,6 @@
 ---
 title: "Om workshopen"
-description: "Hvem jeg er, hva vi skal bygge gjennom de tre modulene, og hva du kan når du er ferdig."
+description: "Hvem jeg er, hva vi skal bygge gjennom modulene, og hva du kan når du er ferdig."
 order: 1
 duration: "5 min"
 kind: "fagstoff"
@@ -21,24 +21,26 @@ Alt er lagt opp som en praktisk fagskolemodul uten unødvendig teori. Du bygger 
 
 ## Hva du kan når du er ferdig
 
-Når du har jobbet deg gjennom alle sju labbene, sitter du igjen med fire konkrete ferdigheter du kan ta med deg rett inn i egne prosjekter og studier.
+Når du har jobbet deg gjennom alle åtte labbene, sitter du igjen med fem konkrete ferdigheter du kan ta med deg rett inn i egne prosjekter og studier.
 
 1. Du kan skrive slanke `SKILL.md` mapper med treffsikre YAML utløsere og gradvis innlasting via `references/` som fungerer likt på tvers av Antigravity, GitHub Copilot, Claude Code og Cursor.
 2. Du kan bygge små, deterministiske sjekkskript i innebygd Node (uten eksterne pakker) som fanger feil mekanisk med exit kode `0` eller `1`.
 3. Du kan sette opp en uavhengig kontrollagent (**Proof Agent**) som vurderer rå `git diff` mot prosjektregler uten tilgang til arbeideragentens egen forklaring.
 4. Du kan skille prosjektdata ut i et eget manifest (**Data Forge**) og styre større funksjoner gjennom korte faser med lagret tilstand og automatisk sjekk i GitHub Actions.
+5. Du kan beholde full oversikt i egen kodebase gjennom en snubletråd i `AGENTS.md`, et `Ctrl+F` kodekart i `docs/README.md` og kompakte arkitekturbeslutninger i `developerlog.md`.
 
 ## Hvor lang tid det tar
 
-Workshopen tar rundt **4,5 til 6 timer** effektiv tid hvis du skriver, kjører og tester alt selv underveis.
+Workshopen tar rundt **5 til 6,5 timer** effektiv tid hvis du skriver, kjører og tester alt selv underveis.
 
 | Del | Estimert tid | Tempo ved siden av studier |
 | :--- | :--- | :--- |
 | Modul 1 Proof Agent | 2 til 2,5 timer | En kveld eller to økter i uke 1 |
 | Modul 2 Data Forge | 1,5 til 2 timer | En kveld i uke 2 |
 | Modul 3 Samspill | 1 til 1,5 timer | En økt i uke 3 |
+| Modul 4 Eierskap | 30 til 45 min | En kort avslutningsøkt |
 
-Hvis du vil gjennom det kjapt, klarer du hele kurset på en rolig helg. Tar du en modul i uka ved siden av Noroff og jobb, er du gjennom hele stoffet på tre uker uten stress.
+Hvis du vil gjennom det kjapt, klarer du hele kurset på en rolig helg. Tar du det ved siden av Noroff og jobb, er du gjennom alt på tre til fire uker uten stress.
 
 ## Slik kommer du i gang
 
