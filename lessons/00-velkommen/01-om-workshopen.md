@@ -39,3 +39,16 @@ Workshopen tar rundt **4,5 til 6 timer** effektiv tid hvis du skriver, kjører o
 | Modul 3 Samspill | 1 til 1,5 timer | En økt i uke 3 |
 
 Hvis du vil gjennom det kjapt, klarer du hele kurset på en rolig helg. Tar du en modul i uka ved siden av Noroff og jobb, er du gjennom hele stoffet på tre uker uten stress.
+
+## Slik kommer du i gang
+
+Du kan lese og krysse av gjennom hele workshopen på [agentic.yosmel.no](https://agentic.yosmel.no). Progresjonen lagres automatisk i nettleseren din via `localStorage`.
+
+For å løse de praktiske oppgavene i `lab/` og teste mot `demo-app/`, kloner du prosjektet fra GitHub og åpner det lokalt i editoren din.
+
+```bash
+git clone https://github.com/yosang/agentic.git
+cd agentic
+```
+
+Vil du også kjøre selve kursportalen lokalt på maskinen, kjører du `npm install` og `npm run dev` i samme mappe.
