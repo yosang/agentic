@@ -15,7 +15,7 @@ Du skal lage en ferdighet kalt `copy-guard` inne i `lab/` mappen. Den skal best�
 
 Du trenger ikke installere en eneste npm pakke. Alt bruker innebygde moduler i Node. På fagspråket kalles slike skript *deterministiske* fordi samme fil alltid gir nøyaktig samme svar uten gjetting.
 
-I Lab 2 la vi reglene mot tankestreker og midtpunkt inn som ren tekst i `clean-ui/SKILL.md`. Det hjelper godt, men så snart et prosjekt vokser kan en språkmodell fortsatt glippe og overse en enkelt linje. Et lite Node skript som `check-copy.mjs` koster derimot null tokens, kjører på et tidels sekund, og returnerer kun ren fakta. Finner den en feil får du exit kode `1`, og er alt rent får du `0`, uten rom for gjetting eller bortforklaring.
+I Lab 2 la vi reglene mot tankestreker og midtpunkt inn som ren tekst i `clean-ui/SKILL.md`. Det hjelper godt, men så snart et prosjekt vokser kan en språkmodell fortsatt glippe og overse en enkelt linje. Et lite Node skript som `check-copy.mjs` koster derimot null tokens, kjører på et tidels sekund, og returnerer kun ren fakta. Finner den en feil får du exit kode `1`, og er alt rent får du `0`, uten rom for gjetting eller at agenten sier *"min feil, her overså jeg en liten linje, fikser det nå."*
 
 ## Steg 1 Opprett mappene
 
