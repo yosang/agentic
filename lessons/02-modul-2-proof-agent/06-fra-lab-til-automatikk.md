@@ -1,53 +1,70 @@
 ---
 title: "Fra lab til ekte automatikk"
-description: "Slik tar du copy-guard og proof-verify fra manuell testing i lab til automatisk oppdagelse, regler og hooks i ekte agentmiljøer."
+description: "Flytt proof-verify og proof.json inn i demo-app/.agents/skills/, test at agenten kjører skriptet og subagenten selv, og se veien videre til hooks."
 order: 6
 duration: "10 min"
-kind: "fagstoff"
+kind: "lab"
 ---
 
 ## Fra manuell kommando til ekte agentflyt
 
-I Lab 3 og Lab 4 kjørte du skriptene `check-copy.mjs` og `prepare-diff.mjs` manuelt i terminalen for å forstå nøyaktig hva som skjer under panseret. I vanlig utvikling trenger du ikke skrive de kommandoene selv.
+I Lab 3 og Lab 4 kjørte du `check-copy.mjs` og `prepare-diff.mjs` manuelt i terminalen for å forstå hva som skjer under panseret. Nå bruker du det du lærte om `.agents/skills/` i Modul 1 til å gjøre `proof-verify` helt selvgående inne i `demo-app/`.
 
-Prøv å legge inn en liten feil i `demo-app/server.js` (for eksempel kommentere ut `return;` etter `res.end(...)` på `/api/tasks`), og be KI agenten din i editoren om å kontrollere diffen etter reglene i `proof-verify`. Da kjører agenten `prepare-diff.mjs` selv, starter en separat kontrollagent (subagent), kjører `npm test`, og rapporterer `### FAIL` med eksakt fil, linjenummer og feilmelding.
+## Steg 1 Kopier proof-verify og manifestet inn i demo-app
 
-## Hvorfor ferdighetene i lab ikke kjører av seg selv ennå
+Kjør kommandoen for operativsystemet ditt fra roten av prosjektet.
 
-Hvis du lurer på hvorfor `copy-guard` og `proof-verify` ikke slo inn helt automatisk med en gang du redigerte en fil, skyldes det tre helt konkrete mekanismer i hvordan agentverktøy som Antigravity, Claude Code, Cursor og GitHub Copilot fungerer.
+Windows PowerShell.
 
-For det første skanner agenten kun prosjektet du har åpent som aktivt workspace (pluss dine globale innstillinger) ved oppstart. Ferdigheter som ligger i en annen mappe på disken blir ikke synlige i konteksten.
-
-For det andre er `lab/skills/` vår egen treningsmappe i denne workshopen, ikke en standard sti som editoren skanner automatisk. Skal ferdigheter oppdages av seg selv i et prosjekt, oppretter du mappen `.agents/` helt i roten av prosjektet, rett ved siden av `package.json` og `README.md` (samme sted som `.git/` og `.github/`).
-
-```text
-mitt-prosjekt/
-├── .agents/
-│   └── skills/
-│       ├── copy-guard/
-│       │   ├── SKILL.md
-│       │   └── scripts/
-│       └── proof-verify/
-│           ├── SKILL.md
-│           └── scripts/
-├── package.json
-└── README.md
+```powershell
+New-Item -ItemType Directory -Force demo-app/.agents/skills
+Copy-Item -Recurse lab/skills/proof-verify demo-app/.agents/skills/proof-verify
+Copy-Item lab/manifests/demo-app.proof.json demo-app/proof.json
 ```
 
-Vil du heller at ferdigheten skal gjelde i alle prosjekter du åpner, legger du den i brukerens globale skills mappe under hjemmemappen din (`C:\Users\<brukernavn>\.gemini\config\skills\` på Windows, eller `~/.gemini/config/skills/` på Mac og Linux for Antigravity).
+Mac eller Linux.
 
-For det tredje lastes bare `name` og `description` inn i minnet ved oppstart selv når en ferdighet er oppdaget. Ber du om en ren diff kontroll uten å redigere tekstfiler, vil ikke `copy-guard` slå inn fordi beskrivelsen sier at den skal kjøre *etter redigering av tekstfiler*.
+```bash
+mkdir -p demo-app/.agents/skills
+cp -r lab/skills/proof-verify demo-app/.agents/skills/proof-verify
+cp lab/manifests/demo-app.proof.json demo-app/proof.json
+```
 
-## Tre nivåer av automatikk i ekte prosjekter
+## Steg 2 Oppdater skriptstien i demo-app/.agents/skills/proof-verify/SKILL.md
 
-Når du senere skal ta med deg det du bygde i Lab 3 og Lab 4 inn i et ekte prosjekt, velger du hvor sterkt sjekkene skal håndheves. I Modul 2 og Modul 3 holder vi oss kun på **Nivå 1** for ferdighetene slik at du blir helt trygg på `SKILL.md` formatet. **Nivå 2** og **Nivå 3** for sjekkskriptene setter du i system i **Lab 9** mot slutten av Modul 4.
+Åpne kopien under `demo-app/.agents/skills/proof-verify/SKILL.md` og endre punkt 1 slik at den peker til skriptet og `proof.json` inne i `demo-app/`.
+
+```markdown
+1. Kjør `node .agents/skills/proof-verify/scripts/prepare-diff.mjs . proof.json`
+   inne i `demo-app/` for å hente rå `git diff` og prosjektets regler.
+```
+
+## Steg 3 Test at agenten kjører skriptet og subagenten selv
+
+Åpne `demo-app/server.js` og kommenter ut `// return;` inne i `if (!expectedToken || token !== expectedToken)` blokken på `/api/admin/export`. Lagre filen uten å committe.
+
+Start en **ny chat** og send denne korte beskjeden, uten å nevne verken `proof-verify`, `prepare-diff.mjs` eller `proof.json`.
+
+> Ta en kontroll i demo-app før jeg committer.
+
+Se hva som skjer. Agenten oppdager selv `.agents/skills/proof-verify/SKILL.md`, kjører `prepare-diff.mjs` mot `git diff` og `proof.json`, starter en uavhengig kontrollagent uten chathistorikk, og avviser endringen med `FAIL` og eksakt linjenummer.
+
+![Agenten kjører prepare-diff.mjs selv, starter uavhengig Proof Agent og returnerer FAIL på manglende return i server.js](/images/proof-agent-auto-fail.jpg)
+
+Rull tilbake testfeilen i `demo-app/server.js` når du har bekreftet resultatet.
+
+```bash
+git checkout -- demo-app/server.js
+```
+
+## Hva skiller dette fra full automatikk
+
+Du har nå bevist **Nivå 1** for både ren tekst (`clean-ui`) og skriptbasert uavhengig kontroll (`proof-verify`). Det eneste du fortsatt gjorde manuelt var å skrive *"ta en kontroll før jeg committer"*.
 
 | Nivå | Mekanisme | Hvor den bor | Hvor du lærer det |
 | :--- | :--- | :--- | :--- |
-| Nivå 1 Oppdagelse | Flyttbare `SKILL.md` mapper | `.agents/skills/<navn>/SKILL.md` eller globalt | Modul 2 og Modul 3 (her er vi nå) |
-| Nivå 2 Faste regler | Prosjektinstruks som alltid er lastet | `AGENTS.md` i prosjektmappen | Modul 1 (grunnlag) og Modul 4 (Lab 9) |
-| Nivå 3 Fast automatikk | Livssyklus hooks som kjører skript etter filredigering | Verktøyets hook konfigurasjon (for eksempel `hooks.json`) | Modul 4 (Lab 9) |
+| Nivå 1 Oppdagelse | Flyttbare `SKILL.md` mapper | `.agents/skills/<navn>/SKILL.md` eller globalt | Modul 1 til Modul 3 (her er vi nå) |
+| Nivå 2 Faste regler | Prosjektinstruks som alltid minner agenten før commit | `AGENTS.md` i prosjektmappen | Modul 1 (grunnlag) og Modul 4 (Lab 9) |
+| Nivå 3 Fast automatikk | Livssyklus hooks som kjører skript etter filredigering | Verktøyets hook konfigurasjon (`hooks.json`) | Modul 4 (Lab 9) |
 
-## Slik bruker du dette videre i workshopen
-
-Vi lar med vilje ferdighetene ligge i `lab/skills/` gjennom resten av kurset slik at alt holdes ryddig og isolert mens du lærer. I Modul 3 bygger du **Data Forge** mønsteret med prosjektmanifester og faseinndelt utvikling, og i Modul 4 og 5 tar du steget videre med tilstandsfil, GitHub Actions, hooks og kodekart.
+I Modul 3 går vi videre til **Data Forge** mønsteret med prosjektmanifester og faseinndelt bygging av nye funksjoner.
