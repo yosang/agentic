@@ -1,7 +1,7 @@
 ---
 title: "De fire modenhetsnivåene"
 description: "Oversikt over trappen fra rene tekstregler til Node skript, manifester og uavhengig kontroll, pluss en rask sjekk av demo-app før Modul 2."
-order: 6
+order: 7
 duration: "7 min"
 kind: "fagstoff"
 ---

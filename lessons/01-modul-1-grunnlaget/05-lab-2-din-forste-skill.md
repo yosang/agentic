@@ -81,6 +81,4 @@ Legg merke til to ting her. Ferdigheten nevner ikke `my-website` med et eneste o
 
 ## Må du alltid nevne clean-ui manuelt
 
-Hvis du sletter `my-website/` nå og bestiller en ny nettside uten å nevne `clean-ui`, vil agenten **ikke** bruke den av seg selv ennå. Det er ikke fordi den må ligge i `AGENTS.md`, men fordi `lab/skills/` bare er vår egen øvingsmappe og ikke en mappe editoren skanner automatisk ved oppstart.
-
-Flytter du `clean-ui/` ut av `lab/` og inn i prosjektets `.agents/skills/` (eller din globale skills mappe), leser agenten automatisk `description` øverst i filen og aktiverer `clean-ui` helt upromptet neste gang du ber om en nettside. Nøyaktig hvordan denne oppdagelsen fungerer ser du i **Fra lab til ekte automatikk** i Modul 2.
+Hvis du sletter `my-website/` nå og bestiller en ny nettside uten å nevne `clean-ui`, vil agenten **ikke** bruke den av seg selv ennå. Det er fordi `lab/skills/` bare er vår egen øvingsmappe og ikke en mappe editoren skanner automatisk. I neste leksjon ser du nøyaktig hvor ferdigheter skal ligge for å bli oppdaget helt av seg selv, og hva som er lurest mellom prosjektmapper og globale ferdigheter.
