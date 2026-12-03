@@ -70,7 +70,7 @@ Legg merke til to ting her. Ferdigheten nevner ikke `my-website` med et eneste o
 
 Åpne en ny chat i editoren med øvingsprosjektet som aktivt workspace og gi denne korte bestillingen.
 
-> Bruk `lab/skills/clean-ui/SKILL.md` til å gå gjennom og rydde opp HTML, CSS og tekst inne i `lab/my-website/`.
+> Bruk `lab/skills/clean-ui` til å gå gjennom og rydde opp HTML, CSS og tekst inne i `my-website/`.
 
 ## Steg 4 Sammenlign før og etter
 
@@ -79,4 +79,8 @@ Legg merke til to ting her. Ferdigheten nevner ikke `my-website` med et eneste o
 1. Unødvendige badges, pyntetekst og tankestreker er borte, og kortene står roligere på siden.
 2. `lab/my-website/AGENTS.md` er fortsatt like kort og ren som da du lagde den i Lab 1.
 
-Du har nå bygget din første ekte `SKILL.md`. Neste leksjon viser hvordan vi løfter dette videre fra rene tekstregler til deterministiske Node skript og uavhengig kontroll.
+## Må du alltid nevne clean-ui manuelt
+
+Hvis du sletter `my-website/` nå og bestiller en ny nettside uten å nevne `clean-ui`, vil agenten **ikke** bruke den av seg selv ennå. Det er ikke fordi den må ligge i `AGENTS.md`, men fordi `lab/skills/` bare er vår egen øvingsmappe og ikke en mappe editoren skanner automatisk ved oppstart.
+
+Flytter du `clean-ui/` ut av `lab/` og inn i prosjektets `.agents/skills/` (eller din globale skills mappe), leser agenten automatisk `description` øverst i filen og aktiverer `clean-ui` helt upromptet neste gang du ber om en nettside. Nøyaktig hvordan denne oppdagelsen fungerer ser du i **Fra lab til ekte automatikk** i Modul 2.
