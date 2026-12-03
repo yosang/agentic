@@ -63,6 +63,13 @@ import path from "node:path";
 const targetRepo = process.argv[2] || ".";
 const configPath = process.argv[3];
 
+/**
+ * Runs a git command inside the target folder and waits for the text output.
+ * Uses execFileSync to return the result directly (no async needed in a CLI script)
+ * and pass arguments as an array instead of a raw shell string.
+ * @param {string[]} args
+ * @returns {string}
+ */
 function runGit(args) {
   return execFileSync("git", args, {
     cwd: path.resolve(targetRepo),
@@ -70,6 +77,10 @@ function runGit(args) {
   }).trim();
 }
 
+/**
+ * First stage (Get the diff)
+ * Ask Git which files changed and grab the actual code diff
+ */
 const changedRaw = runGit(["diff", "--name-only"]);
 const changedFiles = changedRaw ? changedRaw.split(/\r?\n/) : [];
 const diffText = runGit(["diff"]);
@@ -79,6 +90,10 @@ if (changedFiles.length === 0) {
   process.exit(0);
 }
 
+/**
+ * Second stage (Config)
+ * Load the project's rules from the JSON file (or use basic defaults if none was passed)
+ */
 let config = {
   project: path.basename(path.resolve(targetRepo)),
   thresholds: { minFilesChanged: 3, alwaysVerify: [] },
@@ -89,6 +104,7 @@ if (configPath && fs.existsSync(configPath)) {
   config = JSON.parse(fs.readFileSync(configPath, "utf8"));
 }
 
+// Mark review as required if enough files changed, or if any important file (like server.js) was touched
 const sensitiveHits = changedFiles.filter((file) =>
   config.thresholds.alwaysVerify.some((pattern) => file.includes(pattern))
 );
@@ -96,6 +112,11 @@ const sensitiveHits = changedFiles.filter((file) =>
 const shouldVerify =
   changedFiles.length >= config.thresholds.minFilesChanged || sensitiveHits.length > 0;
 
+/**
+ * Last stage (Output)
+ * Print a clean report with only actual files, rules, and raw diff
+ * (no fluff from the agent that wrote the code)
+ */
 console.log("# KONTROLLPAKKE FOR UAVHENGIG VERIFISERING");
 console.log("");
 console.log(`Prosjekt: ${config.project}`);
@@ -104,6 +125,7 @@ console.log(`Kritiske treff: ${sensitiveHits.length > 0 ? sensitiveHits.join(", 
 console.log(`Anbefalt kontroll: ${shouldVerify ? "PÅKREVD" : "VALGFRI"}`);
 console.log("");
 console.log("## Endrede filer");
+
 for (const file of changedFiles) {
   console.log(`- ${file}`);
 }
@@ -111,6 +133,7 @@ for (const file of changedFiles) {
 if (config.rules.length > 0) {
   console.log("");
   console.log("## Regler som skal sjekkes");
+
   for (const rule of config.rules) {
     console.log(`- ${rule}`);
   }
