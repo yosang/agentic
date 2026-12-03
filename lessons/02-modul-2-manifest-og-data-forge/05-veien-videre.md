@@ -52,7 +52,20 @@ Test kommandoen inne i `demo-app/`.
 npm run format
 ```
 
-Prettier formaterer nå `server.js`, `test.mjs` og `public/index.html` med 4 mellomroms innrykk på under et sekund.
+Du vil nå se at Prettier allerede retter opp en del av koden som er skrevet av språkmodellene med 4 mellomroms innrykk på under et sekund.
+
+```text
+> workshop-demo-app@1.0.0 format
+> prettier --write .
+
+.prettierrc 57ms
+package-lock.json 4ms
+package.json 2ms
+public/index.html 64ms
+README.md 47ms
+server.js 57ms
+test.mjs 23ms
+```
 
 ## Steg 4 La project-init oppdage format kommandoen
 
