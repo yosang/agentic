@@ -70,19 +70,87 @@ At agenten hoppet over en tung planleggingsrunde for en 20 linjers fiks med ny t
 | Ny funksjon, nytt endepunkt eller endring over flere filer | Start en helt ny chat (holder kontekstvinduet under 30 prosent) og kall `feature-slice` så Fase 1 alltid stopper for godkjenning |
 | Lite edge case eller justering på funksjonen du nettopp bygget | Helt greit at agenten retter direkte og kjører `npm test` i samme chat, så lenge `proof-verify` kontrollerer hele diffen før commit |
 
-## Steg 3 Les gjennom koden og slutt å håndformatere
+## Steg 3 Automatisk formatering i Fase 3 (slutt å rydde kode for hånd)
 
-Når en `feature-slice` er ferdig, går du alltid inn i filene (som `demo-app/server.js`) og leser koden med egne øyne. Da legger du fort merke til en typisk uvane hos språkmodeller. De skriver ofte tettpakket kode uten luft mellom logiske blokker, slik at det føles tungt å lese.
+Når en `feature-slice` er ferdig, går du alltid inn i `demo-app/server.js` for å lese koden selv. Da legger du fort merke til at språkmodeller ofte skriver tettpakket kode med ujevnt innrykk.
 
-Fristelsen er å lage en ny `SKILL.md` som ber modellen om 4 mellomrom og tomme linjer før hver `if` og `return`. Det er feil verktøy for jobben, fordi det bryter regelen fra Modul 1 om **skjønn mot mekanisk presisjon**. En språkmodell som blir bedt om formatering i ren tekst treffer kanskje syv av ti ganger og bruker unødvendig kontekst hver runde.
+Ikke lag en egen `SKILL.md` for å mase på modellen om mellomrom. Det er mekanisk arbeid som hører hjemme i et verktøy, ikke i en prompt. Slik kobler du **Prettier** rett inn i `demo-app`, manifestet og Fase 3 av `feature-slice` på fem minutter.
 
-Del heller ansvaret rent i to.
+### 1. Installer Prettier som utviklingsverktøy i demo-app
 
-| Hva du vil ha ryddig | Hvem som gjør jobben | Slik setter du det opp i egne prosjekter |
-| :--- | :--- | :--- |
-| Innrykk (for eksempel 4 mellomrom), anførselstegn og luft mellom kodeblokker | Et deterministisk verktøy (Prettier eller ESLint `padding-line-between-statements`) | Legg en `.prettierrc` (`"tabWidth": 4`) i prosjektet og la kommandoen kjøre automatisk i **Fase 3** av `feature-slice` eller via en hook i Modul 3 |
-| God struktur, tidlige `return`, JSDoc på hjelpefunksjoner og *hvorfor* kommentarer | Kort regel i en arkitekturferdighet eller `AGENTS.md` | Skriv 2 til 3 konkrete linjer om lesbarhet, siden en formaterer ikke kan skrive JSDoc eller dele opp lange funksjoner for deg |
+Kjør denne kommandoen inne i `demo-app/` (den endrer ikke runtime koden, bare dev verktøy).
 
-Da snapper koden automatisk på plass i din foretrukne stil på under et tidels sekund, og når du åpner filen for manuell lesing etter en `feature-slice`, kan du bruke tiden din på logikk og sikkerhet fremfor mellomrom.
+```bash
+cd demo-app
+npm install --save-dev prettier
+```
+
+### 2. Lag konfigurasjonsfilen demo-app/.prettierrc
+
+Opprett filen `demo-app/.prettierrc` og lim inn innholdet under.
+
+```json
+{
+  "tabWidth": 4,
+  "semi": true,
+  "singleQuote": false,
+  "printWidth": 100
+}
+```
+
+### 3. Legg til format kommando i demo-app/package.json
+
+Oppdater `scripts` delen i `demo-app/package.json` slik at den ser slik ut.
+
+```json
+"scripts": {
+  "start": "node server.js",
+  "test": "node test.mjs",
+  "format": "prettier --write ."
+}
+```
+
+Test kommandoen med en gang inne i `demo-app/`.
+
+```bash
+npm run format
+```
+
+Du ser nå at Prettier skriver ut listen over filene den formaterte (`server.js`, `test.mjs`, `public/index.html`) med 4 mellomroms innrykk på under et sekund.
+
+### 4. La project-init oppdage den nye kommandoen
+
+Gå tilbake til roten av prosjektet (`cd ..`) og legg til en linje under `commands` inne i `lab/skills/project-init/scripts/discover.mjs`.
+
+```javascript
+format: scripts.format ? "npm run format" : null,
+```
+
+Kjør `discover.mjs` på nytt slik at manifestet oppdateres automatisk.
+
+```bash
+node lab/skills/project-init/scripts/discover.mjs demo-app lab/manifests/demo-app.manifest.json
+```
+
+Åpne `lab/manifests/demo-app.manifest.json` og bekreft at `"format": "npm run format"` nå dukker opp under `commands`.
+
+### 5. Koble formatering inn i Fase 3 og lesbarhet inn i Fase 2
+
+Oppdater punkt 1 i `lab/skills/feature-slice/references/phase-3-verify.md` slik at Fase 3 alltid formaterer koden automatisk før testene kjøres.
+
+```markdown
+1. Kjør alle tilgjengelige kommandoer fra `manifest.commands` i rekkefølgen
+   `format`, `test`, `typecheck`, `lint`, `build`. Hopp kun over kommandoer
+   som er `null`.
+```
+
+Legg deretter til ett punkt nederst i `lab/skills/feature-slice/references/phase-2-build.md` for de to tingene en formaterer *ikke* kan gjøre for deg.
+
+```markdown
+5. Legg til en kort JSDoc blokk over nye hjelpefunksjoner og tomme linjer
+   mellom logiske steg så koden er lett å lese ved manuell gjennomgang.
+```
+
+Nå tar Prettier seg av innrykk og tegnsetting 100 prosent mekanisk i hver eneste Fase 3, mens `phase-2-build.md` styrer struktur og kommentarer.
 
 Stopp serveren med `Ctrl + C` når du har bekreftet i Postman at duplikater nå gir `409 Conflict`.
