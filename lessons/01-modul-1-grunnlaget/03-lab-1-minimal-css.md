@@ -21,18 +21,18 @@ Kjør kommandoen for operativsystemet ditt fra roten av prosjektet.
 Windows PowerShell.
 
 ```powershell
-New-Item -ItemType Directory -Force lab/minimal-css
+New-Item -ItemType Directory -Force lab/my-website
 ```
 
 Mac eller Linux.
 
 ```bash
-mkdir -p lab/minimal-css
+mkdir -p lab/my-website
 ```
 
-## Steg 2 Skriv reglene i lab/minimal-css/AGENTS.md
+## Steg 2 Skriv reglene i lab/my-website/AGENTS.md
 
-Opprett filen `lab/minimal-css/AGENTS.md` og lim inn innholdet under. Les gjennom punktene så du ser hvor konkrete og korte de er.
+Opprett filen `lab/my-website/AGENTS.md` og lim inn innholdet under. Les gjennom punktene så du ser hvor konkrete og korte de er.
 
 ```markdown
 # Regler for HTML og CSS i denne mappen
@@ -61,13 +61,13 @@ Hele filen er på rundt 20 linjer. Den prøver ikke å lære modellen hva HTML e
 
 Pass på at du har øvingsprosjektet åpent som aktivt workspace i editoren din. Åpne en ny chat og gi denne korte bestillingen.
 
-> Lag en enkel produktside inne i `lab/minimal-css/` med header, introduksjon med to knapper, et rutenett med fire kort, et sidefelt og en footer. Følg reglene i `lab/minimal-css/AGENTS.md`.
+> Lag en enkel produktside inne i `lab/my-website/` med header, introduksjon med to knapper, et rutenett med fire kort, et sidefelt og en footer. Følg reglene i `lab/my-website/AGENTS.md`.
 
 ## Steg 4 Sjekk resultatet i kode og nettleser
 
 Når agenten er ferdig, gjør du to raske sjekker.
 
-1. Åpne `lab/minimal-css/css/styles.css`. Bekreft at den *kun* inneholder `@import url(...)` linjer, og sjekk at `variables.css`, `reset.css` og `layout.css` ligger ryddig under `css/imports/` uten en eneste linje JavaScript eller inline CSS i `index.html`.
-2. Åpne `lab/minimal-css/index.html` direkte i nettleseren (dobbeltklikk på filen eller bruk Live Server), og gjør nettleservinduet smalt og bredt. Se at `<details>` mobilmenyen bytter til desktop meny ved `740px` helt uten JavaScript.
+1. Åpne `lab/my-website/css/styles.css`. Bekreft at den *kun* inneholder `@import url(...)` linjer, og sjekk at `variables.css`, `reset.css` og `layout.css` ligger ryddig under `css/imports/` uten en eneste linje JavaScript eller inline CSS i `index.html`.
+2. Åpne `lab/my-website/index.html` direkte i nettleseren (dobbeltklikk på filen eller bruk Live Server), og gjør nettleservinduet smalt og bredt. Se at `<details>` mobilmenyen bytter til desktop meny ved `740px` helt uten JavaScript.
 
 Du har nå sett effekten av en presis `AGENTS.md` i praksis. I de to siste korte leksjonene i Modul 1 ser vi hvor grensen går for `AGENTS.md`, og hvorfor vi trenger **Agent Skills** (`SKILL.md` og skript) når oppgavene blir større.

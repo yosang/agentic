@@ -14,7 +14,7 @@ GitHub sin praktiske guide til Agent Skills (presentert av Andrea Griffiths og S
 
 | Nivå | Hva oppsettet inneholder | Hvor i kurset du bygger det |
 | :--- | :--- | :--- |
-| Nivå 1 Kvalitetsrammer | Ren tekst i `AGENTS.md` eller `SKILL.md` | Modul 1 (Lab 1 med `minimal-css` er unnagjort) |
+| Nivå 1 Kvalitetsrammer | Ren tekst i `AGENTS.md` eller `SKILL.md` | Modul 1 (Lab 1 med `my-website` er unnagjort) |
 | Nivå 2 Faseinndelt arbeidsflyt | Tydelige steg med stoppunkt der du godkjenner planen før kode skrives | Modul 3 (**Data Forge** og `feature-slice`) |
 | Nivå 3 Manifest og skript | Prosjektdata skilles ut i en egen JSON eller YAML fil, og små Node skript tar mekaniske sjekker | Modul 2 og Modul 3 (`check-copy.mjs` og `discover.mjs`) |
 | Nivå 4 Uavhengig kontroll | En helt separat agent uten chathistorikk kontrollerer rå `git diff` mot bestillingen | Modul 2 (**Proof Agent** og `proof-verify`) |
