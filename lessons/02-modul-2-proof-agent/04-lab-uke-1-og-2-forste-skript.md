@@ -13,7 +13,9 @@ Du skal lage en ferdighet kalt `copy-guard` inne i `lab/` mappen. Den skal best�
 1. `lab/skills/copy-guard/SKILL.md` som forklarer agenten når og hvordan skriptet skal brukes.
 2. `lab/skills/copy-guard/scripts/check-copy.mjs` som leser tekstfiler i en valgfri mappe og stopper med exit kode `1` hvis den finner tankestreker (`—`), midtpunkt (`·`) eller kolon i en overskrift.
 
-Du trenger ikke installere en eneste npm pakke. Alt bruker innebygde moduler i Node. På fagspråket kalles slike skript *deterministiske* fordi samme fil alltid gir nøyaktig samme svar uten gjetting, i motsetning til en språkmodell som kan overse en feil fra gang til gang.
+Du trenger ikke installere en eneste npm pakke. Alt bruker innebygde moduler i Node. På fagspråket kalles slike skript *deterministiske* fordi samme fil alltid gir nøyaktig samme svar uten gjetting.
+
+I Lab 2 la vi reglene mot tankestreker og midtpunkt inn som ren tekst i `clean-ui/SKILL.md`. Det hjelper godt, men så snart et prosjekt vokser kan en språkmodell fortsatt glippe og overse en enkelt linje. Et lite Node skript som `check-copy.mjs` koster derimot null tokens, kjører på et tidels sekund, og slipper aldri en slik feil forbi.
 
 ## Steg 1 Opprett mappene
 
