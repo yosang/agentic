@@ -34,7 +34,12 @@ Opprett filen `lab/skills/project-init/scripts/discover.mjs` og lim inn koden un
 import fs from "node:fs";
 import path from "node:path";
 
+/**
+ * First stage (Input)
+ * Check that a project folder was passed and that it actually has a package.json
+ */
 const targetDir = process.argv[2];
+
 if (!targetDir) {
   console.error("Bruk: node discover.mjs <prosjektmappe> [output-fil]");
   process.exit(2);
@@ -48,9 +53,16 @@ if (!fs.existsSync(pkgPath)) {
   process.exit(1);
 }
 
+/**
+ * Second stage (Inspect)
+ * Read scripts, dependencies, top-level files, framework, and language from disk
+ */
 const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
 const scripts = pkg.scripts || {};
-const deps = { ...(pkg.dependencies || {}), ...(pkg.devDependencies || {}) };
+const deps = {
+  ...(pkg.dependencies || {}),
+  ...(pkg.devDependencies || {}),
+};
 
 const topEntries = fs
   .readdirSync(root, { withFileTypes: true })
@@ -68,6 +80,10 @@ const framework = deps.next
 
 const language = fs.existsSync(path.join(root, "tsconfig.json")) ? "typescript" : "javascript";
 
+/**
+ * Third stage (Build)
+ * Any missing npm script is set to null so agents never guess a command that does not exist
+ */
 const manifest = {
   manifestVersion: "1.0",
   project: {
@@ -86,6 +102,10 @@ const manifest = {
   structure: topEntries,
 };
 
+/**
+ * Last stage (Output)
+ * Save to disk if an output path was passed as the second argument, otherwise print to the terminal
+ */
 const outputPath = process.argv[3];
 const json = JSON.stringify(manifest, null, 2);
 
