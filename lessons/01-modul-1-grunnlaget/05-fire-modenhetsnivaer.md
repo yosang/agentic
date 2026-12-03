@@ -14,10 +14,10 @@ GitHub sin praktiske guide til Agent Skills (presentert av Andrea Griffiths og S
 
 | Nivå | Hva oppsettet inneholder | Hvor i kurset du bygger det |
 | :--- | :--- | :--- |
-| Nivå 1 Kvalitetsrammer | Ren tekst i `AGENTS.md` eller `SKILL.md` | Modul 1 (Lab 1 og Lab 2 er allerede unnagjort) |
-| Nivå 2 Faseinndelt arbeidsflyt | Tydelige steg med stoppunkt der du godkjenner planen før kode skrives | Modul 3 (**Data Forge** og `feature-slice`) |
-| Nivå 3 Manifest og skript | Prosjektdata skilles ut i en egen JSON fil, og små Node skript tar mekaniske sjekker | Modul 2 og Modul 3 (`check-copy.mjs` og `discover.mjs`) |
-| Nivå 4 Uavhengig kontroll | En helt separat agent uten chathistorikk kontrollerer rå `git diff` mot bestillingen | Modul 2 (**Proof Agent** og `proof-verify`) |
+| Nivå 1 Kvalitetsrammer | Ren tekst i `AGENTS.md` og flyttbare `SKILL.md` mapper | Modul 1 (Lab 1 og Lab 2 er allerede unnagjort) |
+| Nivå 2 Skript og uavhengig kontroll | Små Node skript for mekaniske sjekker, pluss en separat kontrollagent som sjekker rå `git diff` | Modul 2 (`check-copy.mjs` i Lab 3 og `proof-verify` i Lab 4) |
+| Nivå 3 Manifest og faseinndelt bygging | Prosjektdata skilles ut i en generert JSON fil, og større funksjoner bygges i tydelige faser med stoppunkter | Modul 3 (`discover.mjs` i Lab 5 og `feature-slice` i Lab 6) |
+| Nivå 4 Automatikk og eierskap | Mekanisk fasesjekk, GitHub Actions, livssyklus hooks og passivt `Ctrl+F` kodekart | Modul 4 og Modul 5 (Lab 7 til Lab 10) |
 
 ## Regelen som skiller skjønn fra presisjon
 
