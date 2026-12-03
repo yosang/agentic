@@ -70,4 +70,19 @@ At agenten hoppet over en tung planleggingsrunde for en 20 linjers fiks med ny t
 | Ny funksjon, nytt endepunkt eller endring over flere filer | Start en helt ny chat (holder kontekstvinduet under 30 prosent) og kall `feature-slice` så Fase 1 alltid stopper for godkjenning |
 | Lite edge case eller justering på funksjonen du nettopp bygget | Helt greit at agenten retter direkte og kjører `npm test` i samme chat, så lenge `proof-verify` kontrollerer hele diffen før commit |
 
+## Steg 3 Les gjennom koden og slutt å håndformatere
+
+Når en `feature-slice` er ferdig, går du alltid inn i filene (som `demo-app/server.js`) og leser koden med egne øyne. Da legger du fort merke til en typisk uvane hos språkmodeller. De skriver ofte tettpakket kode uten luft mellom logiske blokker, slik at det føles tungt å lese.
+
+Fristelsen er å lage en ny `SKILL.md` som ber modellen om 4 mellomrom og tomme linjer før hver `if` og `return`. Det er feil verktøy for jobben, fordi det bryter regelen fra Modul 1 om **skjønn mot mekanisk presisjon**. En språkmodell som blir bedt om formatering i ren tekst treffer kanskje syv av ti ganger og bruker unødvendig kontekst hver runde.
+
+Del heller ansvaret rent i to.
+
+| Hva du vil ha ryddig | Hvem som gjør jobben | Slik setter du det opp i egne prosjekter |
+| :--- | :--- | :--- |
+| Innrykk (for eksempel 4 mellomrom), anførselstegn og luft mellom kodeblokker | Et deterministisk verktøy (Prettier eller ESLint `padding-line-between-statements`) | Legg en `.prettierrc` (`"tabWidth": 4`) i prosjektet og la kommandoen kjøre automatisk i **Fase 3** av `feature-slice` eller via en hook i Modul 3 |
+| God struktur, tidlige `return`, JSDoc på hjelpefunksjoner og *hvorfor* kommentarer | Kort regel i en arkitekturferdighet eller `AGENTS.md` | Skriv 2 til 3 konkrete linjer om lesbarhet, siden en formaterer ikke kan skrive JSDoc eller dele opp lange funksjoner for deg |
+
+Da snapper koden automatisk på plass i din foretrukne stil på under et tidels sekund, og når du åpner filen for manuell lesing etter en `feature-slice`, kan du bruke tiden din på logikk og sikkerhet fremfor mellomrom.
+
 Stopp serveren med `Ctrl + C` når du har bekreftet i Postman at duplikater nå gir `409 Conflict`.
