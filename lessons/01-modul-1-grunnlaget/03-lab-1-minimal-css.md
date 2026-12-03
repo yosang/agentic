@@ -52,9 +52,13 @@ Hele filen er på ti linjer. Legg merke til hva vi bevisst *ikke* skriver. Vi de
 
 ## Steg 3 La agenten bygge nettsiden innenfor rammene
 
-Pass på at du har øvingsprosjektet åpent som aktivt workspace i editoren din. Åpne en ny chat og gi denne korte bestillingen.
+Pass på at du har øvingsprosjektet åpent som aktivt workspace i editoren din. Åpne en ny chat og gi denne korte bestillingen, helt uten å nevne `AGENTS.md`.
 
-> Lag en enkel produktside inne i `lab/my-website/` med header, introduksjon med to knapper, et rutenett med fire kort, et sidefelt og en footer. Følg reglene i `lab/my-website/AGENTS.md`.
+> Lag en enkel produktside inne i `lab/my-website/` med header, introduksjon med to knapper, et rutenett med fire kort, et sidefelt og en footer.
+
+Legg merke til hva som skjer. Du trenger ikke minne agenten på `AGENTS.md`. Så snart den skal jobbe i `lab/my-website/`, oppdager den selv reglene som ligger i mappen og følger strukturen din, samtidig som den velger sine egne løsninger på detaljene innenfor rammene.
+
+![Agenten finner AGENTS.md selv og bygger modulær CSS uten at du nevner regelfilen i bestillingen](/images/lab-1-agents-md-result.jpg)
 
 ## Steg 4 Sjekk resultatet i kode og nettleser
 
