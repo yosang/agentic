@@ -10,7 +10,7 @@ kind: "lab"
 
 Ber du en KI modell om å lage en nettside uten rammer, får du nesten alltid en lang fil full av inline stiler, en eneste diger CSS fil med hardkodede fargekoder, og unødvendig JavaScript bare for å åpne en mobilmeny.
 
-På frontendstudiet lærer du derimot å bygge ryddig arkitektur helt uten rammeverk. Der er CSS delt opp i gjenbrukbare småfiler med variabler og `@import`, og mobilmenyen løses med ren HTML (`<details>`).
+På frontendstudiet lærer du derimot å bygge ryddig arkitektur helt uten rammeverk, der CSS er delt opp i gjenbrukbare småfiler med variabler og `@import`.
 
 I denne første øvelsen skal du ikke skrive CSS selv. Du skal skrive en kort `AGENTS.md` som får en KI agent til å kode etter nøyaktig denne pensumstrukturen på første forsøk.
 
