@@ -10,7 +10,7 @@ kind: "fagstoff"
 
 Når du lar agenter bygge funksjoner over flere uker, oppstår et nytt problem den dagen du selv vil ta over tastaturet for å endre autentisering eller datamodell. Koden virker, men du husker ikke hvilke filer som eier logikken eller hvorfor en bestemt løsning ble valgt.
 
-Tar vi husanalogien fra Modul 1 et steg videre, blir løsningen tydelig. Når håndverkere pusser opp mens du er på jobb, trenger du ikke en skriftlig rapport hver gang de skrur i en skrue eller bytter en lyspære. Det tar `git log` seg av. Hvis de derimot flytter stoppekrana eller legger opp en ny hovedkurs, må de oppdatere **kursfortegnelsen i sikringsskapet** før de går for dagen.
+Tenk på en håndverker som pusser opp mens du er på jobb. Du trenger ikke en skriftlig rapport hver gang det skrus i en skrue eller byttes en lyspære. Det tar `git log` seg av. Hvis håndverkeren derimot flytter stoppekrana eller legger opp en ny hovedkurs, må kursfortegnelsen i **sikringsskapet** oppdateres før arbeidsdagen er over.
 
 ## Aktiv kontekst mot passiv lagring
 
