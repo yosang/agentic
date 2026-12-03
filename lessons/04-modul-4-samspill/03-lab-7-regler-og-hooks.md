@@ -1,5 +1,5 @@
 ---
-title: "Lab 8 Hooks"
+title: "Lab 9 Hooks"
 description: "Løft sjekkene fra Nivå 1 til Nivå 2 med en slank AGENTS.md og Nivå 3 med deterministiske livssyklus hooks."
 order: 3
 duration: "25 min"

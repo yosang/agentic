@@ -21,7 +21,7 @@ Alt er lagt opp som en praktisk fagskolemodul uten unødvendig teori. Du bygger 
 
 ## Hva du kan når du er ferdig
 
-Når du har jobbet deg gjennom alle ni labbene, sitter du igjen med fem konkrete ferdigheter du kan ta med deg rett inn i egne prosjekter og studier.
+Når du har jobbet deg gjennom alle ti labbene, sitter du igjen med fem konkrete ferdigheter du kan ta med deg rett inn i egne prosjekter og studier.
 
 1. Du kan bruke korte `AGENTS.md` filer (fra ren HTML og CSS til fullstack) og slanke `SKILL.md` mapper med gradvis innlasting via `references/` som fungerer likt på tvers av Antigravity, GitHub Copilot, Claude Code og Cursor.
 2. Du kan bygge små, deterministiske sjekkskript i innebygd Node (uten eksterne pakker) som fanger feil mekanisk med exit kode `0` eller `1`.

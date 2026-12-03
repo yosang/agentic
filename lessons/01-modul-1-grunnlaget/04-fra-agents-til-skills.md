@@ -1,24 +1,24 @@
 ---
 title: "Fra AGENTS.md til SKILL.md"
-description: "Hvorfor vi ikke legger alle oppskrifter inn i AGENTS.md, hvordan en SKILL.md mappe er bygget opp, og sjekk av demo-app før neste modul."
+description: "Hvorfor vi ikke legger alle regler om språk og design inn i AGENTS.md, og hvordan en SKILL.md mappe er bygget opp med gradvis innlasting."
 order: 4
-duration: "8 min"
+duration: "7 min"
 kind: "fagstoff"
 ---
 
 ## Når AGENTS.md alene ikke strekker til
 
-I Lab 1 fungerte `AGENTS.md` utmerket fordi reglene var korte og gjaldt hver eneste fil i den mappen. Utfordringen dukker opp når et prosjekt vokser og du også får faste prosedyrer som bare trengs iblant, slik som sikkerhetskontroll av `git diff`, automatisk oppsett av prosjektfiler eller trinnvis bygging av nye API endepunkter.
+I Lab 1 fungerte `AGENTS.md` utmerket fordi reglene var korte og låste selve arkitekturen i `lab/my-website/`. Men hvis du åpner nettsiden agenten nettopp bygget og ser nøye etter, vil du ofte legge merke til typiske KI uvaner. Språkmodeller elsker å strø rundt seg med små badge merker over overskrifter, tankestreker (`—`) i løpende tekst, tunge skygger på kort og generisk reklametekst.
 
-Legger du ti slike lange oppskrifter rett inn i `AGENTS.md`, er du tilbake i fellen fra leksjon 1 der hundrevis av linjer lastes inn på hver eneste melding.
+Fristelsen er å lime tretti nye punkter om design og språk rett inn i `AGENTS.md`. Gjør du det, er du tilbake i fellen fra leksjon 1 der hele kontekstvinduet fylles opp av stilregler på hver eneste melding. I tillegg må du kopiere de samme reglene manuelt inn i neste prosjekt.
 
 ## Slik er en Agent Skill bygget opp
 
-Løsningen er å flytte oppgavespesifikke oppskrifter og verktøy ut i egne mapper kalt **Agent Skills**. En slik mappe består av en `SKILL.md` fil og eventuelt to undermapper kalt `references/` og `scripts/`.
+Løsningen er å flytte gjenbrukbare sjekklister, designkrav og arbeidsflyter ut i egne mapper kalt **Agent Skills**. En slik mappe består av en `SKILL.md` fil og eventuelt to undermapper kalt `references/` og `scripts/`.
 
 ```text
 min-ferdighet/
-├── SKILL.md          # Kort hovedfil med YAML øverst og stegvis oppskrift
+├── SKILL.md          # Kort hovedfil med YAML øverst og tydelige regler
 ├── references/       # Ekstra sjekklister eller maler som kun leses ved behov
 └── scripts/          # Små skript i Node eller Bash som gjør eksakte sjekker
 ```
@@ -35,21 +35,4 @@ Denne måten å laste informasjon på kalles gradvis innlasting, på engelsk *pr
 
 Fordi alt er vanlige tekstfiler og standard skript, fungerer den samme mappen på tvers av Antigravity, GitHub Copilot, Claude Code og Cursor (*Build once, run on any agent*).
 
-## Klargjør demo-app før vi går over til Node
-
-Fra og med Modul 2 skrur vi opp tempoet et hakk og begynner å bygge ekte `SKILL.md` mapper med Node skript. Da bruker vi øvingsprosjektet `demo-app/` som ligger i dette prosjektet. Det har null eksterne avhengigheter og krever kun Node 20 eller nyere.
-
-Åpne terminalen i roten av dette prosjektet og kjør disse to kommandoene for å se at alt er klart.
-
-```bash
-node -v
-cd demo-app && npm test
-```
-
-Du skal se et versjonsnummer som `v22.x.x` (eller `v20.x.x`) og følgende svar fra testen.
-
-```text
-Alle tester i demo-app bestod.
-```
-
-Hvis du vil se øvingsappen i nettleseren, starter du den med `npm start` inne i `demo-app/`, åpner `http://localhost:4000`, og trykker `Ctrl + C` for å stoppe den igjen.
+I neste leksjon bygger du din aller første `SKILL.md` (helt uten Node kode eller skript ennå) for å luke bort typiske KI uvaner fra nettsiden du lagde i Lab 1.

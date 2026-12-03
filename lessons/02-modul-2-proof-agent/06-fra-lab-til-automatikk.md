@@ -8,7 +8,7 @@ kind: "fagstoff"
 
 ## Fra manuell kommando til ekte agentflyt
 
-I Lab 2 og Lab 3 kjørte du skriptene `check-copy.mjs` og `prepare-diff.mjs` manuelt i terminalen for å forstå nøyaktig hva som skjer under panseret. I vanlig utvikling trenger du ikke skrive de kommandoene selv.
+I Lab 3 og Lab 4 kjørte du skriptene `check-copy.mjs` og `prepare-diff.mjs` manuelt i terminalen for å forstå nøyaktig hva som skjer under panseret. I vanlig utvikling trenger du ikke skrive de kommandoene selv.
 
 Prøv å legge inn en liten feil i `demo-app/server.js` (for eksempel kommentere ut `return;` etter `res.end(...)` på `/api/tasks`), og be KI agenten din i editoren om å kontrollere diffen etter reglene i `proof-verify`. Da kjører agenten `prepare-diff.mjs` selv, starter en separat kontrollagent (subagent), kjører `npm test`, og rapporterer `### FAIL` med eksakt fil, linjenummer og feilmelding.
 
@@ -40,13 +40,13 @@ For det tredje lastes bare `name` og `description` inn i minnet ved oppstart sel
 
 ## Tre nivåer av automatikk i ekte prosjekter
 
-Når du senere skal ta med deg det du bygde i Lab 2 og Lab 3 inn i et ekte prosjekt, velger du hvor sterkt sjekkene skal håndheves. I Modul 2 og Modul 3 holder vi oss kun på **Nivå 1** for ferdighetene slik at du blir helt trygg på `SKILL.md` formatet. **Nivå 2** og **Nivå 3** for sjekkskriptene setter du i system i **Lab 8** mot slutten av Modul 4.
+Når du senere skal ta med deg det du bygde i Lab 3 og Lab 4 inn i et ekte prosjekt, velger du hvor sterkt sjekkene skal håndheves. I Modul 2 og Modul 3 holder vi oss kun på **Nivå 1** for ferdighetene slik at du blir helt trygg på `SKILL.md` formatet. **Nivå 2** og **Nivå 3** for sjekkskriptene setter du i system i **Lab 9** mot slutten av Modul 4.
 
 | Nivå | Mekanisme | Hvor den bor | Hvor du lærer det |
 | :--- | :--- | :--- | :--- |
 | Nivå 1 Oppdagelse | Flyttbare `SKILL.md` mapper | `.agents/skills/<navn>/SKILL.md` eller globalt | Modul 2 og Modul 3 (her er vi nå) |
-| Nivå 2 Faste regler | Prosjektinstruks som alltid er lastet | `AGENTS.md` i prosjektmappen | Modul 1 (grunnlag) og Modul 4 (Lab 8) |
-| Nivå 3 Deterministisk automatikk | Livssyklus hooks som kjører skript etter filredigering | Verktøyets hook konfigurasjon (for eksempel `hooks.json`) | Modul 4 (Lab 8) |
+| Nivå 2 Faste regler | Prosjektinstruks som alltid er lastet | `AGENTS.md` i prosjektmappen | Modul 1 (grunnlag) og Modul 4 (Lab 9) |
+| Nivå 3 Deterministisk automatikk | Livssyklus hooks som kjører skript etter filredigering | Verktøyets hook konfigurasjon (for eksempel `hooks.json`) | Modul 4 (Lab 9) |
 
 ## Slik bruker du dette videre i workshopen
 

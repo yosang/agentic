@@ -1,5 +1,5 @@
 ---
-title: "Lab 9 Kodekart"
+title: "Lab 10 Kodekart"
 description: "Legg en snubletråd i AGENTS.md, bygg ferdigheten architecture-trail, og test at den tier stille på småting og oppdaterer sikringsskapet ved arkitekturendringer."
 order: 2
 duration: "25 min"
@@ -10,7 +10,7 @@ kind: "lab"
 
 Du skal bygge en mekanisme som holder kodekartet og arkitekturloggen i `demo-app` oppdatert uten å spise opp kontekstvinduet til vanlig.
 
-1. En kort snubletråd i `demo-app/AGENTS.md` (fra Lab 8).
+1. En kort snubletråd i `demo-app/AGENTS.md` (fra Lab 9).
 2. Ferdigheten `lab/skills/architecture-trail/SKILL.md` som oppdaterer `docs/README.md` og `developerlog.md`.
 3. To praktiske tester (en liten tekstendring som *ikke* skal utløse sporing, og en lagringsendring som *skal* oppdatere sikringsskapet).
 
@@ -67,7 +67,7 @@ Skriv maks 2 til 3 setninger i raden som svarer på tre ting.
 
 ## Steg 3 Legg inn snubletråden i demo-app/AGENTS.md
 
-Åpne `demo-app/AGENTS.md` som du opprettet i Lab 8, og legg til disse fire linjene nederst.
+Åpne `demo-app/AGENTS.md` som du opprettet i Lab 9, og legg til disse fire linjene nederst.
 
 ```markdown
 ## Arkitekturspor og dokumentasjon

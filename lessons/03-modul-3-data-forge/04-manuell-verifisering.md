@@ -8,7 +8,7 @@ kind: "lab"
 
 ## Hvorfor grønne tester ikke er hele sannheten
 
-Etter Lab 5 svarer `npm test` med grønt lys. Likevel er det en viktig begrensning du alltid må huske når en KI agent skriver både koden og testene. Agenten tester kun det du ba om i bestillingen, aldri det du glemte å nevne.
+Etter Lab 6 svarer `npm test` med grønt lys. Likevel er det en viktig begrensning du alltid må huske når en KI agent skriver både koden og testene. Agenten tester kun det du ba om i bestillingen, aldri det du glemte å nevne.
 
 Derfor avslutter du alltid en ny funksjon med å faktisk bruke appen selv som et menneske.
 
@@ -59,7 +59,7 @@ Det er to konkrete grunner til at agenten hoppet over Fase 1 her.
 
 For det første befant du deg i den samme samtalen der Fase 1 allerede var godkjent for `POST /api/tasks`. Modellen tolket en 20 linjers duplikatsjekk som en liten justering på oppgaven dere allerede holdt på med, ikke en ny funksjon.
 
-For det andre er setningen `STOP og vent på godkjenning` inne i `phase-1-plan.md` fortsatt bare myk tekst. Modellen følger den nesten alltid når du starter en ny oppgave og peker på ferdigheten, men tar ofte snarveier på oppfølgingsspørsmål senere i samme chat. Det er nettopp derfor **Modul 4 (Lab 6)** innfører en mekanisk fasesjekk med tilstandsfil på disk.
+For det andre er setningen `STOP og vent på godkjenning` inne i `phase-1-plan.md` fortsatt bare myk tekst. Modellen følger den nesten alltid når du starter en ny oppgave og peker på ferdigheten, men tar ofte snarveier på oppfølgingsspørsmål senere i samme chat. Det er nettopp derfor **Modul 4 (Lab 7)** innfører en mekanisk fasesjekk med tilstandsfil på disk.
 
 ## Tommelfingerregelen erfarne utviklere bruker
 

@@ -75,7 +75,7 @@ Gå tilbake til roten av prosjektet (`cd ..`) og legg til en linje under `comman
     format: scripts.format ? "npm run format" : null,
 ```
 
-Fordi `feature-slice/SKILL.md` fra Lab 5 sjekker om `package.json` eller `discover.mjs` er nyere enn manifestet, vil agenten selv regenerere `demo-app.manifest.json` neste gang du bruker den i Steg 6.
+Fordi `feature-slice/SKILL.md` fra Lab 6 sjekker om `package.json` eller `discover.mjs` er nyere enn manifestet, vil agenten selv regenerere `demo-app.manifest.json` neste gang du bruker den i Steg 6.
 
 ## Steg 5 Koble formatering inn i Fase 3 og lesbarhet inn i Fase 2
 
@@ -102,7 +102,7 @@ Nå bruker du både det oppgraderte `feature-slice` oppsettet og regelen fra for
 
 > Bruk `lab/skills/feature-slice` til å legge til et `DELETE /api/tasks/:id` endepunkt i `demo-app/server.js` som sletter oppgaven med gitt `id` og returnerer `204 No Content`, samt `404` hvis oppgaven ikke finnes.
 
-Observer forskjellen fra første runde i Lab 5.
+Observer forskjellen fra første runde i Lab 6.
 
 1. Fordi `feature-slice/SKILL.md` sjekker alderen på filene, oppdager agenten selv at `demo-app.manifest.json` er eldre enn `package.json` og `discover.mjs`, og regenererer manifestet med `npm run format` før den lager planen.
 
