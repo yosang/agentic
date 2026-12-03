@@ -40,14 +40,14 @@ For det tredje lastes bare `name` og `description` inn i minnet ved oppstart sel
 
 ## Tre nivåer av automatikk i ekte prosjekter
 
-Når du senere skal ta med deg det du bygde i Lab 1 og Lab 2 inn i et ekte prosjekt, velger du hvor sterkt sjekkene skal håndheves.
+Når du senere skal ta med deg det du bygde i Lab 1 og Lab 2 inn i et ekte prosjekt, velger du hvor sterkt sjekkene skal håndheves. I Modul 1 og Modul 2 holder vi oss kun på **Nivå 1** slik at du først blir trygg på selve `SKILL.md` formatet. **Nivå 2** og **Nivå 3** bygger du praktisk i **Lab 7** mot slutten av Modul 3.
 
-| Nivå | Mekanisme | Hvor den bor | Når den kjører |
+| Nivå | Mekanisme | Hvor den bor | Hvor du lærer det |
 | :--- | :--- | :--- | :--- |
-| Nivå 1 Oppdagelse | Flyttbare `SKILL.md` mapper | `.agents/skills/<navn>/SKILL.md` eller globalt | Når modellen vurderer at oppgaven treffer `description` |
-| Nivå 2 Faste regler | Prosjektinstruks som alltid er lastet | `AGENTS.md` i roten av prosjektet | Ligger alltid i minnet og minner agenten om å kjøre sjekkskript før commit |
-| Nivå 3 Deterministisk automatikk | Livssyklus hooks (`hooks.json` eller tilsvarende i editoren) | Prosjektets eller verktøyets hook konfigurasjon | Kjører `check-copy.mjs` automatisk som skript etter filredigering, uten at modellen trenger å huske det |
+| Nivå 1 Oppdagelse | Flyttbare `SKILL.md` mapper | `.agents/skills/<navn>/SKILL.md` eller globalt | Modul 1 og Modul 2 (her er vi nå) |
+| Nivå 2 Faste regler | Prosjektinstruks som alltid er lastet | `AGENTS.md` i roten av prosjektet | Modul 3 (Lab 7) |
+| Nivå 3 Deterministisk automatikk | Livssyklus hooks som kjører skript etter filredigering | Verktøyets hook konfigurasjon (for eksempel `hooks.json`) | Modul 3 (Lab 7) |
 
 ## Slik bruker du dette videre i workshopen
 
-Vi lar med vilje ferdighetene ligge i `lab/skills/` gjennom resten av kurset slik at alt holdes ryddig og isolert mens du lærer. I Modul 2 bygger du **Data Forge** mønsteret med prosjektmanifester og faseinndelt utvikling, og i Modul 3 tar du steget videre med tilstandsfil, GitHub Actions og hvordan du flytter ferdige ferdigheter over i dine egne prosjekter.
+Vi lar med vilje ferdighetene ligge i `lab/skills/` gjennom resten av kurset slik at alt holdes ryddig og isolert mens du lærer. I Modul 2 bygger du **Data Forge** mønsteret med prosjektmanifester og faseinndelt utvikling, og i Modul 3 tar du steget videre med tilstandsfil, GitHub Actions, `AGENTS.md` og hooks.
