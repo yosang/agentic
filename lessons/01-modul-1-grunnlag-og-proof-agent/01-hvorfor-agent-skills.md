@@ -1,27 +1,14 @@
 ---
 title: "Hvorfor Agent Skills"
-description: "Start fra null. Forstå forskjellen på chat, AGENTS.md og SKILL.md, og verifiser at øvingsprosjektet demo-app kjører lokalt."
+description: "Slik er en SKILL.md mappe bygget opp teknisk med gradvis innlasting, og slik sjekker du at øvingsprosjektet demo-app kjører lokalt."
 order: 1
-duration: "12 min"
+duration: "8 min"
 kind: "fagstoff"
 ---
 
-## Læringsmål for leksjonen
+## Fra mental modell til mappestruktur
 
-Etter denne leksjonen vet du nøyaktig hva en `SKILL.md` mappe er, hvorfor den slår lange engangsprompter, og du har verifisert at øvingsprosjektet `demo-app/` fungerer på maskinen din.
-
-## Problemet alle møter med KI i utvikling
-
-Når du åpner en ny chat i en kodeeditor, starter språkmodellen alltid helt blank. Du forklarer hvordan du liker at kode skal skrives, hvilke språkregler du følger og hvordan tester skal kjøres. Så snart du åpner en ny samtale neste dag, er alt glemt.
-
-Mange løser dette første steget ved å legge en `AGENTS.md` (eller `.cursorrules`) i roten av prosjektet. Det er nyttig for regler som alltid gjelder i akkurat det ene prosjektet, men det skaper to problemer når du jobber på flere prosjekter.
-
-1. Alle instruksjoner lastes inn i minnet på hver eneste melding, selv når de ikke er relevante. Etter hvert som kontekstvinduet fylles opp, begynner modellen å glemme viktige detaljer.
-2. En regel du forbedrer i ett prosjekt må kopieres manuelt til alle andre prosjekter du jobber med.
-
-## Hva en SKILL.md mappe faktisk er
-
-En **Agent Skill** er ganske enkelt en liten mappe med en `SKILL.md` fil og eventuelt to undermapper kalt `references/` og `scripts/`.
+I forrige leksjon så du hvorfor agenten bør ha en kort innholdsfortegnelse i minnet og bare bla opp detaljene når oppgaven krever det. Teknisk løses dette med en liten mappe kalt en **Agent Skill**, som består av en `SKILL.md` fil og eventuelt undermappene `references/` og `scripts/`.
 
 ```text
 min-ferdighet/
@@ -30,7 +17,9 @@ min-ferdighet/
 └── scripts/          # Små skript i Node eller Bash som gjør eksakte sjekker
 ```
 
-Grunnen til at denne strukturen fungerer så godt heter gradvis innlasting, på engelsk *progressive disclosure*. En agent leser filene i tre steg og laster kun det som trengs.
+## Innlasting i tre steg
+
+Denne måten å laste informasjon på kalles gradvis innlasting, på engelsk *progressive disclosure*. Agenten leser mappen i tre tydelige steg slik at kontekstvinduet holdes rent.
 
 | Steg | Hva agenten leser | Hvorfor det sparer kontekst |
 | :--- | :--- | :--- |
