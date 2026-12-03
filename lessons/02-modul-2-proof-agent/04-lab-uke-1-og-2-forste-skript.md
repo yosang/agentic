@@ -1,6 +1,6 @@
 ---
 title: "Lab 3 Bygg ditt første sjekkskript"
-description: "Nå lager vi en ny SKILL.md mappe kalt copy-guard, kobler på et deterministisk sjekkskript i Node uten pakker, og fanger ekte feil i demo-app."
+description: "Nå lager vi en ny SKILL.md mappe kalt copy-guard, kobler på et fast sjekkskript i Node uten pakker, og fanger ekte feil i demo-app."
 order: 4
 duration: "35 min"
 kind: "lab"
@@ -13,7 +13,7 @@ Du skal lage en ferdighet kalt `copy-guard` inne i `lab/` mappen. Den skal best�
 1. `lab/skills/copy-guard/SKILL.md` som forklarer agenten når og hvordan skriptet skal brukes.
 2. `lab/skills/copy-guard/scripts/check-copy.mjs` som leser tekstfiler i en valgfri mappe og stopper med exit kode `1` hvis den finner tankestreker (`—`), midtpunkt (`·`) eller kolon i en overskrift.
 
-Du trenger ikke installere en eneste npm pakke. Alt bruker innebygde moduler i Node.
+Du trenger ikke installere en eneste npm pakke. Alt bruker innebygde moduler i Node. På fagspråket kalles slike skript *deterministiske* fordi samme fil alltid gir nøyaktig samme svar uten gjetting, i motsetning til en språkmodell som kan overse en feil fra gang til gang.
 
 ## Steg 1 Opprett mappene
 
@@ -39,7 +39,7 @@ Opprett filen `lab/skills/copy-guard/SKILL.md` og lim inn innholdet under.
 ---
 name: copy-guard
 description: >-
-  Deterministisk språksjekk for HTML, Markdown og UI tekst. Kjør alltid
+  Mekanisk språksjekk for HTML, Markdown og UI tekst. Kjør alltid
   etter redigering av tekstfiler for å fange tankestreker, midtpunkt og
   kolon i overskrifter med eksakt linjenummer.
 ---
@@ -173,7 +173,7 @@ const files = collectFiles(path.resolve(target));
 // Flatten per-file finding arrays into a single list
 const allFindings = files.flatMap(checkFile);
 
-// Exit 1 lets CI pipelines and coding agents detect failure deterministically
+// Exit 1 lets CI pipelines and coding agents detect failure reliably
 if (allFindings.length > 0) {
     for (const item of allFindings) {
         console.log(`${item.filePath}:${item.lineNumber} [${item.rule}] ${item.text}`);

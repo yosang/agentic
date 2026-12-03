@@ -1,6 +1,6 @@
 # Agent Skills workshop
 
-Praktisk kursportal og øvingsprosjekt for å lære flyttbare `SKILL.md` ferdigheter, deterministiske skript, **Proof Agent** og **Data Forge** fra grunnen av.
+Praktisk kursportal og øvingsprosjekt for å lære flyttbare `SKILL.md` ferdigheter, faste sjekkskript, **Proof Agent** og **Data Forge** fra grunnen av.
 
 - `lessons/` inneholder hele kurset som rene `.md` filer.
 - `demo-app/` er et lite, selvstendig øvingsprosjekt uten eksterne pakker som alle øvelsene testes mot.

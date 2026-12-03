@@ -8,7 +8,7 @@ export default function HomePage() {
     <article className="reading-stage">
       <h1 className="hero-title">Agent Skills i praksis</h1>
       <p className="hero-lead">
-        En praktisk workshop fra bunnen av i flyttbare agentferdigheter, deterministiske skript,
+        En praktisk workshop fra bunnen av i flyttbare agentferdigheter, faste sjekkskript,
         Proof Agent og Data Forge. Alt bygges steg for steg i lab mappen og testes direkte mot det
         medfølgende øvingsprosjektet i demo-app.
       </p>

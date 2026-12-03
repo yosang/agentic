@@ -46,7 +46,7 @@ Når du senere skal ta med deg det du bygde i Lab 3 og Lab 4 inn i et ekte prosj
 | :--- | :--- | :--- | :--- |
 | Nivå 1 Oppdagelse | Flyttbare `SKILL.md` mapper | `.agents/skills/<navn>/SKILL.md` eller globalt | Modul 2 og Modul 3 (her er vi nå) |
 | Nivå 2 Faste regler | Prosjektinstruks som alltid er lastet | `AGENTS.md` i prosjektmappen | Modul 1 (grunnlag) og Modul 4 (Lab 9) |
-| Nivå 3 Deterministisk automatikk | Livssyklus hooks som kjører skript etter filredigering | Verktøyets hook konfigurasjon (for eksempel `hooks.json`) | Modul 4 (Lab 9) |
+| Nivå 3 Fast automatikk | Livssyklus hooks som kjører skript etter filredigering | Verktøyets hook konfigurasjon (for eksempel `hooks.json`) | Modul 4 (Lab 9) |
 
 ## Slik bruker du dette videre i workshopen
 
