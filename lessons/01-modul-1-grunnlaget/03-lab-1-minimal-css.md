@@ -37,25 +37,18 @@ Opprett filen `lab/my-website/AGENTS.md` og lim inn innholdet under. Les gjennom
 ```markdown
 # Regler for HTML og CSS i denne mappen
 
-Alle filer i dette prosjektet skal følge ren, modulær CSS arkitektur uten JavaScript eller eksterne rammeverk.
+Bygg ren, semantisk HTML og modulær CSS uten JavaScript eller eksterne rammeverk.
 
-## Mappestruktur som skal brukes
+## Arkitektur og struktur
 
-- `index.html` skal kun lenke til `css/styles.css`. Bruk aldri `style=""` attributter eller `<style>` blokker i HTML.
+- `index.html` skal kun lenke til `css/styles.css`. Ingen inline `style=""` attributter eller `<style>` blokker.
 - `css/styles.css` skal kun inneholde `@import url(...)` linjer, ingen direkte CSS regler.
-- Grunnmuren skal ligge i `css/imports/` fordelt på `variables.css`, `reset.css`, `links.css` og `layout.css`.
-- Komponenter skal ligge som egne filer i `css/` (for eksempel `nav.css`, `buttons.css` og `cards.css`).
-
-## Faste krav til CSS og HTML
-
-- Definer farger, avstander (`--spacing-sm`, `--spacing-md`, `--spacing-lg`), `--radius` og sidepadding (`--breathing-mobile`, `--breathing-tablet`, `--breathing-desktop`) i `:root` inne i `variables.css`, og bruk variablene overalt.
-- Sett opp sticky footer i `layout.css` med `min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto;`.
-- Bygg mobilmeny uten JavaScript ved å bruke `<details class="mobile-menu"><summary>Meny</summary>...</details>` sammen med `.desktop-nav`.
-- Skriv mobile-first CSS med bruddpunkter på `@media (min-width: 740px)` og `@media (min-width: 1200px)`.
-- Bruk 4 mellomrom til innrykk i alle HTML og CSS filer.
+- Legg grunnmuren (`variables.css`, `reset.css` og `layout.css`) i `css/imports/`, og del opp komponenter i egne CSS filer under `css/`.
+- Samle farger, avstander og avrunding som CSS variabler i `:root` i `variables.css` og bruk dem konsekvent.
+- Skriv mobile-first og responsiv CSS, inkludert en enkel navigasjon som fungerer på både mobil og desktop uten JavaScript.
 ```
 
-Hele filen er på rundt 20 linjer. Den prøver ikke å lære modellen hva HTML eller CSS er, den setter bare krystallklare rammer for arkitekturen i dette huset.
+Hele filen er på ti linjer. Legg merke til hva vi bevisst *ikke* skriver. Vi detaljstyrer verken variabelnavn, pikselverdier eller akkurat hvordan mobilmenyen kodes. Agenten får frihet til å løse detaljene selv innenfor de faste rammene, akkurat slik du lærte i første leksjon.
 
 ## Steg 3 La agenten bygge nettsiden innenfor rammene
 
@@ -67,7 +60,7 @@ Pass på at du har øvingsprosjektet åpent som aktivt workspace i editoren din.
 
 Når agenten er ferdig, gjør du to raske sjekker.
 
-1. Åpne `lab/my-website/css/styles.css`. Bekreft at den *kun* inneholder `@import url(...)` linjer, og sjekk at `variables.css`, `reset.css` og `layout.css` ligger ryddig under `css/imports/` uten en eneste linje JavaScript eller inline CSS i `index.html`.
-2. Åpne `lab/my-website/index.html` direkte i nettleseren (dobbeltklikk på filen eller bruk Live Server), og gjør nettleservinduet smalt og bredt. Se at `<details>` mobilmenyen bytter til desktop meny ved `740px` helt uten JavaScript.
+1. Åpne `lab/my-website/css/styles.css`. Bekreft at den *kun* inneholder `@import url(...)` linjer, at `variables.css`, `reset.css` og `layout.css` ligger ryddig under `css/imports/`, og at `index.html` har null inline CSS og null JavaScript.
+2. Åpne `lab/my-website/index.html` direkte i nettleseren (dobbeltklikk på filen eller bruk Live Server), og gjør nettleservinduet smalt og bredt for å sjekke at layouten og navigasjonen fungerer responsivt.
 
 Du har nå sett effekten av en presis `AGENTS.md` i praksis. I de to siste korte leksjonene i Modul 1 ser vi hvor grensen går for `AGENTS.md`, og hvorfor vi trenger **Agent Skills** (`SKILL.md` og skript) når oppgavene blir større.
