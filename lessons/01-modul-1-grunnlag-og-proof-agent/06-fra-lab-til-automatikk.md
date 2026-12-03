@@ -18,7 +18,23 @@ Hvis du lurer på hvorfor `copy-guard` og `proof-verify` ikke slo inn helt autom
 
 For det første skanner agenten kun prosjektet du har åpent som aktivt workspace (pluss dine globale innstillinger) ved oppstart. Ferdigheter som ligger i en annen mappe på disken blir ikke synlige i konteksten.
 
-For det andre er `lab/skills/` vår egen treningsmappe i denne workshopen, ikke en standard sti som editoren skanner automatisk. Skal ferdigheter oppdages av seg selv, må de ligge i prosjektets `.agents/skills/<navn>/SKILL.md` (eller registreres i `.agents/skills.json`), eller i brukerens globale skills mappe (som `~/.gemini/config/skills/<navn>/SKILL.md` i Antigravity).
+For det andre er `lab/skills/` vår egen treningsmappe i denne workshopen, ikke en standard sti som editoren skanner automatisk. Skal ferdigheter oppdages av seg selv i et prosjekt, oppretter du mappen `.agents/` helt i roten av prosjektet, rett ved siden av `package.json` og `README.md` (samme sted som `.git/` og `.github/`).
+
+```text
+mitt-prosjekt/
+├── .agents/
+│   └── skills/
+│       ├── copy-guard/
+│       │   ├── SKILL.md
+│       │   └── scripts/
+│       └── proof-verify/
+│           ├── SKILL.md
+│           └── scripts/
+├── package.json
+└── README.md
+```
+
+Vil du heller at ferdigheten skal gjelde i alle prosjekter du åpner, legger du den i brukerens globale skills mappe under hjemmemappen din (`C:\Users\<brukernavn>\.gemini\config\skills\` på Windows, eller `~/.gemini/config/skills/` på Mac og Linux for Antigravity).
 
 For det tredje lastes bare `name` og `description` inn i minnet ved oppstart selv når en ferdighet er oppdaget. Ber du om en ren diff kontroll uten å redigere tekstfiler, vil ikke `copy-guard` slå inn fordi beskrivelsen sier at den skal kjøre *etter redigering av tekstfiler*.
 
