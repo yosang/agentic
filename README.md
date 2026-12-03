@@ -23,6 +23,3 @@ npm run dev
 | `npm run build` | Bygger alle Markdown leksjoner som statiske sider |
 | `npm run typecheck` | Kjører `tsc --noEmit` |
 
-## Publisere med passord på Vercel Pro
-
-Push prosjektet til GitHub og importer det i Vercel. Gå til **Project Settings**, velg **Deployment Protection**, og skru på **Password Protection**. Da kan du også dele kurset med medelever uten å skrive autentiseringskode.
