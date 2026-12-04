@@ -29,8 +29,8 @@ Dette er en liten Node app uten eksterne pakker.
 ## Obligatoriske sjekker før commit
 
 - Kjør `npm test` inne i `demo-app/`.
-- Etter redigering av HTML eller Markdown, kjør `node ../lab/skills/copy-guard/scripts/check-copy.mjs .`.
-- Ved endringer i `server.js` eller tre eller flere filer, kjør uavhengig kontroll etter `../lab/skills/proof-verify/SKILL.md`.
+- Etter redigering av HTML eller Markdown, kjør `node .agents/skills/copy-guard/scripts/check-copy.mjs .`.
+- Ved endringer i `server.js` eller tre eller flere filer, kjør uavhengig kontroll etter `.agents/skills/proof-verify/SKILL.md`.
 ```
 
 Legg merke til lengden. Hele filen er under 20 linjer, så den koster nesten ingenting i kontekstvinduet, samtidig som agenten alltid husker kravene i `demo-app`.
