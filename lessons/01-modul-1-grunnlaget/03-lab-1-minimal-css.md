@@ -48,7 +48,7 @@ Bygg ren, semantisk HTML og modulær CSS uten JavaScript eller eksterne rammever
 - Skriv mobile-first og responsiv CSS, inkludert en enkel navigasjon som fungerer på både mobil og desktop uten JavaScript.
 ```
 
-Hele filen er på ti linjer. Legg merke til hva vi bevisst *ikke* skriver. Vi detaljstyrer verken variabelnavn, pikselverdier eller akkurat hvordan mobilmenyen kodes. Agenten får frihet til å løse detaljene selv innenfor de faste rammene, akkurat slik du lærte i første leksjon.
+Hele filen er på ti linjer. Legg merke til hva vi bevisst *ikke* skriver. Vi detaljstyrer verken variabelnavn, pikselverdier eller akkurat hvordan mobilmenyen kodes. Agenten får frihet til å løse detaljene selv innenfor de faste rammene.
 
 ## Steg 3 La agenten bygge nettsiden innenfor rammene
 
