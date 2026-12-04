@@ -100,6 +100,8 @@ Fordi denne endringen endrer lagringsmodellen, slår snubletråden i `AGENTS.md`
 1. `demo-app/docs/README.md` er opprettet med tabellen *Hvor i koden endrer jeg X?* og eksakte funksjonsnavn å søke på med `Ctrl+F`.
 2. `demo-app/developerlog.md` har fått rad `#1` som forklarer hvorfor lokal JSON fil ble valgt og hva du må passe på ved testing og skriving til disk.
 
+> Merk. Du vil ikke se noen `data/tasks.json` i mappen før serveren faktisk kjøres (testene bruker en midlertidig mappe som ryddes opp etterpå). Kjør `npm start` inne i `demo-app/`, åpne `http://localhost:4000`, og se at `data/tasks.json` opprettes automatisk. Alle endringer du gjør i grensesnittet skrives nå rett til disk og overlever en omstart av serveren, i motsetning til en array i minnet som forsvinner så snart serveren stoppes.
+
 ## Steg 6 Ta tilbake tastaturet på 20 sekunder
 
 Når du senere kommer tilbake til et prosjekt du ikke har rørt på flere uker, har du nå to raske veier inn i koden.
