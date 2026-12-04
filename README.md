@@ -5,6 +5,7 @@ Praktisk kursportal og øvingsprosjekt for å lære flyttbare `SKILL.md` ferdigh
 - `lessons/` inneholder hele kurset som rene `.md` filer.
 - `demo-app/` er et lite, selvstendig øvingsprosjekt uten eksterne pakker som alle øvelsene testes mot.
 - `lab/` er mappen der du bygger dine egne ferdigheter, skript og manifester.
+- `docs/` inneholder delbare fagmoduloversikter på [norsk](docs/fagmodul-nb.md) og [engelsk](docs/fagmodul-en.md) som oppsummerer innholdet og alle fem modulene.
 
 ## Kom i gang
 
