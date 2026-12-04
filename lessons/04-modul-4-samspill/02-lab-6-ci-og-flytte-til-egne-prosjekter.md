@@ -10,6 +10,13 @@ kind: "lab"
 
 En lokal ferdighet hjelper deg mens du sitter i editoren. Når du i tillegg legger de raske Node skriptene dine inn i **GitHub Actions**, fanger du feil selv når du committer raskt fra en annen maskin eller samarbeider med medelever som ikke har installert ferdighetene dine lokalt.
 
+Du lurer kanskje på hvorfor du trenger GitHub Actions når du i dag kan koble Claude, GitHub Copilot eller andre KI agenter rett på repoet. Forskjellen er viktig:
+
+- **Mekanisk og forutsigbar:** En GitHub Action kjører `npm test` og `check-copy.mjs` helt deterministisk (`exit 0` eller `1`). Den glemmer aldri en fil, hallusinerer ikke, koster null tokens og kan brukes som en hard port som hindrer merge ved feil.
+- **Følger repoet for alle:** Arbeidsflyten ligger i selve prosjektet og kjører likt for alle som pusher, uansett hvilken editor, KI agent eller konto de bruker (eller om de skriver kode helt uten KI).
+
+I praksis utfyller de hverandre. GitHub Actions passer på de harde, mekaniske kravene på sekunder, mens KI agenter (som `proof-verify` lokalt eller PR gjennomgang i GitHub) brukes der det kreves skjønn og kontekst.
+
 ## Steg 1 Legg til en enkel GitHub Actions arbeidsflyt
 
 Opprett mappen `.github/workflows/` i roten av et prosjekt (du kan teste rett her i prosjektet) og lag filen `.github/workflows/skills-check.yml`.
