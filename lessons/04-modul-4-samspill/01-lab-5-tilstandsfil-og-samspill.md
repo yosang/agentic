@@ -202,7 +202,7 @@ Ta alltid en rask menneskelig kontroll selv når alle automatiske sjekker viser 
 
 Koden og testene ligger der, og alt består. **Men hvorfor er det ikke noe nytt i grensesnittet?**
 
-Sist gang du testet `feature-slice` i Modul 3, oppdaterte agenten `public/index.html` helt av seg selv. Forskjellen ligger i selve bestillingen. I Modul 3 ba du på **brukernivå** («Legg til mulighet for å markere en oppgave som ferdig»), mens du her ba presist på **API nivå** («filtrere oppgaver på `done=true` eller `done=false` i `GET /api/tasks`»). Fordi `feature-slice` holder agenten strengt til planen som ble godkjent i Fase 1, rørte den kun `server.js` og `test.mjs` uten å finne på ekstra endringer i `public/index.html`. Hvis du ønsker endringer i grensesnittet også, er Fase 1 stoppunktet det perfekte stedet å fange det opp før en eneste kodelinje skrives.
+Sist gang du testet `feature-slice` i Modul 3, oppdaterte agenten `public/index.html` helt av seg selv. Forskjellen ligger i selve bestillingen. I Modul 3 ba du på **brukernivå** ("Legg til mulighet for å markere en oppgave som ferdig"), mens du her ba presist på **API nivå** ("filtrere oppgaver på `done=true` eller `done=false` i `GET /api/tasks`"). Fordi `feature-slice` holder agenten strengt til planen som ble godkjent i Fase 1, rørte den kun `server.js` og `test.mjs` uten å finne på ekstra endringer i `public/index.html`. Hvis du ønsker endringer i grensesnittet også, er Fase 1 stoppunktet det perfekte stedet å fange det opp før en eneste kodelinje skrives.
 
 ## Utfordring Gjør det selvgående i demo-app
 
@@ -234,6 +234,6 @@ Jeg vet hva du kanskje tenker nå: *"Det er mye konfigurasjon, og det tar for la
 
 I en liten demo-app på et par hundre linjer er det helt naturlig å føle det slik. Forskjellen merker du først når prosjektet vokser:
 
-- **Du setter det opp én gang, og høster gevinsten hundre ganger.** Selve mappene og skriptene lager du én gang (eller tar med deg fra prosjekt til prosjekt), mens hver nye funksjon etterpå bare krever en enkel setning.
-- **Du fanger stille feil før de blir dyre.** I et ekte prosjekt med innlogging, database og titalls filer er det lett for en agent å ødelegge noe annet mens den fikser én ting. En godkjent plan, automatiske tester og en uavhengig kontrollagent bruker et halvt minutt ekstra nå, men sparer deg for timer med feilsøking senere.
+- **Du setter det opp en gang, og høster gevinsten hundre ganger.** Selve mappene og skriptene lager du en gang (eller tar med deg fra prosjekt til prosjekt), mens hver nye funksjon etterpå bare krever en enkel setning.
+- **Du fanger stille feil før de blir dyre.** I et ekte prosjekt med innlogging, database og titalls filer er det lett for en agent å ødelegge noe annet mens den fikser en ting. En godkjent plan, automatiske tester og en uavhengig kontrollagent bruker et halvt minutt ekstra nå, men sparer deg for timer med feilsøking senere.
 - **Kvaliteten slutter å avhenge av dagsformen.** Når reglene ligger i små filer og mekaniske skript i stedet for i lange chatmeldinger, får du den samme tryggheten uansett hvor stor oppgaven er, hvilken modell du bruker, eller hvem på teamet som åpner neste chat.
