@@ -8,33 +8,31 @@ kind: "lab"
 
 ## Dette skal du bygge i denne øvelsen
 
-Du skal bygge en mekanisme som holder kodekartet og arkitekturloggen i `demo-app` oppdatert uten å spise opp kontekstvinduet til vanlig.
+Du skal bygge en mekanisme som holder kodekartet og arkitekturloggen i `demo-app` oppdatert uten å spise opp kontekstvinduet til vanlig. Pass på at **`demo-app/` er åpnet som aktivt workspace** i editoren (slik den allerede er etter Lab 9), så `AGENTS.md` og `.agents/` lastes automatisk gjennom hele øvelsen.
 
-> Valg av arbeidsflyt. I Steg 1 og 2 starter vi i roten av øvingsrepoet, bygger ferdigheten i `lab/skills/` og kopierer den over til `demo-app/.agents/skills/` før vi bytter workspace til `demo-app/`. Står du fortsatt inne i `demo-app/` som workspace etter Lab 9 og foretrekker å bli der, kan du like gjerne opprette filen rett i `.agents/skills/architecture-trail/SKILL.md` og hoppe over kopieringen. Uansett hvilket valg du tar, er det viktig at `demo-app/` er åpnet som aktivt workspace når du kjører testene i Steg 4 og 5, slik at `AGENTS.md` og `.agents/` i `demo-app/` blir lastet automatisk.
-
-1. Ferdigheten `architecture-trail` (`SKILL.md`) som oppdaterer `docs/README.md` og `developerlog.md`.
-2. En kort snubletråd i `demo-app/AGENTS.md` (fra Lab 9).
+1. Ferdigheten `.agents/skills/architecture-trail/SKILL.md` som oppdaterer `docs/README.md` og `developerlog.md`.
+2. En kort snubletråd i `AGENTS.md` (fra Lab 9).
 3. To praktiske tester i `demo-app/` (en liten tekstendring som *ikke* skal utløse sporing, og en lagringsendring som *skal* oppdatere sikringsskapet).
 
 ## Steg 1 Opprett mappen til ferdigheten
 
-Står du i roten av øvingsrepoet, opprett mappen under `lab/skills/`. (Jobber du direkte i `demo-app/`, oppretter du i stedet `.agents/skills/architecture-trail`.)
+Kjør kommandoen inne i `demo-app/`.
 
 Windows PowerShell.
 
 ```powershell
-New-Item -ItemType Directory -Force lab/skills/architecture-trail
+New-Item -ItemType Directory -Force .agents/skills/architecture-trail
 ```
 
 Mac eller Linux.
 
 ```bash
-mkdir -p lab/skills/architecture-trail
+mkdir -p .agents/skills/architecture-trail
 ```
 
-## Steg 2 Skriv ferdigheten architecture-trail og kopier den til demo-app
+## Steg 2 Skriv ferdigheten architecture-trail
 
-Opprett filen `lab/skills/architecture-trail/SKILL.md` og lim inn innholdet under.
+Opprett filen `.agents/skills/architecture-trail/SKILL.md` inne i `demo-app/` og lim inn innholdet under.
 
 ```markdown
 ---
@@ -69,25 +67,11 @@ Skriv maks 2 til 3 setninger i raden som svarer på tre ting.
 3. Hvilken fallgruve man må passe på ved manuell endring senere.
 ```
 
-Kopier deretter ferdigheten inn i `demo-app/.agents/skills/` slik at `demo-app/` forblir selvstendig (hopp over dette hvis du allerede opprettet filen direkte der).
+> Tips. `SKILL.md` inneholder ingen prosjektnavn eller hardkodede stier. Hvis du også vil ha en kopi samlet sammen med de andre ferdighetene dine i `lab/skills/`, er det bare å kopiere hele `architecture-trail` mappen over dit manuelt uten å endre en eneste linje.
 
-Windows PowerShell.
+## Steg 3 Legg inn snubletråden i AGENTS.md
 
-```powershell
-Copy-Item -Recurse lab/skills/architecture-trail demo-app/.agents/skills/architecture-trail
-```
-
-Mac eller Linux.
-
-```bash
-cp -r lab/skills/architecture-trail demo-app/.agents/skills/architecture-trail
-```
-
-Legg merke til at `SKILL.md` ikke inneholder noen prosjektnavn eller hardkodede stier, så du trenger ikke endre en eneste linje i filen etter at du har kopiert den over.
-
-## Steg 3 Legg inn snubletråden i demo-app/AGENTS.md
-
-Åpne `demo-app/AGENTS.md` som du opprettet i Lab 9, og legg til disse fire linjene nederst.
+Åpne `AGENTS.md` inne i `demo-app/` (som du opprettet i Lab 9), og legg til disse fire linjene nederst.
 
 ```markdown
 ## Arkitekturspor og dokumentasjon
@@ -99,7 +83,7 @@ Legg merke til at `SKILL.md` ikke inneholder noen prosjektnavn eller hardkodede 
 
 ## Steg 4 Test at snubletråden tier stille på hverdagsendringer
 
-Bytt nå workspace til **`demo-app/`** (hvis du startet i roten av øvingsrepoet), slik at editoren automatisk laster `demo-app/AGENTS.md` og `.agents/skills/architecture-trail/SKILL.md`. Start en ny chat og be om en helt vanlig tekstendring.
+Start en ny chat med **`demo-app/` som aktivt workspace** og be om en helt vanlig tekstendring.
 
 > Endre overskriften `<h1>` i `public/index.html` til `Dagens oppgaver`.
 
