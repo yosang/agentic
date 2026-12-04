@@ -223,3 +223,17 @@ git checkout -- demo-app
 > I demo-app, legg til mulighet for å filtrere oppgaver på alle, aktive og ferdige.
 
 Se forskjellen i Fase 1 planen denne gangen. Nå som du beskriver behovet fra brukerens ståsted, skal agenten foreslå endringer i både `server.js`, `test.mjs` og `public/index.html`, samtidig som tilstandsfilen, `verify-phase.mjs` og `proof-verify` kjører helt av seg selv.
+
+![Fase 1 plan på brukernivå inkluderer nå både server.js, index.html og test.mjs](/images/lab-7-challenge-plan.jpg)
+
+![Hele kjeden fullført med tilstandsfil, tester, UI oppdatering og uavhengig kontroll](/images/lab-7-challenge-done.jpg)
+
+## Hva er egentlig vitsen med alt dette oppsettet
+
+Jeg vet hva du kanskje tenker nå: *"Det er mye konfigurasjon, og det tar for lang tid å sette opp for noe så lite. Hva er egentlig vitsen?"*
+
+I en liten demo-app på et par hundre linjer er det helt naturlig å føle det slik. Forskjellen merker du først når prosjektet vokser:
+
+- **Du setter det opp én gang, og høster gevinsten hundre ganger.** Selve mappene og skriptene lager du én gang (eller tar med deg fra prosjekt til prosjekt), mens hver nye funksjon etterpå bare krever en enkel setning.
+- **Du fanger stille feil før de blir dyre.** I et ekte prosjekt med innlogging, database og titalls filer er det lett for en agent å ødelegge noe annet mens den fikser én ting. En godkjent plan, automatiske tester og en uavhengig kontrollagent bruker et halvt minutt ekstra nå, men sparer deg for timer med feilsøking senere.
+- **Kvaliteten slutter å avhenge av dagsformen.** Når reglene ligger i små filer og mekaniske skript i stedet for i lange chatmeldinger, får du den samme tryggheten uansett hvor stor oppgaven er, hvilken modell du bruker, eller hvem på teamet som åpner neste chat.
