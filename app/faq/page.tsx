@@ -22,8 +22,16 @@ const FAQ_ITEMS: FaqItem[] = [
     paragraphs: [
       <>
         Ja, arkitekturen og selve implementasjonen av kursportalen er bygget med støtte fra KI.
-        Samtidig er kildene og referansene i workshopen helt reelle, blant annet GitHub repoene det
-        er lenket til og mine egne ferdigheter som ble brukt aktivt under utviklingen.
+        Samtidig er kildene og referansene i workshopen helt reelle, blant annet GitHub guiden{" "}
+        <a
+          href="https://blog.github.com/ai-and-ml/github-copilot/build-once-run-on-any-agent-a-practical-guide-to-agent-skills/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Build once, run on any agent
+        </a>{" "}
+        som la grunnlaget for hele opplegget, sammen med mine egne ferdigheter som ble brukt aktivt
+        under utviklingen.
       </>,
       <>
         Ingenting i pensumet er funnet på eller gjettet seg frem til. Jeg har selv gått gjennom hele
