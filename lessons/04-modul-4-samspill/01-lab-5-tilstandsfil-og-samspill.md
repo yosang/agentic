@@ -167,14 +167,44 @@ Før du flytter noe over i `demo-app/`, test at hele kjeden faktisk virker fra r
 Følg med på at alle leddene i kjeden slår inn av seg selv.
 
 1. I Fase 1 foreslår agenten en kort plan og stopper for godkjenning.
-2. Så snart du godkjenner planen, oppretter agenten en ny JSON fil under `lab/.build-state/` med `"completedPhases": [1]`.
-3. Før Fase 2 endrer kode, kjører agenten `verify-phase.mjs <build-id> 2` og får `PASS`.
-4. Etter bygging oppdaterer den tilstandsfilen til `[1, 2]`, kjører `verify-phase.mjs <build-id> 3`, kjører testene i `demo-app/` og kobler til slutt på `proof-verify` før den foreslår commit.
+
+![Fase 1 plan for filtrering på done i GET /api/tasks før godkjenning](/images/lab-7-phase-1-plan.jpg)
+
+2. Så snart du godkjenner planen, oppretter agenten en ny JSON fil under `lab/.build-state/` med `"completedPhases": [1]`, kjører `verify-phase.mjs <build-id> 2`, bygger endringen og testene, og oppdaterer tilstandsfilen før Fase 3.
+
+![Agenten oppretter filter-tasks-done.json, verifiserer Fase 2 og 3, og redigerer server.js og test.mjs](/images/lab-7-phase-2-state-gate.jpg)
+
+3. Etter at formatering og tester består, starter agenten automatisk en uavhengig kontrollagent via `proof-verify`.
+
+![Uavhengig kontrollagent fra proof-verify startes automatisk i Fase 3](/images/lab-7-proof-verifier.png)
+
+4. Til slutt får du en komplett, verifisert oppsummering med `PASS` fra både `verify-phase.mjs`, `npm test` og den uavhengige kontrollagenten.
+
+![Verifisert resultat med PASS fra verify-phase.mjs, tester og uavhengig proof-verify kontroll](/images/lab-7-verified-pass.jpg)
+
+### Manuell kontroll før du går videre
+
+Ta alltid en rask menneskelig kontroll selv når alle automatiske sjekker viser `PASS`. Åpne `demo-app/server.js` og `demo-app/test.mjs` og se hvor den nye koden havnet, og start gjerne serveren (`npm start` inne i `demo-app/`) for å titte på nettsiden på `http://localhost:4000`.
+
+Koden og testene ligger der, og alt består. **Men hvorfor er det ikke noe nytt i grensesnittet?**
+
+Sist gang du testet `feature-slice` i Modul 3, oppdaterte agenten `public/index.html` helt av seg selv. Forskjellen ligger i selve bestillingen. I Modul 3 ba du på **brukernivå** («Legg til mulighet for å markere en oppgave som ferdig»), mens du her ba presist på **API nivå** («filtrere oppgaver på `done=true` eller `done=false` i `GET /api/tasks`»). Fordi `feature-slice` holder agenten strengt til planen som ble godkjent i Fase 1, rørte den kun `server.js` og `test.mjs` uten å finne på ekstra endringer i `public/index.html`. Hvis du ønsker endringer i grensesnittet også, er Fase 1 stoppunktet det perfekte stedet å fange det opp før en eneste kodelinje skrives.
 
 ## Utfordring Gjør det selvgående i demo-app
 
-I *Fra lab til automatikk* i Modul 3 flyttet du ferdighetene inn i `demo-app/.agents/skills/` slik at agenten fant ut av hele flyten på egen hånd uten at du måtte nevne verken faser eller skript.
+I *Fra lab til automatikk* i Modul 3 flyttet du ferdighetene inn i `demo-app/.agents/skills/` slik at agenten fant ut av hele flyten på egen hånd uten at du måtte nevne verken faser eller skript. Nå skal du gjøre det samme med den oppdaterte `feature-slice` ferdigheten, og samtidig teste forskjellen mellom en API bestilling og en brukerbestilling.
 
-Klarer du å gjøre det samme nå med den oppdaterte `feature-slice` ferdigheten, slik at tilstandsfilen og `verify-phase.mjs` kjører automatisk inne i `demo-app/`?
+1. Rull først tilbake testendringene i `demo-app/` slik at du starter med blanke ark.
 
-> Lite hint. Start med å kopiere den oppdaterte `lab/skills/feature-slice/` over til `demo-app/.agents/skills/feature-slice/`. Sjekk deretter stiene to steder: inne i kopien av `verify-phase.mjs` (hvor skal `.build-state/` ligge når `demo-app/` er roten?) og i fasefilene under `references/` (som nå bør peke til `.agents/skills/...` i stedet for `lab/skills/...`). Test til slutt i en ny chat med `demo-app/` som workspace og en helt annen funksjon, for eksempel «Legg til mulighet for å slette alle ferdige oppgaver samtidig», uten å nevne verken tilstandsfil, `verify-phase.mjs` eller faser.
+```bash
+git checkout -- demo-app
+```
+
+2. Gjør `demo-app/` klar for selvstendig automatisering med den nye tilstandsfilen og `verify-phase.mjs`.
+3. Åpne `demo-app/` som workspace i en **helt ny chat**, og vri bestillingen fra API nivå til **brukernivå**, uten å nevne verken `GET /api/tasks`, tilstandsfil, `verify-phase.mjs` eller faser.
+
+> Legg til mulighet for å filtrere oppgaver på alle, aktive og ferdige.
+
+Se forskjellen i Fase 1 planen denne gangen. Nå som du beskriver behovet fra brukerens ståsted, skal agenten foreslå endringer i både `server.js`, `test.mjs` og `public/index.html`, samtidig som tilstandsfilen, `verify-phase.mjs` og `proof-verify` kjører helt av seg selv.
+
+> Lite hint. Start med å kopiere den oppdaterte `lab/skills/feature-slice/` over til `demo-app/.agents/skills/feature-slice/`. Sjekk deretter stiene to steder: inne i kopien av `verify-phase.mjs` (hvor skal `.build-state/` ligge når `demo-app/` er roten?) og i fasefilene under `references/` (som nå bør peke til `.agents/skills/...` og `.build-state/...` i stedet for `lab/...`).
