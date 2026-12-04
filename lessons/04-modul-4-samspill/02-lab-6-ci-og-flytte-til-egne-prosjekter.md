@@ -15,6 +15,8 @@ Du lurer kanskje på hvorfor du trenger GitHub Actions når du i dag kan koble C
 - **Mekanisk og forutsigbar:** En GitHub Action kjører `npm test` og `check-copy.mjs` helt deterministisk (`exit 0` eller `1`). Den glemmer aldri en fil, hallusinerer ikke, koster null tokens og kan brukes som en hard port som hindrer merge ved feil.
 - **Følger repoet for alle:** Arbeidsflyten ligger i selve prosjektet og kjører likt for alle som pusher, uansett hvilken editor, KI agent eller konto de bruker (eller om de skriver kode helt uten KI).
 
+I denne labben ser `check-copy.mjs` bare etter tankestreker og kolon i overskrifter, men potensialet er langt større enn som så. Med nøyaktig samme mønster kan små skript i CI beskytte et repo mot lekkede API nøkler og hemmeligheter, ødelagte lenker, uønskede tredjepartspakker, for store bildefiler eller brudd på arkitekturregler før koden noen gang når `main`.
+
 I praksis utfyller de hverandre. GitHub Actions passer på de harde, mekaniske kravene på sekunder, mens KI agenter (som `proof-verify` lokalt eller PR gjennomgang i GitHub) brukes der det kreves skjønn og kontekst.
 
 ## Steg 1 Legg til en enkel GitHub Actions arbeidsflyt
