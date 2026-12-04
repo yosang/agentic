@@ -34,7 +34,9 @@ body {
   color: var(--surface);
 }
 
-.dark-band ::selection {
+.dark-band ::selection,
+.prose pre::selection,
+.prose pre *::selection {
   background: var(--surface);
   color: var(--ink);
 }
