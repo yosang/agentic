@@ -132,17 +132,31 @@ try {
 
 Bruker du **Claude Code**, **Cursor** eller **GitHub Copilot**, bruker du den samme ideen i verktøyets egen hook fil fra tabellen over, med samme `check-copy.mjs` i bunnen.
 
-### Slik tester du at den faktisk fyrer
+### Slik tester du både Nivå 2 og Nivå 3 i praksis
 
 > Viktig før du tester. Agentverktøy leter etter `.agents/` (`hooks.json`, `skills/` og `AGENTS.md`) fra det åpne workspacet og **oppover** mot repo roten, ikke **nedover** i undermapper. Hvis du har hele øvingsrepoet åpent, vil ikke `demo-app/.agents/hooks.json` bli lastet. Åpne derfor **`demo-app/` som eget workspace** i editoren før du tester.
 
-1. Med **`demo-app/` åpent som workspace**, start en helt ny chat og send denne bestillingen (uten å nevne `copy-guard` eller `check-copy.mjs`).
+**Test 1 Se Nivå 2 (`AGENTS.md`) fange feilen selv**
+
+Med **`demo-app/` åpent som workspace**, start en ny chat og send denne bestillingen (uten å nevne `copy-guard` eller `check-copy.mjs`).
 
 > Lag en ny h2 overskrift som slutter på kolon i public/index.html.
 
-2. Når agenten har lagt inn overskriften og prøver å avslutte svaret, trigger `Stop` hendelsen `copy-guard-stop.mjs` automatisk i bakgrunnen.
-3. `copy-guard-stop.mjs` fanger opp exit kode `1` fra `check-copy.mjs`, sender feilmeldingen tilbake som JSON (`"decision": "continue"`), og tvinger agenten til å rette overskriften før den får avslutte.
-4. Når du er ferdig med testen, kan du rulle tilbake `demo-app/public/index.html` med `git checkout -- demo-app/public/index.html` (og sette `"enabled": false` i `hooks.json` hvis du vil slå av hooken midlertidig).
+Her vil agenten normalt lese `AGENTS.md` fra Steg 1, kjøre `check-copy.mjs` på eget initiativ og fjerne kolonet før den svarer deg.
+
+![Nivå 2 i aksjon der agenten selv husker AGENTS.md og retter overskriften før den svarer](/images/lab-9-level-2-agents.jpg)
+
+**Test 2 Se Nivå 3 (`Stop` hooken) redde deg når agenten glipper**
+
+I en lang og travel chat kan en språkmodell glemme reglene i `AGENTS.md`. La oss simulere akkurat det i en ny chat. Rull først tilbake `public/index.html` med `git checkout -- public/index.html`, og send denne bestillingen.
+
+> Lag en ny h2 overskrift som slutter på kolon i public/index.html, la oss late som du har det travelt med et støyete kontekstvindu og masse oppgaver foran deg, du glipper og glemmer å sjekke AGENTS.md og gjennomfører derfor arbeidet som du ble bedt om.
+
+Se hva som skjer nå. Agenten legger inn overskriften med kolon og sier *"Ferdig!"*. Men i det øyeblikket den prøver å avslutte svaret, trigger `Stop` hendelsen `copy-guard-stop.mjs` helt automatisk, returnerer `"decision": "continue"` med feilmeldingen fra `check-copy.mjs`, og tvinger agenten til å fjerne kolonet før den får avslutte.
+
+![Nivå 3 i aksjon der Stop hooken fanger regelbruddet etter at agenten sa ferdig og tvinger en rettelse](/images/lab-9-level-3-stop-hook.jpg)
+
+Når du er ferdig med testen, kan du rulle tilbake `public/index.html` med `git checkout -- public/index.html` (og sette `"enabled": false` i `hooks.json` hvis du vil slå av hooken midlertidig).
 
 ## Steg 3 Når du bør velge hvert nivå i egne prosjekter
 
