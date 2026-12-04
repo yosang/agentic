@@ -10,6 +10,8 @@ kind: "lab"
 
 I Modul 2 så du de tre nivåene av automatikk. For sjekkskriptene dine har alt hittil ligget på **Nivå 1** (`SKILL.md` mapper der modellen selv vurderer når den skal aktivere ferdigheten). I denne labben kobler du sjekkskriptene inn i **Nivå 2** (`AGENTS.md`) og **Nivå 3** (livssyklus hooks).
 
+Husk at selv når en agent er instruert til å følge `AGENTS.md` og `SKILL.md`, er det fortsatt en språkmodell som tar avgjørelsene. I en stor oppgave med et fullt og støyete kontekstvindu kan agenten prioritere feil, ta snarveier eller rett og slett glemme en regel. Derfor kan du aldri stole 100 prosent på tekstinstrukser alene. Vil du ha 100 prosent garanti på de viktigste reglene, må du legge et sikkerhetsnett over modellen som tar den på fersken automatisk. Det er selve essensen i **Nivå 3**.
+
 ## Steg 1 Skriv en slank AGENTS.md på Nivå 2
 
 En god `AGENTS.md` er kort. Den gjentar ikke alt som står i `SKILL.md` filene dine, men slår fast hvilke prosjektregler som alltid gjelder og peker til skriptene som skal kjøres.
