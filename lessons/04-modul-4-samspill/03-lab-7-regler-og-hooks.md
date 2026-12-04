@@ -66,24 +66,31 @@ I motsetning til `SKILL.md` og `AGENTS.md`, varierer filplasseringen og JSON for
 | Cursor | `.cursor/hooks.json` |
 | GitHub Copilot | `.github/hooks/copy-guard.json` |
 
-### Viktig om workspace og hvordan hooks oppdages
-
-Agentverktøy leter etter `.agents/` (`hooks.json`, `skills/` og `AGENTS.md`) fra det åpne workspacet og **oppover** mot repo roten, ikke **nedover** i undermapper. Hvis du har roten av øvingsrepoet åpent som workspace, vil ikke `demo-app/.agents/hooks.json` bli lastet automatisk.
-
-For å teste en hook i `demo-app/` må du derfor **åpne `demo-app/` som eget workspace** i editoren (akkurat slik du alltid gjør i et vanlig, selvstendig prosjekt).
-
 ### Slik setter du opp hooken i demo-app
 
 Sørg først for at `copy-guard` er kopiert over til `demo-app/.agents/skills/copy-guard/` (samme måte som du gjorde for de andre ferdighetene).
 
-Slik henger delene sammen når du åpner `demo-app/` som workspace:
+**1. Opprett `demo-app/.agents/hooks.json`**
 
-1. Editoren laster `demo-app/.agents/hooks.json` automatisk.
-2. Hver eneste gang agenten tror den er ferdig med svaret sitt, trigger `Stop` hendelsen skriptet `copy-guard-stop.mjs` helt automatisk, uansett hva du ba om.
-3. Rollen til `copy-guard-stop.mjs` er å være en liten oversetter mellom `check-copy.mjs` (som skriver vanlig tekst) og editoren (som forventer et JSON svar tilbake).
-4. Hvis alt er rent, svarer den `"allow"` og agenten får avslutte. Hvis `check-copy.mjs` finner et regelbrudd, sender den feilmeldingen tilbake til editoren som JSON (`"continue"` + begrunnelse), slik at agenten automatisk blir sendt tilbake for å rette feilen før den får avslutte.
+Denne filen gir editoren beskjed om å kjøre et skript hver gang agenten tror den er ferdig med svaret sitt (`Stop`).
 
-Opprett først `demo-app/.agents/hooks/copy-guard-stop.mjs`.
+```json
+{
+  "copy-guard": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node hooks/copy-guard-stop.mjs",
+        "timeout": 15
+      }
+    ]
+  }
+}
+```
+
+**2. Opprett `demo-app/.agents/hooks/copy-guard-stop.mjs`**
+
+`check-copy.mjs` skriver vanlig tekst til terminalen, mens editoren forventer et JSON svar tilbake fra en hook. Dette lille skriptet fungerer som en oversetter mellom de to: det kjører `check-copy.mjs`, svarer `"allow"` hvis alt er rent, eller sender feilmeldingen tilbake som JSON (`"continue"` + begrunnelse) slik at agenten blir sendt tilbake for å rette feilen før den får avslutte.
 
 ```javascript
 import { execFileSync } from "node:child_process";
@@ -113,34 +120,19 @@ try {
 }
 ```
 
-Opprett deretter `demo-app/.agents/hooks.json` og pek `Stop` hendelsen til wrapper skriptet.
-
-```json
-{
-  "copy-guard": {
-    "Stop": [
-      {
-        "type": "command",
-        "command": "node hooks/copy-guard-stop.mjs",
-        "timeout": 15
-      }
-    ]
-  }
-}
-```
-
 Bruker du **Claude Code**, **Cursor** eller **GitHub Copilot**, bruker du den samme ideen i verktøyets egen hook fil fra tabellen over, med samme `check-copy.mjs` i bunnen.
 
 ### Slik tester du at den faktisk fyrer
 
-1. Åpne **`demo-app/` som eget workspace** i editoren (ikke hele øvingsrepoet), slik at `demo-app/.agents/hooks.json` lastes automatisk.
-2. Start en helt ny chat og send denne bestillingen (uten å nevne `copy-guard` eller `check-copy.mjs`).
+> Viktig før du tester. Agentverktøy leter etter `.agents/` (`hooks.json`, `skills/` og `AGENTS.md`) fra det åpne workspacet og **oppover** mot repo roten, ikke **nedover** i undermapper. Hvis du har hele øvingsrepoet åpent, vil ikke `demo-app/.agents/hooks.json` bli lastet. Åpne derfor **`demo-app/` som eget workspace** i editoren før du tester.
+
+1. Med **`demo-app/` åpent som workspace**, start en helt ny chat og send denne bestillingen (uten å nevne `copy-guard` eller `check-copy.mjs`).
 
 > Lag en ny h2 overskrift som slutter på kolon i public/index.html.
 
-3. Når agenten har lagt inn overskriften og prøver å avslutte svaret, fyrer `Stop` hooken automatisk i bakgrunnen.
-4. `copy-guard-stop.mjs` fanger opp exit kode `1` fra `check-copy.mjs`, returnerer `"decision": "continue"` med feilmeldingen, og tvinger agenten til å rydde opp før den får avslutte.
-5. Når du er ferdig med testen, kan du rulle tilbake `demo-app/public/index.html` med `git checkout -- demo-app/public/index.html` (og sette `"enabled": false` i `hooks.json` hvis du vil slå av hooken midlertidig).
+2. Når agenten har lagt inn overskriften og prøver å avslutte svaret, trigger `Stop` hendelsen `copy-guard-stop.mjs` automatisk i bakgrunnen.
+3. `copy-guard-stop.mjs` fanger opp exit kode `1` fra `check-copy.mjs`, sender feilmeldingen tilbake som JSON (`"decision": "continue"`), og tvinger agenten til å rette overskriften før den får avslutte.
+4. Når du er ferdig med testen, kan du rulle tilbake `demo-app/public/index.html` med `git checkout -- demo-app/public/index.html` (og sette `"enabled": false` i `hooks.json` hvis du vil slå av hooken midlertidig).
 
 ## Steg 3 Når du bør velge hvert nivå i egne prosjekter
 
