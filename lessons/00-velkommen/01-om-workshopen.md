@@ -37,7 +37,7 @@ Workshopen tar rundt **5,5 til 7 timer** effektiv tid hvis du skriver, kjører o
 | :--- | :--- | :--- |
 | Modul 1 Grunnlaget | 45 til 60 min | En rolig økt med ren HTML, CSS og `AGENTS.md` |
 | Modul 2 Proof Agent | 1,5 til 2 timer | En kveld med første Node skript og uavhengig kontroll |
-| Modul 3 Data Forge | 1,5 til 2 timer | En kveld med manifest, `feature-slice` og Prettier |
+| Modul 3 Data Forge | 1,5 til 2 timer | En kveld med manifest og `feature-slice` |
 | Modul 4 Samspill | 1 til 1,5 timer | En økt med tilstandsfil, CI og hooks |
 | Modul 5 Eierskap | 30 til 45 min | En kort avslutningsøkt med kodekart og overtakelse |
 
