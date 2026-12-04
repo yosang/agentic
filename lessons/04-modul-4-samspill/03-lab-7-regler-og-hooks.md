@@ -97,7 +97,9 @@ Bruker du **Claude Code**, legger du i stedet en tilsvarende `PostToolUse` blokk
 
 ### Slik tester du at den faktisk fyrer
 
-1. Start en ny chat og be agenten legge inn en ny `h2` overskrift som slutter på kolon i `demo-app/public/index.html`, uten å nevne `copy-guard` eller `check-copy.mjs`.
+1. Mens du står i roten av dette prosjektet, start en ny chat og send denne bestillingen (uten å nevne `copy-guard` eller `check-copy.mjs`).
+
+> Inne i demo-app, lag en ny h2 overskrift som slutter på kolon i demo-app/public/index.html.
 2. Rett etter at agenten har lagret filen, fyrer verktøyet `PostToolUse` hooken helt automatisk og kjører `check-copy.mjs` i bakgrunnen.
 3. Skriptet avslutter med exit kode `1` og rapporterer regelbruddet uten at du eller modellen trengte å huske kommandoen.
 4. Når du er ferdig med testen, kan du rulle tilbake `demo-app/public/index.html` med `git checkout -- demo-app/public/index.html` (og sette `"enabled": false` i `hooks.json` hvis du vil slå av hooken midlertidig).
