@@ -72,16 +72,18 @@ Agentverktøy leter etter `.agents/` (`hooks.json`, `skills/` og `AGENTS.md`) fr
 
 For å teste en hook i `demo-app/` må du derfor **åpne `demo-app/` som eget workspace** i editoren (akkurat slik du alltid gjør i et vanlig, selvstendig prosjekt).
 
-### Slik setter du opp en Stop hook i demo-app
+### Slik setter du opp hooken i demo-app
 
 Sørg først for at `copy-guard` er kopiert over til `demo-app/.agents/skills/copy-guard/` (samme måte som du gjorde for de andre ferdighetene).
 
-Her er en viktig teknisk detalj fra virkeligheten. `check-copy.mjs` er et vanlig CLI skript som skriver ren tekst til terminalen (slik at det virker likt i terminal, GitHub Actions og alle editorer). I moderne kodeagenter (som Antigravity, Claude Code, Cursor og GitHub Copilot) forventer derimot en hook gyldig **JSON på `stdout`** for å styre hva agenten skal gjøre videre. I tillegg er en **`Stop` hook** ofte bedre enn `PostToolUse` for en slik sjekk:
+Slik henger delene sammen når du åpner `demo-app/` som workspace:
 
-- `Stop` kjører en gang når agenten tror den er ferdig (ikke unødvendig på hver eneste `.js` redigering).
-- Hvis `check-copy.mjs` finner feil, kan `Stop` hooken svare med `{"decision": "continue", "reason": "..."}`. Da **nekter** editoren agenten å avslutte og tvinger den automatisk til å rette feilen før den svarer deg.
+1. Editoren laster `demo-app/.agents/hooks.json` automatisk.
+2. Hver eneste gang agenten tror den er ferdig med svaret sitt, trigger `Stop` hendelsen skriptet `copy-guard-stop.mjs` helt automatisk, uansett hva du ba om.
+3. Rollen til `copy-guard-stop.mjs` er å være en liten oversetter mellom `check-copy.mjs` (som skriver vanlig tekst) og editoren (som forventer et JSON svar tilbake).
+4. Hvis alt er rent, svarer den `"allow"` og agenten får avslutte. Hvis `check-copy.mjs` finner et regelbrudd, sender den feilmeldingen tilbake til editoren som JSON (`"continue"` + begrunnelse), slik at agenten automatisk blir sendt tilbake for å rette feilen før den får avslutte.
 
-Opprett først et lite wrapper skript i `demo-app/.agents/hooks/copy-guard-stop.mjs` som oversetter svaret fra `check-copy.mjs` til JSON kontrakten.
+Opprett først `demo-app/.agents/hooks/copy-guard-stop.mjs`.
 
 ```javascript
 import { execFileSync } from "node:child_process";
