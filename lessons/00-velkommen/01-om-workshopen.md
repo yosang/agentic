@@ -23,7 +23,7 @@ Alt er lagt opp som en praktisk fagskolemodul uten unødvendig teori. Du bygger 
 
 Når du har jobbet deg gjennom alle ti labbene, sitter du igjen med fem konkrete ferdigheter du kan ta med deg rett inn i egne prosjekter og studier.
 
-1. Du kan bruke korte `AGENTS.md` filer (fra ren HTML og CSS til fullstack) og slanke `SKILL.md` mapper med gradvis innlasting via `references/` som fungerer likt på tvers av Antigravity, GitHub Copilot, Claude Code og Cursor.
+1. Du kan bruke korte `AGENTS.md` filer og slanke `SKILL.md` mapper med gradvis innlasting via `references/` som fungerer likt på tvers av Antigravity, GitHub Copilot, Claude Code og Cursor.
 2. Du kan bygge små, faste sjekkskript i innebygd Node (uten eksterne pakker) som fanger feil mekanisk med exit kode `0` eller `1`.
 3. Du kan sette opp en uavhengig kontrollagent (**Proof Agent**) som vurderer rå `git diff` mot prosjektregler uten tilgang til arbeideragentens egen forklaring.
 4. Du kan skille prosjektdata ut i et eget manifest (**Data Forge**) og styre større funksjoner gjennom korte faser med lagret tilstand og automatisk sjekk i GitHub Actions.
