@@ -50,7 +50,7 @@ const FAQ_ITEMS: FaqItem[] = [
         automatisk, er dette helt bevisst.
       </>,
       <>
-        Mine egne ferdigheter ligger i et eget privat repo (<code>yosmel/skills</code>) som jeg har
+        Mine egne ferdigheter ligger i et eget privat repo (<code>yosang/skills</code>) som jeg har
         bygget og brukt lenge før dette prosjektet ble til. Når jeg jobber med denne workshopen,
         bruker jeg de ferdighetene utenfra.
       </>,

@@ -14,7 +14,7 @@ Tenk på en håndverker som pusser opp mens du er på jobb. Du trenger ikke en s
 
 ## Aktiv kontekst mot passiv lagring
 
-Hele grepet ligger i å aldri blande det agenten må ha i hodet til enhver tid med oppslagsverket som ligger rolig i skuffen. Dette mønsteret er hentet direkte fra produksjonsprosjekter som `vgsbordtennis.no` og smarthjemsystemet `smarttis`, der kodebasen har vokst til titalls moduler uten at agenten eller utvikleren mister oversikten.
+Hele grepet ligger i å aldri blande det agenten må ha i hodet til enhver tid med oppslagsverket som ligger rolig i skuffen. Dette mønsteret er hentet direkte fra reelle prosjekter i drift, der kodebasen har vokst til titalls moduler uten at agenten eller utvikleren mister oversikten.
 
 | Del | Fil i prosjektet | Rolle og kontekstkostnad |
 | :--- | :--- | :--- |
