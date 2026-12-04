@@ -46,7 +46,16 @@ I praksis kunne du nå bare kopiert `demo-app/` ut av dette repoet, kjørt `git 
 
 ## Steg 2 Sett opp og test en livssyklus hook på Nivå 3
 
-Selv med en god `AGENTS.md` er det fortsatt språkmodellen som må huske å kjøre kommandoen. Hvis du vil at et skript skal kjøre **100 prosent automatisk** hver gang en agent redigerer eller oppretter en fil, bruker du en **hook**.
+Selv med en god `AGENTS.md` er det fortsatt språkmodellen som må huske å kjøre kommandoen. Hvis du vil at et skript skal kjøre **100 prosent automatisk** hver gang en bestemt hendelse skjer, bruker du en **hook**.
+
+Det er en viktig forskjell på en ferdighet og en hook. En ferdighet (`SKILL.md`) velger agenten å aktivere etter behov, mens en hook fyres av selve verktøyet **hver eneste gang** den valgte hendelsen skjer (for eksempel ved hvert kall til `edit_file` eller `write_file`, også når det er en `.js` fil, slik at selve skriptet bare hopper lynraskt over filer som ikke er relevante).
+
+Derfor bør hooks være raske og forbeholdt regler som er **kritiske å aldri glemme**, for eksempel:
+
+- blokkere farlige terminalkommandoer (som `rm -rf` eller `git push --force`) før de får kjøre (`PreToolUse`),
+- låse sensitive filer som `.env` eller nøkler mot uønskede endringer,
+- skanne etter lekkede API nøkler med en gang en fil lagres (`PostToolUse`),
+- kjøre lynrask formatering eller et lettvekts skript som `check-copy.mjs` automatisk etter filredigering.
 
 I motsetning til `SKILL.md` og `AGENTS.md`, varierer filplasseringen og JSON formatet litt mellom verktøyene, men selve skriptet som kjøres (`check-copy.mjs`) er helt identisk overalt.
 
