@@ -1,0 +1,170 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Ofte stilte spørsmål | Agent Skills",
+  description:
+    "Svar på typiske spørsmål om hvordan workshopen er bygget, kvalitetssikret og strukturert.",
+};
+
+interface FaqItem {
+  id: string;
+  question: string;
+  paragraphs: React.ReactNode[];
+  defaultOpen?: boolean;
+}
+
+const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: "bygget-med-ki",
+    question: "Har du bygget denne workshopen med KI?",
+    defaultOpen: true,
+    paragraphs: [
+      <>
+        Ja, arkitekturen og selve implementasjonen av kursportalen er bygget med støtte fra KI.
+        Samtidig er kildene og referansene i workshopen helt reelle, blant annet GitHub repoene det
+        er lenket til og mine egne ferdigheter som ble brukt aktivt under utviklingen.
+      </>,
+      <>
+        Ingenting i pensumet er funnet på eller gjettet seg frem til. Jeg har selv gått gjennom hele
+        workshopen leksjon for leksjon, testet all kode i mitt eget private VS Code oppsett og
+        dobbeltsjekket at alt fungerer som beskrevet før publisering.
+      </>,
+    ],
+  },
+  {
+    id: "ingen-skills-i-repoet",
+    question: "Hvorfor ligger det ingen egne SKILL.md filer eller agentoppsett i dette repoet?",
+    defaultOpen: true,
+    paragraphs: [
+      <>
+        Bortsett fra den autogenererte <code>AGENTS.md</code> filen som Next.js oppretter
+        automatisk, er dette helt bevisst.
+      </>,
+      <>
+        Mine egne ferdigheter ligger i et eget privat repo (<code>yosmel/skills</code>) som jeg har
+        bygget og brukt lenge før dette prosjektet ble til. Når jeg jobber med denne workshopen,
+        bruker jeg de ferdighetene utenfra.
+      </>,
+      <>
+        Hensikten er å holde øvingsrepoet ryddig, oversiktlig og uten fasit eller unødvendig støy,
+        slik at det er enkelt for deg å navigere i koden og bygge dine egne ferdigheter i{" "}
+        <code>lab/</code>.
+      </>,
+    ],
+  },
+  {
+    id: "hvorfor-skills-og-skript",
+    question:
+      "Hvorfor skrive SKILL.md filer og faste sjekkskript når KI modellene stadig blir smartere?",
+    paragraphs: [
+      <>
+        Selv sterke modeller tar snarveier eller gjetter når kravene er uklare og resultatet ikke
+        verifiseres. Flyttbare <code>SKILL.md</code> filer og faste sjekkskript gir deg kontroll,
+        repeterbarhet og eierskap, uavhengig av hvilken modell som er best neste måned.
+      </>,
+    ],
+  },
+  {
+    id: "verktoyuavhengig",
+    question: "Er workshopen låst til ett bestemt KI verktøy?",
+    paragraphs: [
+      <>
+        Nei. Mønstrene du lærer (strukturerte <code>SKILL.md</code> ferdigheter, lokale sjekkskript,
+        Proof Agent og Data Forge) er laget for å være flyttbare. Du kan bruke dem med Cursor,
+        Claude Code, GitHub Copilot eller en annen agent du foretrekker, og ta dem med videre hvis
+        du bytter verktøy senere.
+      </>,
+    ],
+  },
+  {
+    id: "vibe-coding",
+    question: "Er dette vibe coding, eller lærer jeg faktisk programvareutvikling?",
+    paragraphs: [
+      <>
+        Workshopen trener deg i å spesifisere tydelige rammer, kreve bevis gjennom tester og
+        sjekkskript, og beholde fullt eierskap til arkitektur og kvalitet. Du styrer agenten med
+        konkrete krav i stedet for å håpe at generert kode virker.
+      </>,
+    ],
+  },
+  {
+    id: "demo-app-uten-rammeverk",
+    question: "Hvorfor er demo-app/ bygget helt uten rammeverk og eksterne pakker?",
+    paragraphs: [
+      <>
+        Det er et bevisst valg for å fjerne støy. Når <code>demo-app/</code> kjører rett på vanlig
+        Node.js uten byggesteg eller pakkefeil, kan du bruke all energien på å lære
+        agentferdigheter, arbeidsflyt og verifisering.
+      </>,
+    ],
+  },
+  {
+    id: "lokalt-eller-nettleser",
+    question: "Må jeg klone repoet og kjøre det lokalt, eller holder det å lese på nettsiden?",
+    paragraphs: [
+      <>
+        Du kan lese hele fagstoffet direkte på nettsiden. For å få fullt utbytte av øvelsene i{" "}
+        <code>lab/</code> og teste dem direkte mot <code>demo-app/</code>, anbefales det å forke og
+        klone repoet lokalt.
+      </>,
+    ],
+  },
+  {
+    id: "progresjon",
+    question: "Hvor lagres fremgangen min?",
+    paragraphs: [
+      <>
+        Avkryssede leksjoner lagres kun lokalt i nettleseren din (<code>localStorage</code>), helt
+        uten innlogging eller sporing. Bytter du nettleser eller enhet, starter avkrysningen på
+        nytt.
+      </>,
+    ],
+  },
+  {
+    id: "feil-og-forbedringer",
+    question: "Hvordan melder jeg fra om feil eller forslag til forbedringer?",
+    paragraphs: [
+      <>
+        Finner du feil i fagstoffet, ødelagte lenker eller noe som kan forbedres, opprett gjerne en
+        Issue eller send inn en Pull Request i GitHub repoet.
+      </>,
+    ],
+  },
+];
+
+export default function FaqPage() {
+  return (
+    <article className="reading-stage">
+      <header className="lesson-header">
+        <h1 className="lesson-title">Ofte stilte spørsmål</h1>
+        <p className="lesson-description">
+          Svar på typiske spørsmål om hvordan denne workshopen er laget, testet og bygget opp.
+        </p>
+      </header>
+
+      <div className="faq-list">
+        {FAQ_ITEMS.map((item) => (
+          <details key={item.id} className="faq-item" open={item.defaultOpen}>
+            <summary className="faq-question">
+              <span>{item.question}</span>
+              <span className="faq-indicator" aria-hidden="true" />
+            </summary>
+            <div className="faq-answer prose">
+              {item.paragraphs.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
+          </details>
+        ))}
+      </div>
+
+      <footer className="lesson-footer">
+        <Link href="/" className="pager-link">
+          <span className="pager-label">Tilbake</span>
+          <span className="pager-title">Kursoversikt</span>
+        </Link>
+      </footer>
+    </article>
+  );
+}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Check, Menu, X } from "lucide-react";
+import { Check, CircleHelp, Menu, X } from "lucide-react";
 import { useState } from "react";
 import type { CourseSection } from "@/lib/course";
 import { useCourseProgress } from "@/lib/progress";
@@ -111,6 +111,19 @@ export function CourseShell({ sections, children }: CourseShellProps) {
               );
             })}
           </nav>
+
+          <div className="sidebar-extra">
+            <Link
+              href="/faq"
+              className={`nav-item nav-item-aux ${pathname === "/faq" ? "active" : ""}`}
+              onClick={() => setMenuOpen(false)}
+            >
+              <span className="nav-icon" aria-hidden="true">
+                <CircleHelp size={15} strokeWidth={1.9} />
+              </span>
+              <span>Ofte stilte spørsmål</span>
+            </Link>
+          </div>
 
           <div className="sidebar-foot">
             <span>Progresjon lagres lokalt</span>
