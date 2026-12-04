@@ -92,7 +92,10 @@ Denne filen gir editoren beskjed om å kjøre et skript hver gang agenten tror d
 
 **2. Opprett `demo-app/.agents/hooks/copy-guard-stop.mjs`**
 
-Skriptet i `copy-guard` (`check-copy.mjs`) skriver vanlig tekst til terminalen, mens editoren forventer et JSON svar tilbake fra en hook. Dette lille skriptet fungerer som en oversetter mellom de to: det kjører `copy-guard`, svarer `"allow"` hvis alt er rent, eller sender feilmeldingen tilbake som JSON (`"continue"` + begrunnelse) slik at agenten blir sendt tilbake for å rette feilen før den får avslutte.
+Skriptet i `copy-guard` (`check-copy.mjs`) skriver vanlig tekst til terminalen, mens editoren forventer et JSON svar tilbake fra en hook. Dette lille skriptet fungerer som en oversetter mellom de to i det øyeblikket agenten prøver å **stoppe** (avslutte svaret sitt):
+
+- `"decision": "allow"` betyr *"lov å **stoppe**"* (alt er rent, agenten får levere svaret til deg).
+- `"decision": "continue"` betyr *"ikke stopp ennå, **fortsett** å jobbe"* (`check-copy.mjs` fant feil, så agenten sendes tilbake med `reason` for å rette dem før den får avslutte).
 
 ```javascript
 import { execFileSync } from "node:child_process";
@@ -106,6 +109,8 @@ if (input.continuationActive) {
     process.exit(0);
 }
 
+// Run check-copy: if it passes (exit 0), allow the agent to stop.
+// If it fails (exit 1), force the agent to continue and fix the findings.
 try {
     // Working directory for hooks in .agents/hooks.json is .agents/, so ".." points to demo-app/
     execFileSync("node", ["skills/copy-guard/scripts/check-copy.mjs", ".."], {
