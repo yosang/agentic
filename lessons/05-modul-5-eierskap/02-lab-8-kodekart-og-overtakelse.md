@@ -10,11 +10,15 @@ kind: "lab"
 
 Du skal bygge en mekanisme som holder kodekartet og arkitekturloggen i `demo-app` oppdatert uten å spise opp kontekstvinduet til vanlig.
 
-1. En kort snubletråd i `demo-app/AGENTS.md` (fra Lab 9).
-2. Ferdigheten `lab/skills/architecture-trail/SKILL.md` som oppdaterer `docs/README.md` og `developerlog.md`.
-3. To praktiske tester (en liten tekstendring som *ikke* skal utløse sporing, og en lagringsendring som *skal* oppdatere sikringsskapet).
+> Valg av arbeidsflyt. I Steg 1 og 2 starter vi i roten av øvingsrepoet, bygger ferdigheten i `lab/skills/` og kopierer den over til `demo-app/.agents/skills/` før vi bytter workspace til `demo-app/`. Står du fortsatt inne i `demo-app/` som workspace etter Lab 9 og foretrekker å bli der, kan du like gjerne opprette filen rett i `.agents/skills/architecture-trail/SKILL.md` og hoppe over kopieringen.
+
+1. Ferdigheten `architecture-trail` (`SKILL.md`) som oppdaterer `docs/README.md` og `developerlog.md`.
+2. En kort snubletråd i `demo-app/AGENTS.md` (fra Lab 9).
+3. To praktiske tester i `demo-app/` (en liten tekstendring som *ikke* skal utløse sporing, og en lagringsendring som *skal* oppdatere sikringsskapet).
 
 ## Steg 1 Opprett mappen til ferdigheten
+
+Står du i roten av øvingsrepoet, opprett mappen under `lab/skills/`. (Jobber du direkte i `demo-app/`, oppretter du i stedet `.agents/skills/architecture-trail`.)
 
 Windows PowerShell.
 
@@ -28,7 +32,7 @@ Mac eller Linux.
 mkdir -p lab/skills/architecture-trail
 ```
 
-## Steg 2 Skriv ferdigheten architecture-trail
+## Steg 2 Skriv ferdigheten architecture-trail og kopier den til demo-app
 
 Opprett filen `lab/skills/architecture-trail/SKILL.md` og lim inn innholdet under.
 
@@ -65,6 +69,20 @@ Skriv maks 2 til 3 setninger i raden som svarer på tre ting.
 3. Hvilken fallgruve man må passe på ved manuell endring senere.
 ```
 
+Kopier deretter ferdigheten inn i `demo-app/.agents/skills/` slik at `demo-app/` forblir selvstendig (hopp over dette hvis du allerede opprettet filen direkte der).
+
+Windows PowerShell.
+
+```powershell
+Copy-Item -Recurse lab/skills/architecture-trail demo-app/.agents/skills/architecture-trail
+```
+
+Mac eller Linux.
+
+```bash
+cp -r lab/skills/architecture-trail demo-app/.agents/skills/architecture-trail
+```
+
 ## Steg 3 Legg inn snubletråden i demo-app/AGENTS.md
 
 Åpne `demo-app/AGENTS.md` som du opprettet i Lab 9, og legg til disse fire linjene nederst.
@@ -74,24 +92,24 @@ Skriv maks 2 til 3 setninger i raden som svarer på tre ting.
 
 - Kodekart og ADR ligger i `docs/README.md` og `developerlog.md` (les kun ved behov).
 - Vanlige funksjoner, tekstendringer og små bugfikser skal IKKE dokumenteres.
-- Hvis en endring berører sikkerhet, autentisering, datamodell, lagring eller kjernestruktur, kjør `../lab/skills/architecture-trail/SKILL.md` før du avslutter.
+- Hvis en endring berører sikkerhet, autentisering, datamodell, lagring eller kjernestruktur, kjør `.agents/skills/architecture-trail/SKILL.md` før du avslutter.
 ```
 
 ## Steg 4 Test at snubletråden tier stille på hverdagsendringer
 
-Åpne en ny chat med øvingsprosjektet som aktivt workspace og be om en helt vanlig tekstendring.
+Bytt nå workspace til **`demo-app/`** (hvis du startet i roten av øvingsrepoet), slik at editoren automatisk laster `demo-app/AGENTS.md` og `.agents/skills/architecture-trail/SKILL.md`. Start en ny chat og be om en helt vanlig tekstendring.
 
-> Endre overskriften `<h1>` i `demo-app/public/index.html` til `Dagens oppgaver`.
+> Endre overskriften `<h1>` i `public/index.html` til `Dagens oppgaver`.
 
 Bekreft etterpå at agenten kun oppdaterte `index.html` (og eventuelt kjørte `copy-guard`), og at det **ikke** ble opprettet noen `docs/` mappe eller `developerlog.md`. Snubletråden brukte null ekstra arbeid på en triviell endring.
 
 ## Steg 5 Test at sikringsskapet oppdateres ved arkitekturendring
 
-Be nå agenten i en ny chat om å gjøre en reell endring i hvordan data lagres i `demo-app`.
+Be nå agenten i en ny chat (fortsatt med `demo-app/` som workspace) om å gjøre en reell endring i hvordan data lagres.
 
-> Bytt ut den flyktige minnelisten `tasks` i `demo-app/server.js` slik at oppgaver leses fra og lagres til en lokal fil `demo-app/data/tasks.json` (opprett filen med startoppgavene hvis den mangler), og sørg for at `npm test` fortsatt består.
+> Bytt ut den flyktige minnelisten `tasks` i `server.js` slik at oppgaver leses fra og lagres til en lokal fil `data/tasks.json` (opprett filen med startoppgavene hvis den mangler), og sørg for at `npm test` fortsatt består.
 
-Fordi denne endringen endrer lagringsmodellen, slår snubletråden i `demo-app/AGENTS.md` inn. Sjekk prosjektmappen når agenten er ferdig.
+Fordi denne endringen endrer lagringsmodellen, slår snubletråden i `AGENTS.md` inn. Sjekk prosjektmappen når agenten er ferdig.
 
 1. `demo-app/docs/README.md` er opprettet med tabellen *Hvor i koden endrer jeg X?* og eksakte funksjonsnavn å søke på med `Ctrl+F`.
 2. `demo-app/developerlog.md` har fått rad `#1` som forklarer hvorfor lokal JSON fil ble valgt og hva du må passe på ved testing og skriving til disk.
@@ -101,4 +119,4 @@ Fordi denne endringen endrer lagringsmodellen, slår snubletråden i `demo-app/A
 Når du senere kommer tilbake til et prosjekt du ikke har rørt på flere uker, har du nå to raske veier inn i koden.
 
 1. Åpne `docs/README.md` selv, finn området i tabellen og hopp rett til funksjonen med `Ctrl+F`.
-2. Eller start en blank chat og skriv *Les `docs/README.md` og `developerlog.md` i `demo-app` og gi meg en 5 punkts teknisk briefing på hvordan lagring og sikkerhet henger sammen før jeg koder selv*.
+2. Eller start en blank chat i prosjektet og skriv *Les `docs/README.md` og `developerlog.md` og gi meg en 5 punkts teknisk briefing på hvordan lagring og sikkerhet henger sammen før jeg koder selv*.
