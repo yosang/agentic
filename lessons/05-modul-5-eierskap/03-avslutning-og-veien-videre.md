@@ -29,8 +29,8 @@ Sammen danner disse seks delene en lukket sløyfe: du beskriver hva brukeren tre
 
 Bak alle filene og skriptene ligger fire enkle prinsipper som varer lenger enn både dagens modeller og dagens editorer.
 
-1. **Kort kontekst slår lange prompter.** Progressiv avsløring i `.agents/skills/` gjør at agenten kun laster det den faktisk trenger akkurat nå.
-2. **La modeller bruke skjønn og la skript ta fakta.** Språkmodeller er sterke på problemløsning, men svake på å huske mekaniske regler i lange chatter. Små Node skript glemmer aldri.
+1. **Kort kontekst slår lange prompter.** Gradvis innlasting (*progressive disclosure*) i `.agents/skills/` gjør at agenten kun laster det den faktisk trenger akkurat nå.
+2. **La modeller bruke skjønn og la skript ta fakta.** Språkmodeller er sterke på problemløsning, men svake på å huske mekaniske regler i lange chatter. Små Node skript tar aldri feil.
 3. **Bruk de tre nivåene bevisst.** `SKILL.md` for arbeidsflyter ved behov, `AGENTS.md` for faste prosjektregler, og hooks pluss GitHub Actions som siste sikkerhetsnett for det som aldri får lov til å glippe.
 4. **Du eier koden.** En god arbeidsflyt handler ikke om å gi fra seg kontrollen, men om å beholde oversikten slik at du kan ta over tastaturet på 20 sekunder når det virkelig gjelder.
 
@@ -40,7 +40,7 @@ Du trenger ikke kopiere hele verktøykassen inn i hvert eneste nye prosjekt på 
 
 - **Dag 1 i et nytt prosjekt:** Legg inn en kort `AGENTS.md` på under 20 linjer med testkommandoer og de viktigste sikkerhetsreglene, og ta med deg `feature-slice` og `architecture-trail` i `.agents/skills/`.
 - **Når prosjektet får flere filer eller medutviklere:** Legg til `proof-verify` med en enkel `proof.json` for de mest kritiske filene, og sett opp en rask GitHub Actions sjekk på `push` og `pull_request`.
-- **Når en feil aldri må skje igjen:** Lag et lite deterministisk skript og koble det på som en hook eller CI port.
+- **Når en feil aldri må skje:** Lag et lite deterministisk skript og koble det på som en hook eller CI port.
 - **Vil du øve mer med en gang:** Kopier ut `demo-app/`, kjør `git init` og bygg videre på den som ditt eget repo med nye funksjoner, så får du kjent hele kjeden i fingrene på et ekte lite prosjekt.
 
 ## Spørsmål, tilbakemeldinger og bidrag
