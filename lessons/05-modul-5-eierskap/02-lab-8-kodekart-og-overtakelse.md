@@ -10,7 +10,7 @@ kind: "lab"
 
 Du skal bygge en mekanisme som holder kodekartet og arkitekturloggen i `demo-app` oppdatert uten å spise opp kontekstvinduet til vanlig.
 
-> Valg av arbeidsflyt. I Steg 1 og 2 starter vi i roten av øvingsrepoet, bygger ferdigheten i `lab/skills/` og kopierer den over til `demo-app/.agents/skills/` før vi bytter workspace til `demo-app/`. Står du fortsatt inne i `demo-app/` som workspace etter Lab 9 og foretrekker å bli der, kan du like gjerne opprette filen rett i `.agents/skills/architecture-trail/SKILL.md` og hoppe over kopieringen.
+> Valg av arbeidsflyt. I Steg 1 og 2 starter vi i roten av øvingsrepoet, bygger ferdigheten i `lab/skills/` og kopierer den over til `demo-app/.agents/skills/` før vi bytter workspace til `demo-app/`. Står du fortsatt inne i `demo-app/` som workspace etter Lab 9 og foretrekker å bli der, kan du like gjerne opprette filen rett i `.agents/skills/architecture-trail/SKILL.md` og hoppe over kopieringen. Uansett hvilket valg du tar, er det viktig at `demo-app/` er åpnet som aktivt workspace når du kjører testene i Steg 4 og 5, slik at `AGENTS.md` og `.agents/` i `demo-app/` blir lastet automatisk.
 
 1. Ferdigheten `architecture-trail` (`SKILL.md`) som oppdaterer `docs/README.md` og `developerlog.md`.
 2. En kort snubletråd i `demo-app/AGENTS.md` (fra Lab 9).
