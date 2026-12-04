@@ -9,7 +9,7 @@ kind: "fagstoff"
 <div class="author-intro">
   <img src="/images/portrait.jpg" alt="Portrett av Yosmel Chiang" loading="eager" />
   <p>
-    Jeg heter <strong>Yosmel</strong>, er fullstackutvikler utdannet ved Noroff. Du finner mer om prosjektene mine på <a href="https://yosmel.no" target="_blank" rel="noreferrer">yosmel.no</a>, og vil du lese mer om hvordan jeg bruker KI i hverdagen kan du ta en titt på <a href="https://yosmel.no/ai" target="_blank" rel="noreferrer">yosmel.no/ai</a>.
+    Jeg heter <strong>Yosmel</strong>, og er fullstackutvikler utdannet ved Noroff. Du finner mer om prosjektene mine på <a href="https://yosmel.no" target="_blank" rel="noreferrer">yosmel.no</a>, og vil du lese mer om hvordan jeg bruker KI i hverdagen kan du ta en titt på <a href="https://yosmel.no/ai" target="_blank" rel="noreferrer">yosmel.no/ai</a>.
   </p>
 </div>
 
