@@ -59,7 +59,7 @@ Se hva som skjer. Agenten finner selv både `AGENTS.md` og `.agents/skills/clean
 
 ![Agenten finner både AGENTS.md og SKILL.md i lab/my-website helt uten at du nevner dem i bestillingen](/images/agents-and-skill-auto.jpg)
 
-> Åpner du `lab/my-website/` som eget workspace i editoren (slik du gjør i vanlige egne prosjekter), trenger du ikke engang nevne mappenavnet. Da holder det med *"Lag en enkel produktside med header, introduksjon med to knapper, et rutenett med fire kort, et sidefelt og en footer."*
+> Åpner du `lab/my-website/` som eget workspace i editoren (slik du gjør i vanlige egne prosjekter), trenger du ikke engang nevne mappenavnet. Da holder det med *"Lag en enkel produktside med header, introduksjon med to knapper, et rutenett med fire kort, et sidefelt og en footer."* Det er også slik automatisk oppdagelse faktisk fungerer under panseret: agentverktøy leter etter `.agents/` og `AGENTS.md` fra det åpne workspacet og **oppover** mot repo roten, ikke nedover i undermapper. I ekte prosjekter bør derfor `.agents/` alltid ligge i roten av prosjektet du har åpent.
 
 ## Hvorfor ikke bare skrive en vanlig prompt
 

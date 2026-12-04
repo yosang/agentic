@@ -218,7 +218,7 @@ git checkout -- demo-app
 
 > Lite hint. Start med å kopiere den oppdaterte `lab/skills/feature-slice/` over til `demo-app/.agents/skills/feature-slice/`. Sjekk deretter stiene to steder: inne i kopien av `verify-phase.mjs` (hvor skal `.build-state/` ligge inne i `demo-app/`?) og i fasefilene under `references/` (som nå bør peke til `.agents/skills/...` og `.build-state/...` i stedet for `lab/...`).
 
-3. Start en **helt ny chat**, rett bestillingen mot `demo-app` og vri den fra API nivå til **brukernivå**, uten å nevne verken `GET /api/tasks`, tilstandsfil, `verify-phase.mjs` eller faser.
+3. Start en **helt ny chat**, rett bestillingen mot `demo-app` og vri den fra API nivå til **brukernivå**, uten å nevne verken `GET /api/tasks`, tilstandsfil, `verify-phase.mjs` eller faser. (Vil du at editoren skal laste `.agents/` automatisk helt fra start uten at agenten må lese seg ned i undermappen, åpner du `demo-app/` som eget workspace.)
 
 > I demo-app, legg til mulighet for å filtrere oppgaver på alle, aktive og ferdige.
 
