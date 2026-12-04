@@ -46,7 +46,7 @@ I praksis kunne du nå bare kopiert `demo-app/` ut av dette repoet, kjørt `git 
 
 ## Steg 2 Sett opp og test en livssyklus hook på Nivå 3
 
-Selv med en god `AGENTS.md` er det fortsatt språkmodellen som må huske å kjøre kommandoen. Hvis du vil at et skript skal kjøre **100 prosent automatisk** hver gang en bestemt hendelse skjer, bruker du en **hook**.
+Selv med en god `AGENTS.md` er det fortsatt språkmodellen som må huske å kjøre kommandoen. Hvis du vil at et skript skal kjøre med **100 prosent garanti** hver gang en bestemt hendelse skjer, bruker du en **hook**.
 
 Det er en viktig forskjell på en ferdighet og en hook. En ferdighet (`SKILL.md`) velger agenten å aktivere etter behov, mens en hook fyres av selve verktøyet **hver eneste gang** den valgte hendelsen skjer (for eksempel ved hvert kall til `edit_file` eller `write_file`, også når det er en `.js` fil, slik at selve skriptet bare hopper lynraskt over filer som ikke er relevante).
 
