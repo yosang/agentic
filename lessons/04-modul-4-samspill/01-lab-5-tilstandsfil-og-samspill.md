@@ -216,10 +216,10 @@ git checkout -- demo-app
 
 2. Gjør `demo-app/` klar for selvstendig automatisering med den nye tilstandsfilen og `verify-phase.mjs`.
 
-> Lite hint. Start med å kopiere den oppdaterte `lab/skills/feature-slice/` over til `demo-app/.agents/skills/feature-slice/`. Sjekk deretter stiene to steder: inne i kopien av `verify-phase.mjs` (hvor skal `.build-state/` ligge når `demo-app/` er roten?) og i fasefilene under `references/` (som nå bør peke til `.agents/skills/...` og `.build-state/...` i stedet for `lab/...`).
+> Lite hint. Start med å kopiere den oppdaterte `lab/skills/feature-slice/` over til `demo-app/.agents/skills/feature-slice/`. Sjekk deretter stiene to steder: inne i kopien av `verify-phase.mjs` (hvor skal `.build-state/` ligge inne i `demo-app/`?) og i fasefilene under `references/` (som nå bør peke til `.agents/skills/...` og `.build-state/...` i stedet for `lab/...`).
 
-3. Åpne `demo-app/` som workspace i en **helt ny chat**, og vri bestillingen fra API nivå til **brukernivå**, uten å nevne verken `GET /api/tasks`, tilstandsfil, `verify-phase.mjs` eller faser.
+3. Start en **helt ny chat**, rett bestillingen mot `demo-app` og vri den fra API nivå til **brukernivå**, uten å nevne verken `GET /api/tasks`, tilstandsfil, `verify-phase.mjs` eller faser.
 
-> Legg til mulighet for å filtrere oppgaver på alle, aktive og ferdige.
+> I demo-app, legg til mulighet for å filtrere oppgaver på alle, aktive og ferdige.
 
 Se forskjellen i Fase 1 planen denne gangen. Nå som du beskriver behovet fra brukerens ståsted, skal agenten foreslå endringer i både `server.js`, `test.mjs` og `public/index.html`, samtidig som tilstandsfilen, `verify-phase.mjs` og `proof-verify` kjører helt av seg selv.
