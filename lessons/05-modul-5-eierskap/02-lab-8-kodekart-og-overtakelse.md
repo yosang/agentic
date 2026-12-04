@@ -83,6 +83,8 @@ Mac eller Linux.
 cp -r lab/skills/architecture-trail demo-app/.agents/skills/architecture-trail
 ```
 
+Legg merke til at `SKILL.md` ikke inneholder noen prosjektnavn eller hardkodede stier, så du trenger ikke endre en eneste linje i filen etter at du har kopiert den over.
+
 ## Steg 3 Legg inn snubletråden i demo-app/AGENTS.md
 
 Åpne `demo-app/AGENTS.md` som du opprettet i Lab 9, og legg til disse fire linjene nederst.
