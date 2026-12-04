@@ -34,15 +34,22 @@ Opprett `lab/skills/feature-slice/scripts/verify-phase.mjs` og lim inn koden und
 import fs from "node:fs";
 import path from "node:path";
 
+/**
+ * Phase gate for feature-slice. Verifies that the previous phase is considered completed before allowing the next phase to start.
+ * Exit codes: 0 = pass, 1 = blocked by missing/incomplete state, 2 = invalid CLI args.
+ */
 const buildId = process.argv[2];
 const nextPhase = Number(process.argv[3]);
 
+// Phase 1 has no prerequisites. This only applies from Phase 2 onward.
 if (!buildId || !Number.isInteger(nextPhase) || nextPhase < 2) {
     console.error("Bruk: node verify-phase.mjs <build-id> <fase-nummer-fra-2>");
     process.exit(2);
 }
 
+// Load build state from disk and check that the preceding phase is done
 const statePath = path.resolve("lab", ".build-state", `${buildId}.json`);
+
 if (!fs.existsSync(statePath)) {
     console.error(`STOPP Fant ingen tilstandsfil for "${buildId}". Kjør Fase 1 først.`);
     process.exit(1);
