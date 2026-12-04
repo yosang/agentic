@@ -160,6 +160,8 @@ Se hva som skjer nå. Agenten legger inn overskriften med kolon og sier *"Ferdig
 
 Når du er ferdig med testen, kan du rulle tilbake `public/index.html` med `git checkout -- public/index.html` (og sette `"enabled": false` i `hooks.json` hvis du vil slå av hooken midlertidig).
 
+Ta med deg hovedpoenget fra denne testen videre til dine egne prosjekter. Her var chatten helt fersk, oppgaven liten og kontekstvinduet rent, men i en stor kodebase med mange filer og høy kompleksitet vokser kontekstvinduet raskt. Å stole blindt på at en agent alltid husker alt i `AGENTS.md` og `SKILL.md` når oppgaven blir tung, er risikabelt. Når du vil ha 100 prosent garanti for at noe faktisk skjer før agenten avslutter, er **hooks** sikkerhetsnettet ditt. Vær kirurgisk når du setter dem opp, og spør deg selv hva som er så kritisk at en glipp vil koste deg mye arbeid eller skape sikkerhetshull senere. Det er akkurat de få tingene du bør løfte opp til en hook.
+
 ## Steg 3 Når du bør velge hvert nivå i egne prosjekter
 
 | Behov i prosjektet | Anbefalt nivå | Eksempel |
