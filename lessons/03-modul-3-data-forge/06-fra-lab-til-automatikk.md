@@ -46,9 +46,9 @@ node .agents/skills/project-init/scripts/discover.mjs . project.manifest.json
 
 ## Steg 3 Send en helt enkel bestilling i en ny chat
 
-Start en **helt ny chat** og send denne korte beskjeden, uten å nevne verken `feature-slice`, `project-init`, manifest, faser, Prettier eller tester.
+Åpne `demo-app/` som aktivt workspace i editoren slik at agenten automatisk oppdager ferdighetene i `.agents/skills/`. Start en **helt ny chat** og send denne korte beskjeden, uten å nevne verken `feature-slice`, `project-init`, manifest, faser, Prettier eller tester.
 
-> Legg til mulighet for å markere en oppgave som ferdig i demo-app.
+> Legg til mulighet for å markere en oppgave som ferdig.
 
 Se hva som skjer uten at du styrer prosessen.
 

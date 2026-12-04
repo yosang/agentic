@@ -43,9 +43,9 @@ cp lab/manifests/demo-app.proof.json demo-app/proof.json
 
 Åpne `demo-app/server.js` og kommenter ut `// return;` inne i `if (!expectedToken || token !== expectedToken)` blokken på `/api/admin/export`. Lagre filen uten å committe.
 
-Start en **ny chat** og send denne korte beskjeden, uten å nevne verken `proof-verify`, `prepare-diff.mjs` eller `proof.json`.
+Åpne `demo-app/` som aktivt workspace i editoren slik at agenten automatisk oppdager ferdigheten i `.agents/skills/`. Start en **ny chat** og send denne korte beskjeden, uten å nevne verken `proof-verify`, `prepare-diff.mjs` eller `proof.json`.
 
-> Ta en kontroll i demo-app før jeg committer.
+> Ta en kontroll før jeg committer.
 
 Se hva som skjer. Agenten oppdager selv `.agents/skills/proof-verify/SKILL.md`, kjører `prepare-diff.mjs` mot `git diff` og `proof.json`, starter en uavhengig kontrollagent uten chathistorikk, og avviser endringen med `FAIL` og eksakt linjenummer.
 
