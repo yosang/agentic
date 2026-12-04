@@ -37,26 +37,54 @@ Legg merke til lengden. Hele filen er under 20 linjer, så den koster nesten ing
 
 Du har kanskje lagt merke til at vi ikke har opprettet noen `AGENTS.md` i `demo-app/` før nå. Vi sparte det beste til slutt fordi vi nærmer oss mål: med denne filen på plass er `demo-app/` nå nesten som en helt selvstendig app som alle agenter umiddelbart forstår, med sine egne ferdigheter i `.agents/skills/` som de kan kjøre etter behov.
 
-## Steg 2 Forstå livssyklus hooks på Nivå 3
+## Steg 2 Sett opp og test en livssyklus hook på Nivå 3
 
-Selv med en god `AGENTS.md` er det fortsatt språkmodellen som må huske å kjøre kommandoen. Hvis du vil at et skript skal kjøre **100 prosent automatisk** hver gang en fil lagres eller redigeres av en agent, bruker du en **hook**.
+Selv med en god `AGENTS.md` er det fortsatt språkmodellen som må huske å kjøre kommandoen. Hvis du vil at et skript skal kjøre **100 prosent automatisk** hver gang en agent redigerer eller oppretter en fil, bruker du en **hook**.
 
-Selve hook filformatet varierer litt mellom editorer (slik du også ser i Data Forge som har egne små filer for ulike verktøy), men selve kommandoen som kjøres (`check-copy.mjs`) er helt identisk overalt.
+I motsetning til `SKILL.md` og `AGENTS.md`, varierer filplasseringen og JSON formatet litt mellom verktøyene, men selve skriptet som kjøres (`check-copy.mjs`) er helt identisk overalt.
 
-Her er et eksempel på hvordan en enkel hook konfigurasjon ser ut i JSON (samme mønster som brukes i Claude Code, Cursor og Antigravity) for å kjøre `check-copy.mjs` automatisk etter filredigering.
+| Verktøy | Hvor hook filen ligger |
+| :--- | :--- |
+| Antigravity | `.agents/hooks.json` |
+| Claude Code | `.claude/settings.json` (under `"hooks"`) |
+| Cursor | `.cursor/hooks.json` |
+| GitHub Copilot | `.github/hooks/copy-guard.json` |
+
+### Slik setter du opp hooken i demo-app
+
+Sørg først for at `copy-guard` er kopiert over til `demo-app/.agents/skills/copy-guard/` (samme måte som du gjorde for de andre ferdighetene).
+
+Bruker du **Antigravity**, oppretter du filen `demo-app/.agents/hooks.json` med innholdet under.
 
 ```json
 {
-  "hooks": {
+  "copy-guard": {
     "PostToolUse": [
       {
         "matcher": "edit_file|write_file",
-        "command": "node lab/skills/copy-guard/scripts/check-copy.mjs demo-app"
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node skills/copy-guard/scripts/check-copy.mjs ..",
+            "timeout": 15
+          }
+        ]
       }
     ]
   }
 }
 ```
+
+Legg merke til `..` på slutten av kommandoen. En hook i `.agents/hooks.json` kjører med `.agents/` som arbeidsmappe, så `..` peker rett ut til roten av `demo-app/`.
+
+Bruker du **Claude Code**, legger du i stedet en tilsvarende `PostToolUse` blokk i `.claude/settings.json` (og tilsvarende i `.cursor/hooks.json` for Cursor eller `.github/hooks/` for Copilot).
+
+### Slik tester du at den faktisk fyrer
+
+1. Start en ny chat og be agenten legge inn en ny `h2` overskrift som slutter på kolon i `demo-app/public/index.html`, uten å nevne `copy-guard` eller `check-copy.mjs`.
+2. Rett etter at agenten har lagret filen, fyrer verktøyet `PostToolUse` hooken helt automatisk og kjører `check-copy.mjs` i bakgrunnen.
+3. Skriptet avslutter med exit kode `1` og rapporterer regelbruddet uten at du eller modellen trengte å huske kommandoen.
+4. Når du er ferdig med testen, kan du rulle tilbake `demo-app/public/index.html` med `git checkout -- demo-app/public/index.html` (og sette `"enabled": false` i `hooks.json` hvis du vil slå av hooken midlertidig).
 
 ## Steg 3 Når du bør velge hvert nivå i egne prosjekter
 
