@@ -214,7 +214,7 @@ I *Fra lab til automatikk* i Modul 3 flyttet du ferdighetene inn i `demo-app/.ag
 git checkout -- demo-app
 ```
 
-2. Gjør `demo-app/` klar for selvstendig automatisering med den nye tilstandsfilen og `verify-phase.mjs`.
+2. Gjør `demo-app/` klar for selvstendig automatisering med den nye tilstandsfilen og `verify-phase.mjs`. Dette forutsetter at du allerede har satt opp `proof-verify` og `project-init` inne i `demo-app/.agents/skills/`. Hoppet du over det tidligere, finner du oppsettet i [Fra lab til automatikk i Modul 2](/lessons/02-modul-2-proof-agent/06-fra-lab-til-automatikk) og [Fra lab til automatikk i Modul 3](/lessons/03-modul-3-data-forge/06-fra-lab-til-automatikk).
 
 > Lite hint. Start med å kopiere den oppdaterte `lab/skills/feature-slice/` over til `demo-app/.agents/skills/feature-slice/`. Sjekk deretter stiene to steder: inne i kopien av `verify-phase.mjs` (hvor skal `.build-state/` ligge inne i `demo-app/`?) og i fasefilene under `references/` (som nå bør peke til `.agents/skills/...` og `.build-state/...` i stedet for `lab/...`).
 
