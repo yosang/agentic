@@ -94,7 +94,7 @@ Denne filen gir editoren beskjed om å kjøre et skript hver gang agenten tror d
 
 Skriptet i `copy-guard` (`check-copy.mjs`) skriver vanlig tekst til terminalen, mens editoren forventer et JSON svar tilbake fra en hook. Dette skriptet kjører `check-copy.mjs` når agenten er ferdig, og oversetter resultatet til en av to beskjeder:
 
-- `"decision": "pass"` betyr at ingen feil ble funnet, så agenten kan avslutte og levere svaret sitt.
+- `"decision": "done"` betyr at ingen feil ble funnet, så agenten kan avslutte og levere svaret sitt.
 - `"decision": "continue"` betyr at `check-copy.mjs` fant feil, så agenten må fortsette og rette dem først (feilmeldingen sendes med i `reason`).
 
 ```javascript
@@ -105,11 +105,11 @@ import fs from "node:fs";
 const input = JSON.parse(fs.readFileSync(0, "utf8") || "{}");
 
 if (input.continuationActive) {
-    console.log(JSON.stringify({ decision: "pass" }));
+    console.log(JSON.stringify({ decision: "done" }));
     process.exit(0);
 }
 
-// Run check-copy: if it passes (exit 0), return "pass" so the agent can finish.
+// Run check-copy: if it passes (exit 0), return "done" so the agent can finish.
 // If it fails (exit 1), return "continue" so the agent fixes the findings first.
 try {
     // Working directory for hooks in .agents/hooks.json is .agents/, so ".." points to demo-app/
@@ -117,7 +117,7 @@ try {
         encoding: "utf8",
     });
 
-    console.log(JSON.stringify({ decision: "pass" }));
+    console.log(JSON.stringify({ decision: "done" }));
 } catch (err) {
     const details = (err.stdout || err.stderr || "").trim();
 
