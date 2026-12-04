@@ -158,6 +158,8 @@ Med den ene linjen har du koblet sammen planlegging, mekanisk fasesjekk, smal by
 
 ## Steg 6 Test hele kjeden mot demo-app
 
+Slett først den simulerte testfilen `lab/.build-state/add-task-api.json` fra Steg 3, slik at mappen er ren og du tydelig ser at agenten oppretter en ny tilstandsfil på egen hånd.
+
 Før du flytter noe over i `demo-app/`, test at hele kjeden faktisk virker fra roten av prosjektet. Start en ny chat i roten av repoet og be agenten bruke den oppdaterte `feature-slice` ferdigheten.
 
 > Bruk `lab/skills/feature-slice/SKILL.md` til å legge til støtte for å filtrere oppgaver på `done=true` eller `done=false` i `GET /api/tasks` i `demo-app/`.
