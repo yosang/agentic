@@ -76,7 +76,7 @@ For å teste en hook i `demo-app/` må du derfor **åpne `demo-app/` som eget wo
 
 Sørg først for at `copy-guard` er kopiert over til `demo-app/.agents/skills/copy-guard/` (samme måte som du gjorde for de andre ferdighetene).
 
-Her er en viktig teknisk detalj fra virkeligheten. `check-copy.mjs` er et vanlig CLI skript som skriver ren tekst til terminalen (slik at det virker likt i terminal, GitHub Actions og alle editorer). I **Antigravity** forventer derimot en hook gyldig **JSON på `stdout`**. I tillegg er en **`Stop` hook** ofte bedre enn `PostToolUse` for en slik sjekk:
+Her er en viktig teknisk detalj fra virkeligheten. `check-copy.mjs` er et vanlig CLI skript som skriver ren tekst til terminalen (slik at det virker likt i terminal, GitHub Actions og alle editorer). I moderne kodeagenter (som Antigravity, Claude Code, Cursor og GitHub Copilot) forventer derimot en hook gyldig **JSON på `stdout`** for å styre hva agenten skal gjøre videre. I tillegg er en **`Stop` hook** ofte bedre enn `PostToolUse` for en slik sjekk:
 
 - `Stop` kjører en gang når agenten tror den er ferdig (ikke unødvendig på hver eneste `.js` redigering).
 - Hvis `check-copy.mjs` finner feil, kan `Stop` hooken svare med `{"decision": "continue", "reason": "..."}`. Da **nekter** editoren agenten å avslutte og tvinger den automatisk til å rette feilen før den svarer deg.
