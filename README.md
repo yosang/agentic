@@ -9,11 +9,16 @@ Praktisk kursportal og øvingsprosjekt for å lære flyttbare `SKILL.md` ferdigh
 
 ## Kom i gang
 
-Les kurset direkte på [agentic.yosmel.no](https://agentic.yosmel.no) (progresjonen lagres automatisk i `localStorage`), eller **fork** dette prosjektet til din egen GitHub konto og klon din egen fork for å løse oppgavene i `lab/` lokalt.
+Les kurset direkte på [agentic.yosmel.no](https://agentic.yosmel.no) (progresjonen lagres automatisk i `localStorage`), og **fork** dette prosjektet til din egen GitHub konto for å løse oppgavene i `lab/` og `demo-app/` lokalt:
 
 ```bash
 git clone https://github.com/<ditt-brukernavn>/agentic.git
 cd agentic
+```
+
+Leser du kurset på `agentic.yosmel.no`, trenger du ikke engang kjøre `npm install` i rotmappen for å gjennomføre øvelsene. Vil du også kjøre selve kursportalen lokalt på maskinen din, starter du den slik:
+
+```bash
 npm install
 npm run dev
 ```

@@ -27,13 +27,13 @@ Vil du senere eksperimentere med helt åpne utvidelser i VS Code (som **Cline** 
 
 ## Slik setter du opp ett av de to enkleste gratisvalgene
 
-### Valg A Google Antigravity
+### Valg A. Google Antigravity
 
 1. Last ned **Google Antigravity** og logg inn med din vanlige Google konto (ingen betalingskort kreves).
 2. Velg **Open Folder** og åpne mappen til din egen fork av `agentic`.
 3. Du har nå både editor, terminal og agentpanel klare til bruk.
 
-### Valg B VS Code med GitHub Copilot Student
+### Valg B. VS Code med GitHub Copilot Student
 
 1. Gå til [education.github.com](https://education.github.com) og søk om **GitHub Student Developer Pack** med studentbeviset eller skole e-posten din (helt gratis og uten kort). Mens du venter på godkjenning fungerer også vanlig **GitHub Copilot Free**.
 2. Åpne **VS Code**, gå til Extensions (`Ctrl + Shift + X` på Windows eller `Cmd + Shift + X` på Mac) og installer **GitHub Copilot** og **GitHub Copilot Chat**.

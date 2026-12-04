@@ -42,6 +42,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
       <header className="lesson-header">
         <div className="lesson-meta">
           <span>{detail.sectionTitle}</span>
+          <span>{detail.kind === "lab" ? "Praktisk øvelse" : "Fagstoff"}</span>
           <span>{detail.duration}</span>
         </div>
         <h1 className="lesson-title">{detail.title}</h1>

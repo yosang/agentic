@@ -1,34 +1,32 @@
 ---
-title: "Lab 2 Din første SKILL.md"
+title: "Lab 2. Din første SKILL.md"
 description: "Lag en ren, flyttbar SKILL.md uten skript som luker bort typiske KI uvaner som badges, tankestreker og pynt fra my-website."
 order: 5
 duration: "20 min"
 kind: "lab"
 ---
 
-## Dette skal du bygge i denne øvelsen
+## Fra arkitekturregler til gjenbrukbar kvalitet
 
-Du skal lage din aller første **Agent Skill** på Nivå 1 kalt `clean-ui` inne i `lab/skills/clean-ui/SKILL.md`. Den krever ingen Node skript ennå, bare ren Markdown med en presis YAML blokk øverst.
+I Lab 1 ga `AGENTS.md` deg ryddig filstruktur, men designet og teksten i `lab/my-website/` var fortsatt overlatt til språkmodellens standardvaner. Nå lager du din aller første flyttbare **Agent Skill** kalt `clean-ui` inne i `lab/skills/clean-ui/SKILL.md`. Den bruker ingen Node skript ennå, bare ren Markdown med en presis YAML blokk øverst.
 
-Hensikten er å holde `lab/my-website/AGENTS.md` slank på ti linjer, samtidig som du får en gjenbrukbar kvalitetsferdighet du kan bruke på enhver nettside du bygger senere.
+Hensikten er å holde `lab/my-website/AGENTS.md` slank på ti linjer, samtidig som du får en gjenbrukbar kvalitetsferdighet du kan ta med deg til enhver nettside du bygger senere.
 
-## Steg 1 Opprett mappen til ferdigheten
+## Steg 1. Opprett mappen til ferdigheten
 
-Kjør kommandoen for operativsystemet ditt fra roten av prosjektet.
-
-Windows PowerShell.
+Kjør kommandoen for operativsystemet ditt fra roten av prosjektet (`agentic`).
 
 ```powershell
+# Windows PowerShell
 New-Item -ItemType Directory -Force lab/skills/clean-ui
 ```
 
-Mac eller Linux.
-
 ```bash
+# Mac og Linux
 mkdir -p lab/skills/clean-ui
 ```
 
-## Steg 2 Skriv lab/skills/clean-ui/SKILL.md
+## Steg 2. Skriv lab/skills/clean-ui/SKILL.md
 
 Opprett filen `lab/skills/clean-ui/SKILL.md` og lim inn innholdet under.
 
@@ -66,13 +64,13 @@ kortskygger). Denne ferdigheten strammer inn både design og tekst.
 
 Legg merke til to ting her. Ferdigheten nevner ikke `my-website` med et eneste ord, så den kan gjenbrukes på alle fremtidige prosjekter, og `description` øverst sier tydelig både *hva* den gjør og *når* den skal brukes.
 
-## Steg 3 Bruk ferdigheten på nettsiden fra Lab 1
+## Steg 3. Bruk ferdigheten på nettsiden fra Lab 1
 
-Åpne en ny chat i editoren med øvingsprosjektet som aktivt workspace og gi denne korte bestillingen.
+Åpne en ny chat i editoren med `agentic` som aktivt workspace og gi denne korte bestillingen.
 
-> Bruk `lab/skills/clean-ui` til å gå gjennom og rydde opp HTML, CSS og tekst inne i `my-website/`.
+> Bruk `lab/skills/clean-ui` til å gå gjennom og rydde opp HTML, CSS og tekst inne i `lab/my-website/`.
 
-## Steg 4 Sammenlign før og etter
+## Steg 4. Sammenlign før og etter
 
 Åpne `lab/my-website/index.html` i nettleseren på nytt og sjekk endringene med `git diff` eller i editoren din.
 
@@ -81,4 +79,4 @@ Legg merke til to ting her. Ferdigheten nevner ikke `my-website` med et eneste o
 
 ## Må du alltid nevne clean-ui manuelt
 
-Hvis du sletter `my-website/` nå og bestiller en ny nettside uten å nevne `clean-ui`, vil agenten **ikke** bruke den av seg selv ennå. Det er fordi `lab/skills/` bare er vår egen øvingsmappe og ikke en mappe editoren skanner automatisk. I neste leksjon ser du nøyaktig hvor ferdigheter skal ligge for å bli oppdaget helt av seg selv, og hva som er lurest mellom prosjektmapper og globale ferdigheter.
+Hvis du sletter innholdet i `lab/my-website/` nå og bestiller en ny nettside uten å nevne `clean-ui`, vil agenten **ikke** bruke den av seg selv ennå. Det er fordi `lab/skills/` bare er vår egen øvingsmappe og ikke en mappe editoren skanner automatisk. I neste leksjon ser du nøyaktig hvor ferdigheter skal ligge for å bli oppdaget helt av seg selv, og hva som lønner seg mellom prosjektmapper og globale ferdigheter.

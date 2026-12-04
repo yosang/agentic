@@ -1,30 +1,32 @@
 ---
 title: "Data Forge arkitekturen"
-description: "Forstå hvordan Shishir Tewari skiller arbeidsflyt fra prosjektdata, og hvordan du bruker de fire prinsippene i vanlige webprosjekter."
+description: "Hvordan du skiller gjenbrukbar arbeidsflyt fra prosjektdata, og hvorfor korte faser gir langt mer treffsikker kode."
 order: 1
-duration: "12 min"
+duration: "10 min"
 kind: "fagstoff"
 ---
 
-## Den viktigste grensen i Data Forge
+## En ren grense mellom arbeidsflyt og prosjektdata
 
-Shishir Tewari bygget **Data Forge** for datateam hos Procore. Selv om eksempelet hans jobber med datapipelines, er selve arkitekturen universell for enhver utvikler som bruker KI agenter.
+I Modul 2 bygde du verktøy som kontrollerer koden *etter* at den er skrevet. Men i større oppgaver er det vel så viktig hvordan agenten jobber *mens* den bygger, slik at den ikke gjetter feil kommandoer eller skriver 400 linjer kode i feil retning før du rekker å si stopp.
 
-Hele systemet hviler på en streng grense. Ingen av ferdighetene i Data Forge inneholder et eneste prosjektnavn, mappenavn eller forretningsord. Alt som tilhører det konkrete prosjektet ligger i en egen manifestfil som ferdighetene leser ved kjøring.
+I GitHub guiden deler ingeniøren Shishir Tewari hvordan teamet hans hos Procore løste dette med en arkitektur han kalte **Data Forge**. Selv om teamet hans bygde datapipelines, passer selve grepet rett inn i vanlige webprosjekter.
 
-En enkel test avgjør om du har trukket grensen riktig. Hvis du kan dele ferdighetsmappen din med en medelev på et helt annet prosjekt uten å endre en linje i `SKILL.md`, er grensen ren.
+Hele oppsettet hviler på én regel. Ingen av ferdighetene inneholder prosjektnavn, mappenavn eller domeneord fra akkurat din app. Alt som er spesifikt for prosjektet ligger i en egen manifestfil på disk som ferdighetene slår opp i når de kjører.
 
-## Fire ideer som løfter arbeidsflyten din
+En god tommelfingerregel avgjør om du har trukket grensen riktig. Kan du gi ferdighetsmappen din til en medelev på et helt annet prosjekt uten å endre en eneste linje i `SKILL.md`, har du truffet blink.
 
-| Prinsipp i Data Forge | Hva det betyr i praksis | Hva du bygger i Modul 3 |
+## Fire grep som gjør byggeflyten forutsigbar
+
+| Grep i Data Forge | Hva det betyr i praksis | Hva du bygger i Modul 3 |
 | :--- | :--- | :--- |
-| Oppdagelse fremfor skriving | `forge-init` skanner kodebasen og genererer manifestet automatisk fremfor at du fyller ut lange konfigurasjonsfiler for hånd | `project-init` som skanner `package.json` og mappestrukturen i et vilkårlig prosjekt |
-| Ett felles kjørelag | Ferdighetene gjetter aldri om et prosjekt bruker Vitest, Jest eller Node test, men leser testkommandoen fra manifestet | Manifestfeltet `commands.test` og `commands.start` som andre ferdigheter kaller |
-| Referansefiler lastet ved behov | Store sjekklister ligger i `references/` og leses bare i den fasen de hører hjemme | Egne filer i `references/` for Fase 1, Fase 2 og Fase 3 |
-| Kontekstbudsjett | Kvaliteten faller når kontekstvinduet passerer 50 prosent, så store oppgaver deles i korte faser med stoppunkter | En 3 fasers `feature-slice` arbeidsflyt med godkjenning etter hvert steg |
+| **Skann fremfor å skrive for hånd** | Et lite skript undersøker kodebasen og lager manifestet automatisk fremfor at du skriver konfigurasjon manuelt | `project-init` som leser `package.json` og mappestrukturen i et vilkårlig prosjekt |
+| **Faste kommandoer fra manifestet** | Ferdighetene gjetter aldri om et prosjekt bruker Vitest, Jest eller Node sin testkjører, men leser fasiten fra manifestet | Manifestfeltene `commands.test`, `commands.format` og `commands.build` |
+| **Referansefiler ved behov** | Detaljerte oppskrifter ligger i `references/` og åpnes kun i den fasen agenten faktisk befinner seg i | Egne filer i `references/` for Fase 1, Fase 2 og Fase 3 |
+| **Kontekstbudsjett** | Kvaliteten faller merkbart når kontekstvinduet passerer 50 prosent, så større funksjoner deles opp i korte steg med stoppunkt | En 3 fasers `feature-slice` ferdighet som krever godkjent plan før koding |
 
-## Hvorfor kontekstbudsjettet betyr så mye
+## Hvorfor kontekstbudsjettet avgjør kodekvaliteten
 
-Erfaringen fra store agentprosjekter er tydelig. Mellom 0 og 30 prosent fylt minne gjør modellen grundige vurderinger og gode designvalg. Mellom 30 og 50 prosent skriver den stabil kode. Over 50 prosent begynner den å glemme krav og ta snarveier.
+Erfaringen fra større agentprosjekter går igjen på tvers av modeller. Mellom 0 og 30 prosent fylt kontekstvindu gjør modellen gode arkitekturvalg og ser sammenhenger klart. Mellom 30 og 50 prosent skriver den stabil kode. Når samtalen bikker 50 prosent, begynner den å glemme tidligere krav og ta snarveier.
 
-Ved å dele arbeidet i små, tydelige faser unngår du at agenten drukner i sin egen historikk. I de neste to labbene bygger du både prosjektskanneren `project-init` og den faseinndelte byggeferdigheten `feature-slice` fra bunnen av.
+Ved å dele arbeidet i tre korte faser (planlegging, fokusert bygging og verifisering) slipper agenten å drukne i sin egen chathistorikk. I de neste to labbene bygger du både prosjektskanneren `project-init` og den faseinndelte byggeferdigheten `feature-slice` fra bunnen av.

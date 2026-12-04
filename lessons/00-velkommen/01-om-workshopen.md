@@ -21,7 +21,7 @@ Alt er lagt opp som en praktisk fagskolemodul uten unødvendig teori. Du bygger 
 
 ## Hva du kan når du er ferdig
 
-Når du har jobbet deg gjennom alle ti labbene, sitter du igjen med fem konkrete ferdigheter du kan ta med deg rett inn i egne prosjekter og studier.
+Når du har jobbet deg gjennom de ti hovedlabbene og de praktiske mellomstegene, sitter du igjen med fem konkrete ferdigheter du kan ta med deg rett inn i egne prosjekter og studier.
 
 1. Du kan bruke korte `AGENTS.md` filer og slanke `SKILL.md` mapper med gradvis innlasting som fungerer likt på tvers av Antigravity, GitHub Copilot, Claude Code og Cursor.
 2. Du kan bygge små, faste sjekkskript som fanger feil mekanisk med exit kode `0` eller `1`.
@@ -35,11 +35,11 @@ Workshopen tar rundt **5,5 til 7 timer** effektiv tid hvis du skriver, kjører o
 
 | Del | Estimert tid | Tempo ved siden av studier |
 | :--- | :--- | :--- |
-| Modul 1 Grunnlaget | 45 til 60 min | En rolig økt med ren HTML, CSS og `AGENTS.md` |
-| Modul 2 Proof Agent | 1,5 til 2 timer | En kveld med første Node skript og uavhengig kontroll |
-| Modul 3 Data Forge | 1,5 til 2 timer | En kveld med manifest og `feature-slice` |
-| Modul 4 Orkestrering | 1 til 1,5 timer | En økt med tilstandsfil, CI og hooks |
-| Modul 5 Eierskap | 30 til 45 min | En kort avslutningsøkt med kodekart og overtakelse |
+| Modul 1. Grunnlaget | 45 til 60 min | En rolig økt med ren HTML, CSS og `AGENTS.md` |
+| Modul 2. Proof Agent | 1,5 til 2 timer | En kveld med første Node skript og uavhengig kontroll |
+| Modul 3. Data Forge | 1,5 til 2 timer | En kveld med manifest og `feature-slice` |
+| Modul 4. Orkestrering | 1 til 1,5 timer | En økt med tilstandsfil, CI og hooks |
+| Modul 5. Eierskap | 30 til 45 min | En kort avslutningsøkt med kodekart og overtakelse |
 
 Hvis du vil gjennom det kjapt, klarer du hele kurset på en rolig helg. Tar du det ved siden av Noroff og jobb, er du gjennom alt på tre til fire uker uten stress.
 

@@ -12,15 +12,15 @@ I denne modulen lærer du å strukturere arbeidet med korte `AGENTS.md` filer, f
 
 ## Hva du skal bygge
 
-Workshopen består av fem moduler og ti praktiske labber. Du trenger bare Node.js, Git og et agentverktøy etter eget valg.
+Workshopen består av fem moduler med ti hovedlabber og praktiske mellomsteg. Du trenger bare Node.js, Git og et agentverktøy etter eget valg.
 
 | Modul | Hva du bygger | Estimert tid |
 | :--- | :--- | :--- |
-| Modul 1 Grunnlaget | Din første `AGENTS.md` med ren pensum CSS og din første flyttbare `SKILL.md` (`clean-ui`) | 45 til 60 min |
-| Modul 2 Proof Agent | Et fast sjekkskript (`check-copy.mjs`), en uavhengig kontrollagent (`proof-verify` med `prepare-diff.mjs` og `proof.json`) og automatisk oppdagelse i `demo-app/` | 1,5 til 2 timer |
-| Modul 3 Data Forge | Prosjektskanneren `project-init`, den faseinndelte byggeferdigheten `feature-slice` med Prettier i Fase 3, manuell testing i Postman og full automatikk i `demo-app/` | 1,5 til 2 timer |
-| Modul 4 Orkestrering | Mekanisk fasesjekk med tilstandsfil (`.build-state/`), automatisk sjekk i GitHub Actions og livssyklus hooks | 1 til 1,5 timer |
-| Modul 5 Eierskap | Snubletråd i `AGENTS.md`, søkbart kodekart i `docs/README.md` og kompakt beslutningslogg i `developerlog.md` | 30 til 45 min |
+| Modul 1. Grunnlaget | Din første `AGENTS.md` med ren pensum CSS og din første flyttbare `SKILL.md` (`clean-ui`) | 45 til 60 min |
+| Modul 2. Proof Agent | Et fast sjekkskript (`copy-guard` med `check-copy.mjs`), en uavhengig kontrollagent (`proof-verify` med `prepare-diff.mjs` og `proof.json`) og automatisk oppdagelse i `demo-app/` | 1,5 til 2 timer |
+| Modul 3. Data Forge | Prosjektskanneren `project-init`, den faseinndelte byggeferdigheten `feature-slice` med Prettier i Fase 3, manuell testing i Postman og selvgående byggeflyt i `demo-app/` | 1,5 til 2 timer |
+| Modul 4. Orkestrering | Mekanisk fasesjekk med tilstandsfil (`.build-state/`), automatisk sjekk i GitHub Actions, faste regler i `AGENTS.md` og livssyklus hooks | 1 til 1,5 timer |
+| Modul 5. Eierskap | Snubletråd i `AGENTS.md`, søkbart kodekart i `docs/README.md` og kompakt beslutningslogg i `developerlog.md` | 30 til 45 min |
 
 ## Hva du sitter igjen med
 

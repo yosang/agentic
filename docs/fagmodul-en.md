@@ -12,15 +12,15 @@ In this module you learn to combine short `AGENTS.md` files, portable `SKILL.md`
 
 ## What you will build
 
-The workshop has five modules and ten practical labs. All you need is Node.js, Git, and an AI coding tool of your choice.
+The workshop has five modules with ten core labs and hands on follow up exercises. All you need is Node.js, Git, and an AI coding tool of your choice.
 
 | Module | What you build | Estimated time |
 | :--- | :--- | :--- |
-| Module 1 Foundations | Your first `AGENTS.md` enforcing clean CSS and your first portable `SKILL.md` (`clean-ui`) | 45 to 60 min |
-| Module 2 Proof Agent | A deterministic check script (`check-copy.mjs`), an independent verifier (`proof-verify` with `prepare-diff.mjs` and `proof.json`), and automatic discovery inside `demo-app/` | 1.5 to 2 hours |
-| Module 3 Data Forge | The `project-init` scanner, the phased `feature-slice` workflow with Prettier in Phase 3, manual testing in Postman, and automatic end to end execution in `demo-app/` | 1.5 to 2 hours |
-| Module 4 Orchestration | Mechanical phase checks with a state file (`.build-state/`), automated checks in GitHub Actions, and lifecycle hooks | 1 to 1.5 hours |
-| Module 5 Ownership | An `AGENTS.md` guardrail, a searchable code map in `docs/README.md`, and a compact decision log in `developerlog.md` | 30 to 45 min |
+| Module 1. Foundations | Your first `AGENTS.md` enforcing clean CSS and your first portable `SKILL.md` (`clean-ui`) | 45 to 60 min |
+| Module 2. Proof Agent | A deterministic check script (`copy-guard` with `check-copy.mjs`), an independent verifier (`proof-verify` with `prepare-diff.mjs` and `proof.json`), and automatic discovery inside `demo-app/` | 1.5 to 2 hours |
+| Module 3. Data Forge | The `project-init` scanner, the phased `feature-slice` workflow with Prettier in Phase 3, manual testing in Postman, and automatic end to end execution in `demo-app/` | 1.5 to 2 hours |
+| Module 4. Orchestration | Mechanical phase checks with a state file (`.build-state/`), automated checks in GitHub Actions, project rules in `AGENTS.md`, and lifecycle hooks | 1 to 1.5 hours |
+| Module 5. Ownership | An `AGENTS.md` guardrail, a searchable code map in `docs/README.md`, and a compact decision log in `developerlog.md` | 30 to 45 min |
 
 ## What you walk away with
 

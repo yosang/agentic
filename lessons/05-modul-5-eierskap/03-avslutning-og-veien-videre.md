@@ -16,12 +16,12 @@ I stedet for løse tips i en chat har du nå satt sammen en hel arkitektur der h
 
 | Del i kjeden | Hvor den bor | Hva den gjør for deg |
 | :--- | :--- | :--- |
-| Prosjektregler (Nivå 2) | `AGENTS.md` | Holder faste krav, testkommandoer og snubletråder alltid synlige uten å fylle kontekstvinduet |
-| Prosjektkart | `project-init` og `project.manifest.json` | Skanner `package.json` og mappestruktur så agenten aldri gjetter kommandoer |
-| Faseinndelt bygging | `feature-slice`, `.build-state/` og `verify-phase.mjs` | Tvinger frem godkjent plan i Fase 1, smal bygging i Fase 2 og mekanisk fasesjekk mellom økter |
-| Mekanisk kvalitetssjekk | `copy-guard`, `hooks.json` og GitHub Actions | Fanger regelbrudd deterministisk med `exit 0` eller `1`, både lokalt via `Stop` hook og i CI |
-| Uavhengig kontroll | `proof-verify`, `prepare-diff.mjs` og `proof.json` | Sender rå `git diff` til en blank kontrollagent uten chathistorikk som svarer `PASS`, `FAIL` eller `PARTIAL` |
-| Eierskap og overtakelse | `architecture-trail`, `docs/README.md` og `developerlog.md` | Holder `Ctrl+F` kodekart og kompakte ADR beslutninger oppdatert kun ved reelle arkitekturendringer |
+| **Faste prosjektregler (Nivå 2)** | `AGENTS.md` | Holder faste krav, testkommandoer og snubletråder synlige i hver chat uten å fylle kontekstvinduet |
+| **Prosjektkart (Nivå 1)** | `project-init` og `project.manifest.json` | Skanner `package.json` og mappestruktur så agenten aldri gjetter kommandoer |
+| **Faseinndelt bygging (Nivå 1)** | `feature-slice`, `.build-state/` og `verify-phase.mjs` | Tvinger frem godkjent plan i Fase 1, fokusert bygging i Fase 2 og mekanisk fasesjekk mellom økter |
+| **Mekanisk kvalitetssjekk (Nivå 3)** | `copy-guard`, hooks og GitHub Actions | Fanger regelbrudd deterministisk med `exit 0` eller `1`, både lokalt via `Stop` hook og i CI |
+| **Uavhengig kontroll (Nivå 1 og 2)** | `proof-verify`, `prepare-diff.mjs` og `proof.json` | Sender rå `git diff` til en blank kontrollagent uten chathistorikk som svarer `PASS`, `FAIL` eller `PARTIAL` |
+| **Eierskap og overtakelse (Nivå 1 og 2)** | `architecture-trail`, `docs/README.md` og `developerlog.md` | Holder `Ctrl+F` kodekart og kompakte ADR beslutninger oppdatert kun ved reelle arkitekturendringer |
 
 Sammen danner disse seks delene en lukket sløyfe: du beskriver hva brukeren trenger, godkjenner en kort plan, lar agenten bygge og teste innenfor faste rammer, lar en uavhengig kontrollagent og en hook vokte grensene, og sitter igjen med kode du selv forstår og eier.
 
@@ -31,7 +31,7 @@ Bak alle filene og skriptene ligger fire enkle prinsipper som varer lenger enn b
 
 1. **Kort kontekst slår lange prompter.** Gradvis innlasting (*progressive disclosure*) i `.agents/skills/` gjør at agenten kun laster det den faktisk trenger akkurat nå.
 2. **La modeller bruke skjønn og la skript ta fakta.** Språkmodeller er sterke på problemløsning, men svake på å huske mekaniske regler i lange chatter. Små Node skript tar aldri feil.
-3. **Bruk de tre nivåene bevisst.** `SKILL.md` for arbeidsflyter ved behov, `AGENTS.md` for faste prosjektregler, og hooks pluss GitHub Actions som siste sikkerhetsnett for det som aldri får lov til å glippe.
+3. **Bruk de tre kontrollnivåene bevisst.** **Nivå 1** (`SKILL.md`) for arbeidsflyter ved behov, **Nivå 2** (`AGENTS.md`) for faste prosjektregler, og **Nivå 3** (hooks og GitHub Actions) som siste sikkerhetsnett for det som aldri får lov til å glippe.
 4. **Du eier koden.** En god arbeidsflyt handler ikke om å gi fra seg kontrollen, men om å beholde oversikten slik at du kan ta over tastaturet på 20 sekunder når det virkelig gjelder.
 
 ## Slik oversetter du dette til daglig praksis

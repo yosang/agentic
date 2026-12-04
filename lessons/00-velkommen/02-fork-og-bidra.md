@@ -12,7 +12,7 @@ Når du kloner et prosjekt du ikke eier direkte, får du feilmeldingen `Permissi
 
 Det gir deg to fordeler med en gang. Du kan committe og pushe dine egne løsninger i `lab/` så ofte du vil, og du øver samtidig på den samme arbeidsflyten som brukes i åpne kildekodeprosjekter i arbeidslivet.
 
-## Steg 1 Fork og klon din egen kopi
+## Steg 1. Fork og klon din egen kopi
 
 1. Gå til [github.com/yosang/agentic](https://github.com/yosang/agentic) og trykk på **Fork** øverst til høyre.
 2. Klon din egen kopi ned til maskinen din (bytt ut `<ditt-brukernavn>` med ditt GitHub brukernavn).
@@ -22,14 +22,14 @@ git clone https://github.com/<ditt-brukernavn>/agentic.git
 cd agentic
 ```
 
-3. Hvis du vil kjøre selve kursportalen lokalt i nettleseren, installerer du pakkene og starter utviklingsserveren.
+3. Leser du kurset på [agentic.yosmel.no](https://agentic.yosmel.no), trenger du ikke installere noe mer i rotmappen og kan åpne `agentic` rett i editoren din. Vil du derimot kjøre selve kursportalen lokalt på `http://localhost:3000`, installerer du pakkene og starter utviklingsserveren:
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Steg 2 Hold forken oppdatert med originalen
+## Steg 2. Hold forken oppdatert med originalen
 
 Hvis kurset får nye leksjoner eller feilrettinger senere, kan du hente dem ned til forken din ved å koble på originalprosjektet som `upstream` en gang.
 
@@ -44,13 +44,13 @@ git fetch upstream
 git merge upstream/main
 ```
 
-## Steg 3 Meld inn feil med en Issue
+## Steg 3. Meld inn feil med en Issue
 
 Kommer du over en skrivefeil, en kommando som oppfører seg annerledes på Mac eller Windows, eller noe som var uklart forklart, åpner du en **Issue** på [github.com/yosang/agentic/issues](https://github.com/yosang/agentic/issues).
 
 Skriv kort hvilken leksjon det gjelder, hva du kjørte, og hva som skjedde. En god feilmelding hjelper alle som kommer etter deg.
 
-## Steg 4 Foreslå forbedringer med en Pull Request
+## Steg 4. Foreslå forbedringer med en Pull Request
 
 Vil du rette en feil selv eller legge til et nytt eksempel som hjelper klassen, bruker du en egen branch slik at dine egne øvelser i `lab/` ikke blandes inn i forslaget.
 

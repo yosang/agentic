@@ -79,9 +79,9 @@ const FAQ_ITEMS: FaqItem[] = [
     paragraphs: [
       <>
         Nei. Mønstrene du lærer (strukturerte <code>SKILL.md</code> ferdigheter, lokale sjekkskript,
-        Proof Agent og Data Forge) er laget for å være flyttbare. Du kan bruke dem med Cursor,
-        Claude Code, GitHub Copilot eller en annen agent du foretrekker, og ta dem med videre hvis
-        du bytter verktøy senere.
+        Proof Agent og Data Forge) er laget for å være flyttbare. Du kan bruke dem med Google
+        Antigravity, GitHub Copilot, Cursor eller Claude Code, og ta dem med videre hvis du bytter
+        verktøy senere.
       </>,
     ],
   },
@@ -120,6 +120,22 @@ const FAQ_ITEMS: FaqItem[] = [
         Du kan lese hele fagstoffet direkte på nettsiden. For å få fullt utbytte av øvelsene i{" "}
         <code>lab/</code> og teste dem direkte mot <code>demo-app/</code>, anbefales det å forke og
         klone repoet lokalt.
+      </>,
+    ],
+  },
+  {
+    id: "ulik-agent-output",
+    question: "Hva om agenten min skriver litt annen kode enn på skjermbildene i kurset?",
+    paragraphs: [
+      <>
+        Det er helt normalt. Språkmodeller formulerer planer, funksjonsnavn og hjelpevariabler litt
+        forskjellig fra kjøring til kjøring og fra modell til modell.
+      </>,
+      <>
+        Poenget i workshopen er ikke at teksten i chatten skal være ordrett lik skjermbildet, men at
+        rammene rundt holder: at agenten stopper for godkjenning i Fase 1, at sjekkskriptene svarer
+        med exit kode <code>0</code>, at <code>npm test</code> består, og at kontrollagenten fanger
+        ekte regelbrudd.
       </>,
     ],
   },

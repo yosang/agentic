@@ -16,26 +16,24 @@ For at en agent skal oppdage en ferdighet helt av seg selv (uten at du nevner de
 
 La oss teste dette med en gang så du ser at både `AGENTS.md` og `clean-ui` slår inn helt av seg selv.
 
-### Steg 1 Rydd my-website så bare AGENTS.md står igjen
+### Steg 1. Rydd my-website så bare AGENTS.md står igjen
 
 Slett `index.html` og `css/` mappen inne i `lab/my-website/`, slik at kun `lab/my-website/AGENTS.md` ligger igjen.
 
-### Steg 2 Kopier clean-ui inn i .agents/skills/
+### Steg 2. Kopier clean-ui inn i .agents/skills/
 
-Kjør kommandoen for operativsystemet ditt fra roten av hovedprosjektet.
-
-Windows PowerShell.
+Kjør kommandoen for operativsystemet ditt fra roten av hovedprosjektet (`agentic`).
 
 ```powershell
+# Windows PowerShell
 New-Item -ItemType Directory -Force lab/my-website/.agents/skills
-Copy-Item -Recurse lab/skills/clean-ui lab/my-website/.agents/skills/clean-ui
+Copy-Item -Recurse -Force lab/skills/clean-ui lab/my-website/.agents/skills/
 ```
 
-Mac eller Linux.
-
 ```bash
+# Mac og Linux
 mkdir -p lab/my-website/.agents/skills
-cp -r lab/skills/clean-ui lab/my-website/.agents/skills/clean-ui
+cp -r lab/skills/clean-ui lab/my-website/.agents/skills/
 ```
 
 Nå ser `lab/my-website/` slik ut.
@@ -49,7 +47,7 @@ my-website/
 └── AGENTS.md
 ```
 
-### Steg 3 Lag siden på nytt i en ny chat
+### Steg 3. Lag siden på nytt i en ny chat
 
 Start en ny chat og send nøyaktig denne bestillingen, helt uten å nevne verken `AGENTS.md` eller `clean-ui`.
 
@@ -59,7 +57,7 @@ Se hva som skjer. Agenten finner selv både `AGENTS.md` og `.agents/skills/clean
 
 ![Agenten finner både AGENTS.md og SKILL.md i lab/my-website helt uten at du nevner dem i bestillingen](/images/agents-and-skill-auto.jpg)
 
-> Åpner du `lab/my-website/` som eget workspace i editoren (slik du gjør i vanlige egne prosjekter), trenger du ikke engang nevne mappenavnet. Da holder det med *"Lag en enkel produktside med header, introduksjon med to knapper, et rutenett med fire kort, et sidefelt og en footer."* Det er også slik automatisk oppdagelse faktisk fungerer under panseret: agentverktøy leter etter `.agents/` og `AGENTS.md` fra det åpne workspacet og **oppover** mot repo roten, ikke nedover i undermapper. I ekte prosjekter bør derfor `.agents/` alltid ligge i roten av prosjektet du har åpent.
+> Åpner du `lab/my-website/` som eget workspace i editoren (slik du gjør i vanlige egne prosjekter), trenger du ikke engang nevne mappenavnet. Da holder det med *"Lag en enkel produktside med header, introduksjon med to knapper, et rutenett med fire kort, et sidefelt og en footer."* Det er også slik automatisk oppdagelse fungerer under panseret, ettersom både Antigravity og VS Code med GitHub Copilot leter etter `.agents/` og `AGENTS.md` fra det åpne workspacet og **oppover** mot repo roten, ikke nedover i undermapper. I ekte prosjekter bør derfor `.agents/` alltid ligge i roten av prosjektet du har åpent.
 
 ## Hvorfor ikke bare skrive en vanlig prompt
 

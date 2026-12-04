@@ -1,32 +1,34 @@
 ---
-title: "Lab 5 Bygg prosjektskanneren project-init"
-description: "Skriv et skript som skanner et vilkårlig Node prosjekt og automatisk genererer project.manifest.json, akkurat som forge-init i Data Forge."
+title: "Lab 5. Bygg prosjektskanneren project-init"
+description: "Skriv et Node skript som skanner et vilkårlig prosjekt og genererer et nøyaktig prosjektmanifest uten gjetting."
 order: 2
 duration: "35 min"
 kind: "lab"
 ---
 
-## Dette skal du bygge i denne øvelsen
+## La et skript kartlegge prosjektet for deg
 
-I Data Forge slipper utvikleren å skrive hele prosjektmanifestet for hånd. Ferdigheten `forge-init` undersøker kodebasen og genererer manifestet automatisk.
+Å skrive manifestfiler for hånd er kjedelig, og man glemmer fort å oppdatere dem når `package.json` endrer seg. Derfor starter vi Modul 3 med å bygge `project-init` inne i `lab/skills/project-init/`.
 
-Nå skal du bygge din egen generiske utgave kalt `project-init` inne i `lab/skills/project-init/`. Den skal fungere mot `demo-app/` og mot et hvilket som helst annet JavaScript eller TypeScript prosjekt du peker den mot senere.
+Skriptet undersøker et hvilket som helst JavaScript eller TypeScript prosjekt og spytter ut et ferdig JSON manifest med språk, rammeverk, mappestruktur og eksakte kommandoer.
 
-## Steg 1 Opprett mappene
+> **Aktivt workspace.** Pass på at du har hovedmappen `agentic` åpen som workspace i editoren (bytt tilbake hvis du fortsatt står inne i `demo-app/` etter slutten av Modul 2).
 
-Windows PowerShell.
+## Steg 1. Opprett mappene
+
+Kjør kommandoen for operativsystemet ditt fra roten av `agentic`.
 
 ```powershell
+# Windows PowerShell
 New-Item -ItemType Directory -Force lab/skills/project-init/scripts
 ```
 
-Mac eller Linux.
-
 ```bash
+# Mac og Linux
 mkdir -p lab/skills/project-init/scripts
 ```
 
-## Steg 2 Skriv skannerskriptet i Node
+## Steg 2. Skriv skannerskriptet i Node
 
 Opprett filen `lab/skills/project-init/scripts/discover.mjs` og lim inn koden under.
 
@@ -34,10 +36,7 @@ Opprett filen `lab/skills/project-init/scripts/discover.mjs` og lim inn koden un
 import fs from "node:fs";
 import path from "node:path";
 
-/**
- * First stage (Input)
- * Check that a project folder was passed and that it actually has a package.json
- */
+// Del 1: Sjekk at en prosjektmappe ble sendt inn og at den inneholder package.json
 const targetDir = process.argv[2];
 
 if (!targetDir) {
@@ -53,10 +52,7 @@ if (!fs.existsSync(pkgPath)) {
     process.exit(1);
 }
 
-/**
- * Second stage (Inspect)
- * Read scripts, dependencies, top-level files, framework, and language from disk
- */
+// Del 2: Les skript, pakker, toppnivåfiler, rammeverk og språk rett fra disken
 const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
 const scripts = pkg.scripts || {};
 const deps = {
@@ -80,10 +76,7 @@ const framework = deps.next
 
 const language = fs.existsSync(path.join(root, "tsconfig.json")) ? "typescript" : "javascript";
 
-/**
- * Third stage (Build)
- * Any missing npm script is set to null so agents never guess a command that does not exist
- */
+// Del 3: Sett manglende npm skript til null slik at agenter aldri gjetter kommandoer som ikke finnes
 const manifest = {
     manifestVersion: "1.0",
     project: {
@@ -102,10 +95,7 @@ const manifest = {
     structure: topEntries,
 };
 
-/**
- * Last stage (Output)
- * Save to disk if an output path was passed as the second argument, otherwise print to the terminal
- */
+// Del 4: Lagre til fil hvis sti ble sendt med som andre argument, ellers skriv til terminalen
 const outputPath = process.argv[3];
 const json = JSON.stringify(manifest, null, 2);
 
@@ -118,12 +108,11 @@ if (outputPath) {
 }
 ```
 
-### Hvorfor dette mønsteret er så nyttig
+### Hvorfor `null` er viktigere enn det ser ut som
 
-- Hvis en kommando (som `typecheck` eller `lint`) ikke finnes i `package.json`, setter skriptet verdien til `null` fremfor å gjette. Det følger Data Forge prinsippet om å markere manglende felt tydelig.
-- Skriptet kan skrive rett til terminalen eller lagre manifestet til en fil når du sender med et andre argument.
+Uten et manifest vil en KI agent ofte prøve `npm run lint` eller `npm run build` av gammel vane, få en feilmelding i terminalen, og kaste bort både tid og kontekst på å feilsøke en kommando prosjektet aldri har hatt. Når `discover.mjs` setter manglende kommandoer til `null`, ser agenten med en gang hva som faktisk finnes og hopper rett over resten.
 
-## Steg 3 Skriv SKILL.md for project-init
+## Steg 3. Skriv SKILL.md for project-init
 
 Opprett filen `lab/skills/project-init/SKILL.md` og lim inn innholdet under.
 
@@ -155,15 +144,15 @@ node lab/skills/project-init/scripts/discover.mjs <prosjektmappe> lab/manifests/
    filer som er sikkerhetskritiske.
 ````
 
-## Steg 4 Test project-init mot både demo-app og selve kursappen
+## Steg 4. Sammenlign demo-app og selve kursportalen
 
-Kjør først skriptet mot `demo-app/`.
+Kjør først skriptet mot `demo-app/` og lagre resultatet til `lab/manifests/demo-app.manifest.json`.
 
 ```bash
 node lab/skills/project-init/scripts/discover.mjs demo-app lab/manifests/demo-app.manifest.json
 ```
 
-Åpne `lab/manifests/demo-app.manifest.json`. Den skal inneholde følgende.
+Åpne den genererte filen `lab/manifests/demo-app.manifest.json`. Der ser du hele profilen til øvingsappen (inkludert `.agents/` og `proof.json` hvis du fullførte slutten av Modul 2):
 
 ```json
 {
@@ -182,8 +171,10 @@ node lab/skills/project-init/scripts/discover.mjs demo-app lab/manifests/demo-ap
     "lint": null
   },
   "structure": [
+    ".agents/",
     "README.md",
     "package.json",
+    "proof.json",
     "public/",
     "server.js",
     "test.mjs"
@@ -191,10 +182,10 @@ node lab/skills/project-init/scripts/discover.mjs demo-app lab/manifests/demo-ap
 }
 ```
 
-Test deretter nøyaktig det samme skriptet mot roten av selve kursappen (`.`) uten å lagre til fil.
+Test deretter nøyaktig det samme skriptet mot roten av selve kursportalen (`.`) uten å lagre til fil:
 
 ```bash
 node lab/skills/project-init/scripts/discover.mjs .
 ```
 
-Legg merke til at skriptet automatisk oppdager `"language": "typescript"`, `"framework": "nextjs"` og alle fire skriptene i `package.json`. Samme verktøy, to helt ulike prosjekter, null manuell endring.
+Se på forskjellen i terminalen. Skriptet oppdager automatisk `"language": "typescript"`, `"framework": "nextjs"` og kommandoene `dev`, `build` og `typecheck`, mens `lint` blir stående som `null`. Samme skript håndterer to helt ulike kodebaser uten at du endret en linje. I neste lab lar vi byggeferdigheten `feature-slice` bruke dette manifestet til å styre utviklingen.

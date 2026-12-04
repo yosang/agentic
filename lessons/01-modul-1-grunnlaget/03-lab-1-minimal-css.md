@@ -1,5 +1,5 @@
 ---
-title: "Lab 1 Din første AGENTS.md"
+title: "Lab 1. Din første AGENTS.md"
 description: "Bruk en enkel AGENTS.md til å få agenten til å bygge modulær HTML og CSS med variabler og @import, rett fra frontendpensum."
 order: 3
 duration: "25 min"
@@ -14,23 +14,21 @@ På frontendstudiet lærer du derimot å bygge ryddig arkitektur helt uten ramme
 
 I denne første øvelsen skal du ikke skrive CSS selv. Du skal skrive en kort `AGENTS.md` som får en KI agent til å kode etter nøyaktig denne pensumstrukturen på første forsøk.
 
-## Steg 1 Opprett øvingsmappen
+## Steg 1. Opprett øvingsmappen
 
-Kjør kommandoen for operativsystemet ditt fra roten av prosjektet.
-
-Windows PowerShell.
+Pass på at du har selve rotmappen `agentic` åpen som aktivt workspace i editoren din. Kjør kommandoen for operativsystemet ditt fra roten av prosjektet.
 
 ```powershell
+# Windows PowerShell
 New-Item -ItemType Directory -Force lab/my-website
 ```
 
-Mac eller Linux.
-
 ```bash
+# Mac og Linux
 mkdir -p lab/my-website
 ```
 
-## Steg 2 Skriv reglene i lab/my-website/AGENTS.md
+## Steg 2. Skriv reglene i lab/my-website/AGENTS.md
 
 Opprett filen `lab/my-website/AGENTS.md` og lim inn innholdet under. Les gjennom punktene så du ser hvor konkrete og korte de er.
 
@@ -50,7 +48,7 @@ Bygg ren, semantisk HTML og modulær CSS uten JavaScript eller eksterne rammever
 
 Hele filen er på ti linjer. Legg merke til hva vi bevisst *ikke* skriver. Vi detaljstyrer verken variabelnavn, pikselverdier eller akkurat hvordan mobilmenyen kodes. Agenten får frihet til å løse detaljene selv innenfor de faste rammene.
 
-## Steg 3 La agenten bygge nettsiden innenfor rammene
+## Steg 3. La agenten bygge nettsiden innenfor rammene
 
 Pass på at du har øvingsprosjektet åpent som aktivt workspace i editoren din. Åpne en ny chat og gi denne korte bestillingen, helt uten å nevne `AGENTS.md`.
 
@@ -60,11 +58,11 @@ Legg merke til hva som skjer. Du trenger ikke minne agenten på `AGENTS.md`. Så
 
 ![Agenten finner AGENTS.md selv og bygger modulær CSS uten at du nevner regelfilen i bestillingen](/images/lab-1-agents-md-result.jpg)
 
-## Steg 4 Sjekk resultatet i kode og nettleser
+## Steg 4. Sjekk resultatet i kode og nettleser
 
 Når agenten er ferdig, gjør du to raske sjekker.
 
 1. Åpne `lab/my-website/css/styles.css`. Bekreft at den *kun* inneholder `@import url(...)` linjer, at `variables.css`, `reset.css` og `layout.css` ligger ryddig under `css/imports/`, og at `index.html` har null inline CSS og null JavaScript.
 2. Åpne `lab/my-website/index.html` direkte i nettleseren (dobbeltklikk på filen eller bruk Live Server), og gjør nettleservinduet smalt og bredt for å sjekke at layouten og navigasjonen fungerer responsivt.
 
-Du har nå sett effekten av en presis `AGENTS.md` i praksis. I de to siste korte leksjonene i Modul 1 ser vi hvor grensen går for `AGENTS.md`, og hvorfor vi trenger **Agent Skills** (`SKILL.md` og skript) når oppgavene blir større.
+Du har nå sett effekten av en presis `AGENTS.md` i praksis. I resten av Modul 1 ser vi hvor grensen går for `AGENTS.md`, og hvordan vi flytter gjenbrukbare design og språkregler ut i vår første **Agent Skill** (`SKILL.md`).

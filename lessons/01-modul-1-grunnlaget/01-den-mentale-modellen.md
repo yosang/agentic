@@ -28,3 +28,5 @@ Derfor skiller erfarne utviklere tydelig mellom hva som skal ligge fast i minnet
 2. Kan et verktøy sjekke det mekanisk med **ja eller nei**? Bruk et verktøy fremfor lange tekstforklaringer.
 3. Er dette en fast prosedyre som **bare trengs for bestemte jobber**? Pakk den som en egen `SKILL.md` så den ikke stjeler plass til vanlig.
 4. Er det bare en detalj i lokal kode (som `for...of` mot `.map()`)? Ikke skriv noen regel. Mindre detaljstyring gir renere problemløsning.
+
+Før vi skriver vår egen `AGENTS.md` i Lab 1, tar vi en rask kikk på en ekte `AGENTS.md` som allerede ligger åpen i roten av dette prosjektet.

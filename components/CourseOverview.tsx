@@ -34,7 +34,12 @@ export function CourseOverview({ sections }: CourseOverviewProps) {
                       </span>
                       <span className="lesson-row-title">{lesson.title}</span>
                     </span>
-                    <span className="lesson-row-meta">{lesson.duration}</span>
+                    <span className="lesson-row-meta">
+                      <span className="lesson-kind">
+                        {lesson.kind === "lab" ? "Praktisk" : "Fagstoff"}
+                      </span>
+                      <span>{lesson.duration}</span>
+                    </span>
                   </Link>
                 </li>
               );
