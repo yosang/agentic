@@ -192,7 +192,7 @@ Ta gjerne en rask titt på sporet agenten la igjen inne i `lab/.build-state/`. D
 }
 ```
 
-Denne filen ble opprettet og oppdatert av agenten selv underveis, og brukt som grunnlag for fasesjekken mellom hvert steg.
+Denne filen ble opprettet og oppdatert av agenten selv underveis, og brukt som grunnlag for fasesjekken mellom hvert steg. Som en bonus gir `.build-state/` deg nå en ryddig historikk over hvilke funksjoner som har gått gjennom hele arbeidsflyten, med godkjent plan og fullførte faser som du kan knytte direkte til hver commit.
 
 ### Manuell kontroll før du går videre
 
