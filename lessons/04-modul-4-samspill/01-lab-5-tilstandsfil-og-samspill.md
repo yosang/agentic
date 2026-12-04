@@ -192,7 +192,7 @@ Ta gjerne en rask titt på sporet agenten la igjen inne i `lab/.build-state/`. D
 }
 ```
 
-Denne filen ble opprettet og oppdatert av agenten selv underveis, og brukt som grunnlag for fasesjekken mellom hvert steg. Som en bonus gir `.build-state/` deg nå en ryddig historikk over hvilke funksjoner som har gått gjennom hele arbeidsflyten, med godkjent plan og fullførte faser som du kan knytte direkte til hver commit.
+Denne filen ble opprettet og oppdatert av agenten selv underveis, og brukt som grunnlag for fasesjekken mellom hvert steg. I denne labben er det fint å se sporet som agenten la igjen i `.build-state/`. I større prosjekter legger man vanligvis `.build-state/` i `.gitignore` slik at filene kun fungerer som lokalt arbeidsminne underveis (og kan ryddes når oppgaven er ferdig), mens den varige historikken ligger i Git committene eller i en kompakt beslutningslogg slik du skal bygge i Modul 5.
 
 ### Manuell kontroll før du går videre
 
