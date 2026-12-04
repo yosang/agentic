@@ -107,6 +107,14 @@ Nå skal terminalen svare med grønt lys.
 PASS Klar for Fase 2 på "add-task-api".
 ```
 
+### Hva skjedde egentlig her
+
+Ta et lite steg tilbake før du går videre. Første gang du kjørte `verify-phase.mjs` stoppet skriptet deg fordi det ikke fant noen tilstandsfil for `add-task-api`. Da du la inn den simulerte JSON filen som bekrefter at Fase 1 er fullført (`"completedPhases": [1]`), leste skriptet filen, så at kravet for Fase 2 var oppfylt, og ga grønt lys.
+
+I praksis trenger du ikke å opprette disse filene for hånd. Når en agent jobber gjennom `feature-slice`, er det agenten selv som skriver og oppdaterer tilstandsfilen etter hver godkjente fase, og kjører `verify-phase.mjs` før neste fase får starte.
+
+Med dette på plass har du en enkel, mekanisk port på disk som husker hvor langt arbeidet har kommet på tvers av nye chatter, og som hindrer agenten i å hoppe rett til koding uten en godkjent plan.
+
 ## Steg 4 Koble feature-slice sammen med proof-verify
 
 Nå har du alle delene som trengs for å kjøre hele sløyfen fra Data Forge og Proof Agent samlet. Legg til ett ekstra punkt nederst i `lab/skills/feature-slice/references/phase-3-verify.md`.
