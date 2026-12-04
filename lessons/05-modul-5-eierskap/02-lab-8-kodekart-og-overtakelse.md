@@ -102,9 +102,13 @@ Fordi denne endringen endrer lagringsmodellen, slår snubletråden i `AGENTS.md`
 
 > Merk. Du vil ikke se noen `data/tasks.json` i mappen før serveren faktisk kjøres (testene bruker en midlertidig mappe som ryddes opp etterpå). Kjør `npm start` inne i `demo-app/`, åpne `http://localhost:4000`, og se at `data/tasks.json` opprettes automatisk. Alle endringer du gjør i grensesnittet skrives nå rett til disk og overlever en omstart av serveren, i motsetning til en array i minnet som forsvinner så snart serveren stoppes.
 
-## Steg 6 Ta tilbake tastaturet på 20 sekunder
+## Steg 6 Siste øvelse Ta tilbake tastaturet på 20 sekunder
 
-Når du senere kommer tilbake til et prosjekt du ikke har rørt på flere uker, har du nå to raske veier inn i koden.
+Før du avslutter labben, test hvordan det faktisk føles å komme tilbake til prosjektet med blanke ark, som om det har gått tre uker siden du sist åpnet koden.
 
-1. Åpne `docs/README.md` selv, finn området i tabellen og hopp rett til funksjonen med `Ctrl+F`.
-2. Eller start en blank chat i prosjektet og skriv *Les `docs/README.md` og `developerlog.md` og gi meg en 5 punkts teknisk briefing på hvordan lagring og sikkerhet henger sammen før jeg koder selv*.
+1. Åpne `docs/README.md` selv og bruk `Ctrl+F` i editoren på ett av funksjonsnavnene i tabellen (for eksempel funksjonen som leser eller skriver `tasks.json`) for å hoppe rett inn i riktig sted i `server.js`.
+2. Start deretter en **helt ny, blank chat** i `demo-app/` og send denne bestillingen.
+
+> Les `docs/README.md` og `developerlog.md` og gi meg en 5 punkts teknisk briefing på hvordan lagring og sikkerhet henger sammen før jeg koder selv.
+
+Se på svaret du får. På noen få sekunder har du full oversikt over arkitekturen, nøkkelfilene og fallgruvene i prosjektet, uten at agenten trengte å skanne hele kodebasen på nytt. Du sitter fortsatt i førersetet.
