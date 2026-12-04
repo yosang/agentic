@@ -90,9 +90,14 @@ const FAQ_ITEMS: FaqItem[] = [
     question: "Er dette vibe coding, eller lærer jeg faktisk programvareutvikling?",
     paragraphs: [
       <>
-        Workshopen trener deg i å spesifisere tydelige rammer, kreve bevis gjennom tester og
-        sjekkskript, og beholde fullt eierskap til arkitektur og kvalitet. Du styrer agenten med
-        konkrete krav i stedet for å håpe at generert kode virker.
+        Workshopen trener deg i å bygge en tydelig arkitektur rundt programvareutvikling med KI
+        assistanse. Du spesifiserer konkrete rammer, krever bevis gjennom tester og faste
+        sjekkskript, og undersøker og tester koden selv underveis.
+      </>,
+      <>
+        Målet er at du beholder fullt eierskap til hele kodebasen, også når en utvikler skal overta
+        prosjektet senere. Løsningen struktureres slik at en utvikler på hvilket som helst nivå kan
+        gå inn, forstå koden og gjøre endringer manuelt uten å være avhengig av KI.
       </>,
     ],
   },
