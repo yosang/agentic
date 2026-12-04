@@ -50,6 +50,8 @@ Selv med en god `AGENTS.md` er det fortsatt språkmodellen som må huske å kjø
 
 Det er en viktig forskjell på en ferdighet og en hook. En ferdighet (`SKILL.md`) velger agenten å aktivere etter behov, mens en hook fyres av selve verktøyet **hver eneste gang** den valgte hendelsen skjer (for eksempel ved hvert kall til `edit_file` eller `write_file`, også når det er en `.js` fil, slik at selve skriptet bare hopper lynraskt over filer som ikke er relevante).
 
+Hendelsesnavn som `PreToolUse`, `PostToolUse` og `Stop` er ikke spesielle for ett verktøy, men et felles livssyklusmønster som brukes på tvers av moderne kodeagenter (blant annet Claude Code, Antigravity og GitHub Copilot, mens Cursor bruker tilsvarende navn som `afterFileEdit` og `stop`). Det finnes foreløpig ikke en felles formell standard, så eksakte feltnavn finner du i dokumentasjonen til verktøyet du bruker. Vil du lese en god og verktøyuavhengig oversikt over hvordan hooks fungerer, anbefales [Corridor sin guide om hooks](https://www.corridor.dev/learn/hooks).
+
 Derfor bør hooks være raske og forbeholdt regler som er **kritiske å aldri glemme**, for eksempel:
 
 - blokkere farlige terminalkommandoer (som `rm -rf` eller `git push --force`) før de får kjøre (`PreToolUse`),
