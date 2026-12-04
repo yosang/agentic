@@ -100,25 +100,28 @@ import fs from "node:fs";
 
 // Read hook payload from stdin; allow stop if we already forced one retry this turn
 const input = JSON.parse(fs.readFileSync(0, "utf8") || "{}");
+
 if (input.continuationActive) {
-  console.log(JSON.stringify({ decision: "allow" }));
-  process.exit(0);
+    console.log(JSON.stringify({ decision: "allow" }));
+    process.exit(0);
 }
 
 try {
-  // Working directory for hooks in .agents/hooks.json is .agents/, so ".." points to demo-app/
-  execFileSync("node", ["skills/copy-guard/scripts/check-copy.mjs", ".."], {
-    encoding: "utf8",
-  });
-  console.log(JSON.stringify({ decision: "allow" }));
+    // Working directory for hooks in .agents/hooks.json is .agents/, so ".." points to demo-app/
+    execFileSync("node", ["skills/copy-guard/scripts/check-copy.mjs", ".."], {
+        encoding: "utf8",
+    });
+
+    console.log(JSON.stringify({ decision: "allow" }));
 } catch (err) {
-  const details = (err.stdout || err.stderr || "").trim();
-  console.log(
-    JSON.stringify({
-      decision: "continue",
-      reason: `check-copy.mjs fant regelbrudd som må rettes før du avslutter:\n${details}`,
-    })
-  );
+    const details = (err.stdout || err.stderr || "").trim();
+
+    console.log(
+        JSON.stringify({
+            decision: "continue",
+            reason: `check-copy.mjs fant regelbrudd som må rettes før du avslutter:\n${details}`,
+        }),
+    );
 }
 ```
 
