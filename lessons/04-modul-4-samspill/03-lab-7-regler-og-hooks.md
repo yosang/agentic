@@ -59,7 +59,7 @@ Derfor bør hooks være raske og forbeholdt regler som er **kritiske å aldri gl
 
 Hendelsesnavn som `PreToolUse`, `PostToolUse` og `Stop` er ikke spesielle for ett verktøy, men et felles livssyklusmønster som brukes på tvers av moderne kodeagenter (blant annet Claude Code, Antigravity og GitHub Copilot, mens Cursor bruker tilsvarende navn som `afterFileEdit` og `stop`). Det finnes foreløpig ikke en felles formell standard, så eksakte feltnavn finner du i dokumentasjonen til verktøyet du bruker. Vil du lese en god og verktøyuavhengig oversikt over hvordan hooks fungerer, anbefales [Corridor sin guide om hooks](https://www.corridor.dev/learn/hooks).
 
-I motsetning til `SKILL.md` og `AGENTS.md`, varierer filplasseringen og JSON formatet litt mellom verktøyene, men selve skriptet som kjøres (`check-copy.mjs`) er helt identisk overalt.
+I motsetning til `SKILL.md` og `AGENTS.md`, varierer filplasseringen og JSON formatet litt mellom verktøyene, men selve sjekkskriptene som kjøres i bunnen er helt identiske overalt.
 
 | Verktøy | Hvor hook filen ligger |
 | :--- | :--- |
