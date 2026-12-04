@@ -115,7 +115,37 @@ I praksis trenger du ikke å opprette disse filene for hånd. Når en agent jobb
 
 Med dette på plass har du en enkel, mekanisk port på disk som husker hvor langt arbeidet har kommet på tvers av nye chatter, og som hindrer agenten i å hoppe rett til koding uten en godkjent plan.
 
-## Steg 4 Koble feature-slice sammen med proof-verify
+## Steg 4 Koble tilstandsfilen inn i feature-slice
+
+Skriptet virker nå når du kjører det selv, men i praksis vil du at agenten skal opprette tilstandsfilen og kjøre `verify-phase.mjs` helt av seg selv mellom fasene. Legg derfor inn disse korte instruksjonene i fasefilene under `lab/skills/feature-slice/references/`.
+
+Nederst i `phase-1-plan.md` (etter punkt 4):
+
+```markdown
+5. Når brukeren har godkjent planen, opprett `lab/.build-state/<build-id>.json`
+   med `"completedPhases": [1]` og en kort oppsummering i `"approvedPlan"`.
+```
+
+Øverst og nederst i `phase-2-build.md`:
+
+```markdown
+0. Kjør `node lab/skills/feature-slice/scripts/verify-phase.mjs <build-id> 2`
+   før du endrer kode. Stopp umiddelbart hvis skriptet returnerer feil.
+```
+
+```markdown
+6. Oppdater `lab/.build-state/<build-id>.json` til `"completedPhases": [1, 2]`
+   før du går videre til Fase 3.
+```
+
+Øverst i `phase-3-verify.md`:
+
+```markdown
+0. Kjør `node lab/skills/feature-slice/scripts/verify-phase.mjs <build-id> 3`
+   før du starter verifiseringen.
+```
+
+## Steg 5 Koble feature-slice sammen med proof-verify
 
 Nå har du alle delene som trengs for å kjøre hele sløyfen fra Data Forge og Proof Agent samlet. Legg til ett ekstra punkt nederst i `lab/skills/feature-slice/references/phase-3-verify.md`.
 
@@ -124,4 +154,25 @@ Nå har du alle delene som trengs for å kjøre hele sløyfen fra Data Forge og 
    (`prepare-diff.mjs`) og start en uavhengig kontrollagent før du foreslår commit.
 ```
 
-Med den ene linjen har du koblet sammen planlegging, smal bygging, automatisk testkjøring og uavhengig kontroll i en sammenhengende kjede.
+Med den ene linjen har du koblet sammen planlegging, mekanisk fasesjekk, smal bygging, automatisk testkjøring og uavhengig kontroll i en sammenhengende kjede.
+
+## Steg 6 Test hele kjeden mot demo-app
+
+Før du flytter noe over i `demo-app/`, test at hele kjeden faktisk virker fra roten av prosjektet. Start en ny chat i roten av repoet og be agenten bruke den oppdaterte `feature-slice` ferdigheten.
+
+> Bruk `lab/skills/feature-slice/SKILL.md` til å legge til støtte for å filtrere oppgaver på `done=true` eller `done=false` i `GET /api/tasks` i `demo-app/`.
+
+Følg med på at alle leddene i kjeden slår inn av seg selv.
+
+1. I Fase 1 foreslår agenten en kort plan og stopper for godkjenning.
+2. Så snart du godkjenner planen, oppretter agenten en ny JSON fil under `lab/.build-state/` med `"completedPhases": [1]`.
+3. Før Fase 2 endrer kode, kjører agenten `verify-phase.mjs <build-id> 2` og får `PASS`.
+4. Etter bygging oppdaterer den tilstandsfilen til `[1, 2]`, kjører `verify-phase.mjs <build-id> 3`, kjører testene i `demo-app/` og kobler til slutt på `proof-verify` før den foreslår commit.
+
+## Utfordring Gjør det selvgående i demo-app
+
+I *Fra lab til automatikk* i Modul 3 flyttet du ferdighetene inn i `demo-app/.agents/skills/` slik at agenten fant ut av hele flyten på egen hånd uten at du måtte nevne verken faser eller skript.
+
+Klarer du å gjøre det samme nå med den oppdaterte `feature-slice` ferdigheten, slik at tilstandsfilen og `verify-phase.mjs` kjører automatisk inne i `demo-app/`?
+
+> Lite hint. Start med å kopiere den oppdaterte `lab/skills/feature-slice/` over til `demo-app/.agents/skills/feature-slice/`. Sjekk deretter stiene to steder: inne i kopien av `verify-phase.mjs` (hvor skal `.build-state/` ligge når `demo-app/` er roten?) og i fasefilene under `references/` (som nå bør peke til `.agents/skills/...` i stedet for `lab/skills/...`). Test til slutt i en ny chat med `demo-app/` som workspace og en helt annen funksjon, for eksempel «Legg til mulighet for å slette alle ferdige oppgaver samtidig», uten å nevne verken tilstandsfil, `verify-phase.mjs` eller faser.
