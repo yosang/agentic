@@ -59,7 +59,7 @@ Derfor bør hooks være raske og forbeholdt regler som er **kritiske å aldri gl
 
 Hendelsesnavn som `PreToolUse`, `PostToolUse` og `Stop` er ikke spesielle for ett verktøy, men et felles livssyklusmønster som brukes på tvers av moderne kodeagenter (blant annet Claude Code, Antigravity og GitHub Copilot, mens Cursor bruker tilsvarende navn som `afterFileEdit` og `stop`). Det finnes foreløpig ikke en felles formell standard, så eksakte feltnavn finner du i dokumentasjonen til verktøyet du bruker. Vil du lese en god og verktøyuavhengig oversikt over hvordan hooks fungerer, anbefales [Corridor sin guide om hooks](https://www.corridor.dev/learn/hooks).
 
-I motsetning til `SKILL.md` og `AGENTS.md`, varierer filplasseringen og JSON formatet litt mellom verktøyene, men selve sjekkskriptene som kjøres i bunnen er helt identiske overalt.
+I motsetning til `SKILL.md` og `AGENTS.md`, varierer filplasseringen og JSON formatet litt mellom verktøyene.
 
 | Verktøy | Hvor hook filen ligger |
 | :--- | :--- |
@@ -92,7 +92,7 @@ Denne filen gir editoren beskjed om å kjøre et skript hver gang agenten tror d
 
 **2. Opprett `demo-app/.agents/hooks/copy-guard-stop.mjs`**
 
-`check-copy.mjs` skriver vanlig tekst til terminalen, mens editoren forventer et JSON svar tilbake fra en hook. Dette lille skriptet fungerer som en oversetter mellom de to: det kjører `check-copy.mjs`, svarer `"allow"` hvis alt er rent, eller sender feilmeldingen tilbake som JSON (`"continue"` + begrunnelse) slik at agenten blir sendt tilbake for å rette feilen før den får avslutte.
+Skriptet i `copy-guard` (`check-copy.mjs`) skriver vanlig tekst til terminalen, mens editoren forventer et JSON svar tilbake fra en hook. Dette lille skriptet fungerer som en oversetter mellom de to: det kjører `copy-guard`, svarer `"allow"` hvis alt er rent, eller sender feilmeldingen tilbake som JSON (`"continue"` + begrunnelse) slik at agenten blir sendt tilbake for å rette feilen før den får avslutte.
 
 ```javascript
 import { execFileSync } from "node:child_process";
