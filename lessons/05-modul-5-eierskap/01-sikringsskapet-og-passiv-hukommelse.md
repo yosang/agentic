@@ -20,7 +20,7 @@ Hele grepet ligger i å aldri blande det agenten må ha i hodet til enhver tid m
 | :--- | :--- | :--- |
 | Snubletråden | `AGENTS.md` (3 til 4 linjer) | **Aktiv kontekst.** Koster nesten ingenting i hverdagen fordi agenten ignorerer den på 90 prosent av oppgavene, og kun reagerer ved endringer i sikkerhet, datamodell eller kjernestruktur. |
 | Kodekartet | `docs/README.md` | **Passiv lagring (0 tokens til vanlig).** En kompakt tabell kalt *Hvor i koden endrer jeg X* med område, filsti og eksakte funksjonsnavn du kan søke opp med `Ctrl+F`. |
-| Beslutningsloggen | `developerlog.md` | **Passiv lagring (0 tokens til vanlig).** En stram ADR tabell (*Architecture Decision Record*) med en rad per arkitekturvalg som forklarer *hvorfor* løsningen ble valgt og hvilke fallgruver som finnes. |
+| Beslutningsloggen | `developerlog.md` | **Passiv lagring (0 tokens til vanlig).** En stram ADR tabell ([Architecture Decision Record](https://martinfowler.com/bliki/ArchitectureDecisionRecord.html)) med en rad per arkitekturvalg som forklarer *hvorfor* løsningen ble valgt og hvilke fallgruver som finnes. |
 
 ## Slik ser et ekte Ctrl+F kodekart ut
 
