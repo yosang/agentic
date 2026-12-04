@@ -1,6 +1,6 @@
 ---
 title: "Lab 7 Tilstandsfil"
-description: "Bygg en mekanisk fasesjekk som i Data Forge sin verify.py, og koble feature-slice sammen med proof-verify."
+description: "Bygg en mekanisk fasesjekk med tilstandsfil (verify-phase.mjs), og koble feature-slice sammen med proof-verify."
 order: 1
 duration: "35 min"
 kind: "lab"
@@ -10,7 +10,7 @@ kind: "lab"
 
 Når du jobber på en større oppgave over flere dager, er det lett å åpne en ny chat og be agenten fortsette der du slapp. Uten en tilstandsfil på disk må modellen enten gjette hva som ble gjort, eller lese hele prosjektet på nytt.
 
-I **Data Forge** løses dette med en enkel JSON fil under `.build-state/` og et lite skript (`verify.py`) som nekter Fase 2 å starte hvis Fase 1 ikke er registrert som fullført. Her bygger du din egen 35 linjers utgave i Node.
+I **Data Forge** løses dette med en enkel JSON fil under `.build-state/` og et lite sjekkskript som nekter Fase 2 å starte hvis Fase 1 ikke er registrert som fullført. Her bygger du din egen kompakte utgave i Node (`verify-phase.mjs`).
 
 ## Steg 1 Opprett skriptmappen i feature-slice
 
