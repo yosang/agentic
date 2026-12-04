@@ -35,6 +35,8 @@ Dette er en liten Node app uten eksterne pakker.
 
 Legg merke til lengden. Hele filen er under 20 linjer, så den koster nesten ingenting i kontekstvinduet, samtidig som agenten alltid husker kravene i `demo-app`.
 
+Du har kanskje lagt merke til at vi ikke har opprettet noen `AGENTS.md` i `demo-app/` før nå. Vi sparte det beste til slutt fordi vi nærmer oss mål: med denne filen på plass er `demo-app/` nå nesten som en helt selvstendig app som alle agenter umiddelbart forstår, med sine egne ferdigheter i `.agents/skills/` som de kan kjøre etter behov.
+
 ## Steg 2 Forstå livssyklus hooks på Nivå 3
 
 Selv med en god `AGENTS.md` er det fortsatt språkmodellen som må huske å kjøre kommandoen. Hvis du vil at et skript skal kjøre **100 prosent automatisk** hver gang en fil lagres eller redigeres av en agent, bruker du en **hook**.
