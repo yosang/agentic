@@ -1,5 +1,5 @@
 ---
-title: "Lab 1 Din første AGENTS.md med ren CSS"
+title: "Lab 1 Din første AGENTS.md"
 description: "Bruk en enkel AGENTS.md til å få agenten til å bygge modulær HTML og CSS med variabler og @import, rett fra frontendpensum."
 order: 3
 duration: "25 min"
