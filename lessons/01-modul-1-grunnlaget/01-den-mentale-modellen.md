@@ -20,11 +20,11 @@ Derfor skiller erfarne utviklere tydelig mellom hva som skal ligge fast i minnet
 | :--- | :--- | :--- |
 | **Chat** | Kun i samtalen du har åpen nå | Konkret bestilling for oppgaven du løser her og nå. Forsvinner når chatten lukkes. |
 | **`AGENTS.md`** | Alltid ved oppstart i prosjektet | Kun de faste rammene i akkurat dette prosjektet (mappestruktur, arkitektur og testkommando). Hold den kort, under 50 til 80 linjer. |
-| **Agent Skills (`SKILL.md`)** | Kun tittel og kort beskrivelse ved oppstart | Faste prosedyrer, sjekklister og skript som først åpnes når oppgaven faktisk treffer (som å bygge en ny API rute eller kontrollere `git diff`). |
+| **Agent Skills (`SKILL.md`)** | Kun tittel og kort beskrivelse ved oppstart | Faste prosedyrer, sjekklister og skript som først åpnes når oppgaven faktisk treffer. |
 
-## Fire spørsmål før du skriver en ny regel
+## Fire spørsmål før du skriver en regel
 
 1. Må agenten vite dette på **hver eneste oppgave** i dette prosjektet? Legg en kort linje i `AGENTS.md`.
-2. Kan et verktøy sjekke det mekanisk med **ja eller nei** (`npm test`, Prettier, eget skript)? Bruk et verktøy fremfor lange tekstforklaringer.
+2. Kan et verktøy sjekke det mekanisk med **ja eller nei**? Bruk et verktøy fremfor lange tekstforklaringer.
 3. Er dette en fast prosedyre som **bare trengs for bestemte jobber**? Pakk den som en egen `SKILL.md` så den ikke stjeler plass til vanlig.
 4. Er det bare en detalj i lokal kode (som `for...of` mot `.map()`)? Ikke skriv noen regel. Mindre detaljstyring gir renere problemløsning.
