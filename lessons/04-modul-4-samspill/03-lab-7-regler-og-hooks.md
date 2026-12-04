@@ -37,6 +37,13 @@ Legg merke til lengden. Hele filen er under 20 linjer, så den koster nesten ing
 
 Du har kanskje lagt merke til at vi ikke har opprettet noen `AGENTS.md` i `demo-app/` før nå. Vi sparte det beste til slutt fordi vi nærmer oss mål: med denne filen på plass er `demo-app/` nå nesten som en helt selvstendig app som alle agenter umiddelbart forstår, med sine egne ferdigheter i `.agents/skills/` som de kan kjøre etter behov.
 
+I praksis kunne du nå bare kopiert `demo-app/` ut av dette repoet, kjørt `git init`, pushet den som ditt eget GitHub repo og bygget videre på den. Fordi hele den agentiske arbeidsflyten allerede ligger på plass, vil agentene følge kjørereglene du har satt helt fra første bestilling. Hvis du vil øve deg ekstra, anbefales det å prøve nettopp det og legge til flere nye funksjoner på egen hånd, for eksempel:
+
+- redigering av tittelen på eksisterende oppgaver,
+- prioritetsnivå (lav, middels, høy) eller kategorier,
+- søkefelt som filtrerer oppgavelisten fortløpende,
+- lagring til en lokal JSON fil slik at oppgavene ikke forsvinner når serveren startes på nytt.
+
 ## Steg 2 Sett opp og test en livssyklus hook på Nivå 3
 
 Selv med en god `AGENTS.md` er det fortsatt språkmodellen som må huske å kjøre kommandoen. Hvis du vil at et skript skal kjøre **100 prosent automatisk** hver gang en agent redigerer eller oppretter en fil, bruker du en **hook**.
