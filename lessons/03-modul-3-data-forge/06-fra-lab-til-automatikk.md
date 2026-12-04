@@ -2,7 +2,7 @@
 title: "Fra lab til automatikk"
 description: "Flytt project-init og feature-slice inn i demo-app/.agents/skills/, og test at agenten selv genererer manifest, lager plan, formaterer og tester fra en helt enkel bestilling."
 order: 6
-duration: "10 min"
+duration: "15 min"
 kind: "lab"
 ---
 
@@ -56,6 +56,25 @@ Se hva som skjer uten at du styrer prosessen.
 2. Under forutsetningen i `SKILL.md` ser den at `demo-app/project.manifest.json` ikke finnes ennå, kjører `project-init` (`discover.mjs`) på egen hånd og oppdager både `npm run format` og `npm test`.
 3. Den laster kun `references/phase-1-plan.md`, foreslår en kort plan (for eksempel et `PATCH /api/tasks/:id` endepunkt med `404` når oppgaven mangler) og stopper før den rører en eneste fil.
 4. Når du godkjenner planen, bygger den endepunktet og tester i Fase 2 med JSDoc og god lesbarhet, og kjører automatisk både `npm run format` og `npm test` i Fase 3.
+5. Fordi tre filer inkludert kritiske `server.js` ble endret, kobler agenten til og med på `proof-verify` fra Modul 2 helt av seg selv, starter en uavhengig kontrollagent uten chathistorikk og leverer `### PASS` til slutt.
+
+![Agenten bygger funksjonen, kjører tester og starter uavhengig Proof Agent automatisk helt til PASS](/images/feature-slice-auto-proof.jpg)
+
+Legg spesielt merke til en detalj i skjermbildet over. I denne testen lå det fortsatt igjen en gammel feil fra Modul 2 (den utkommenterte `// return;` linjen etter `401` i `/api/admin/export`). Uten at noen ba om det, fanget testene og sikkerhetsreglene i `proof.json` opp feilen og fikk den rettet før kontrollagenten ga grønt lys. Slik ser det ut når arkitekturen fungerer akkurat som designet.
+
+## Steg 4 Test den ferdige funksjonen i nettleseren
+
+Legg merke til at agenten ikke bare la til `PATCH /api/tasks/:id` i `server.js`, den oppdaterte også `public/index.html` av seg selv med avkrysningsbokser og gjennomstreking i oppgavelisten.
+
+Start serveren inne i `demo-app/` og åpne `http://localhost:4000` i nettleseren for å se det i aksjon.
+
+```bash
+npm start
+```
+
+> Viktig. Ikke åpne `public/index.html` med Live Server i editoren. Live Server starter bare statiske filer på en annen port uten backend, slik at `fetch("/api/tasks")` feiler og listen forblir tom. Kjør alltid `npm start` fra `demo-app/` slik at `server.js` serverer både HTML filen og API endepunktene på `http://localhost:4000`.
+
+Klikk på en oppgave i nettleseren for å markere den som ferdig, og oppdater siden (`F5`) for å bekrefte at tilstanden faktisk er lagret på serveren. Stopp serveren med `Ctrl + C` når du er ferdig.
 
 ## Hva du har oppnådd i Modul 3
 
