@@ -182,6 +182,18 @@ Følg med på at alle leddene i kjeden slår inn av seg selv.
 
 ![Verifisert resultat med PASS fra verify-phase.mjs, tester og uavhengig proof-verify kontroll](/images/lab-7-verified-pass.jpg)
 
+Ta gjerne en rask titt på sporet agenten la igjen inne i `lab/.build-state/`. Der skal det nå ligge en ny `.json` fil som ser omtrent slik ut.
+
+```json
+{
+  "buildId": "filter-tasks-done",
+  "completedPhases": [1, 2, 3],
+  "approvedPlan": "Legg til valgfri query-parameter ?done=true|false på GET /api/tasks i demo-app/server.js, returner 400 ved ugyldig verdi, og legg til tester i demo-app/test.mjs."
+}
+```
+
+Denne filen ble opprettet og oppdatert av agenten selv underveis, og brukt som grunnlag for fasesjekken mellom hvert steg.
+
 ### Manuell kontroll før du går videre
 
 Ta alltid en rask menneskelig kontroll selv når alle automatiske sjekker viser `PASS`. Åpne `demo-app/server.js` og `demo-app/test.mjs` og se hvor den nye koden havnet, og start gjerne serveren (`npm start` inne i `demo-app/`) for å titte på nettsiden på `http://localhost:4000`.
