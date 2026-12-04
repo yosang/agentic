@@ -189,14 +189,6 @@ Agenten som skrev koden får aldri godkjenne sitt eget arbeid.
   gjette at alt virker.
 ```
 
-### Hva de tre dommene betyr
-
-| Dom | Betydning |
-| :--- | :--- |
-| `PASS` | Alt i bestillingen og reglene er oppfylt og bevist med eksakte linjer i diffen. Trygt å committe. |
-| `FAIL` | Minst en konkret feil eller sikkerhetsmangel ble funnet med filnavn, linjenummer og konsekvens. Må rettes før commit. |
-| `PARTIAL` | Koden i diffen ser riktig ut, men noe lot seg ikke bevise statisk (for eksempel at tester, database eller kjørende server ikke ble testet). Du avgjør selv om du vil teste manuelt før commit. |
-
 ## Steg 4 Test Proof Agent mot en bevisst feil i demo-app
 
 For at `git diff` skal ha noe å sammenligne mot, må mappen være et Git prosjekt med minst en commit. Hvis du ikke har kjørt `git init` i denne mappen ennå, gjør du det nå.
