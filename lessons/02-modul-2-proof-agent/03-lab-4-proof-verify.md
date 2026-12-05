@@ -174,6 +174,9 @@ Agenten som skrev koden får aldri godkjenne sitt eget arbeid.
 ## Krav til kontrollagenten
 
 - Ikke stol på arbeideragentens oppsummering.
+- Hvis koden oppfyller bestillingen og reglene uten reelle feil, svar `### PASS`
+  og stopp. Ikke finn opp teoretiske problemer eller gjør stilpreferanser om til
+  `### FAIL`.
 - Hvert funn under `### FAIL` skal oppgi filnavn, linje fra diffen og konkret
   konsekvens.
 - Hvis koden eller testene ikke ble kjørt, bruk `### PARTIAL` i stedet for å

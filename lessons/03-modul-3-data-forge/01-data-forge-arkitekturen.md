@@ -23,7 +23,7 @@ En god tommelfingerregel avgjør om du har trukket grensen riktig. Kan du gi fer
 | **Skann fremfor å skrive for hånd** | Et lite skript undersøker kodebasen og lager manifestet automatisk fremfor at du skriver konfigurasjon manuelt | `project-init` som leser `package.json` og mappestrukturen i et vilkårlig prosjekt |
 | **Faste kommandoer fra manifestet** | Ferdighetene gjetter aldri om et prosjekt bruker Vitest, Jest eller Node sin testkjører, men leser fasiten fra manifestet | Manifestfeltene `commands.test`, `commands.format` og `commands.build` |
 | **Referansefiler ved behov** | Detaljerte oppskrifter ligger i `references/` og åpnes kun i den fasen agenten faktisk befinner seg i | Egne filer i `references/` for Fase 1, Fase 2 og Fase 3 |
-| **Kontekstbudsjett** | Kvaliteten faller merkbart når kontekstvinduet passerer 50 prosent, så større funksjoner deles opp i korte steg med stoppunkt | En 3 fasers `feature-slice` ferdighet som krever godkjent plan før kode skrives |
+| **Kontekstbudsjett** | Kvaliteten faller merkbart når kontekstvinduet passerer 50 prosent, så større funksjoner deles opp i korte steg med stoppunkt | En trefasers `feature-slice` ferdighet som krever godkjent plan før kode skrives |
 
 ## Hvorfor kontekstbudsjettet avgjør kodekvaliteten
 
@@ -49,6 +49,6 @@ Du trenger ikke gjette deg frem til et rent kontekstvindu. Fire enkle vaner hold
 1. **Lagre planen på disk og start ny chat.** Når arkitekturvalg og sjekkliste er skrevet ned i en fil, kan du starte en fersk samtale for neste fase. Den nye chatten leser bare den korte planen fremfor hundrevis av linjer med gammel diskusjon.
 2. **Komprimer før det kniper.** Bruk `/compact` når en delfase er ferdig, ikke først når agenten allerede har begynt å surre.
 3. **Deleger tung leting til subagenter.** Når en subagent leser ti filer for å finne et svar, skjer lesingen i subagentens eget kontekstvindu. Bare det korte sammendraget havner tilbake i hovedsamtalen din.
-4. **Håndhev grensen mekanisk (valgfritt).** I verktøy som støtter hooks (som Antigravity og Claude Code, som du får et ferdig oppsett for i Lab 9 i Modul 4) kan et lite skript lese tokenbruken før hvert modellkall og gi deg et varsel når du passerer 30 eller 50 prosent.
+4. **Håndhev grensen mekanisk (valgfritt).** I verktøy som støtter hooks (som Antigravity og Claude Code, som du får et ferdig oppsett for i Lab 8 i Modul 4) kan et lite skript lese tokenbruken før hvert modellkall og gi deg et varsel når du passerer 30 eller 50 prosent.
 
 Ved å dele arbeidet i tre korte faser (planlegging, fokusert bygging og verifisering) slipper agenten å drukne i sin egen chathistorikk. I de neste to labbene bygger du både prosjektskanneren `project-init` og den faseinndelte byggeferdigheten `feature-slice` fra bunnen av.

@@ -11,10 +11,10 @@ kind: "lab"
 I denne siste labben bygger du sløyfen fra forrige leksjon inne i `demo-app/` og tester at den kun slår inn når selve arkitekturen endrer seg.
 
 1. Ferdigheten `.agents/skills/architecture-trail/SKILL.md` som oppdaterer `docs/README.md` og `developerlog.md`.
-2. En kort snubletråd på tre linjer i `demo-app/AGENTS.md` (fra Lab 9).
+2. En kort snubletråd på tre linjer i `demo-app/AGENTS.md` (fra Lab 8).
 3. To tester på rad (først en vanlig tekstendring som skal la dokumentasjonen ligge i ro, og deretter en reell lagringsendring som skal oppdatere sikringsskapet).
 
-> **Aktivt workspace.** Fortsett med **`demo-app/` åpent som eget workspace** i editoren (slik du satte det opp i Lab 9), så både `AGENTS.md` og `.agents/` lastes automatisk.
+> **Bytt workspace før du starter.** Åpne **`demo-app/` som eget workspace** i editoren (bytt fra `agentic` etter GitHub Actions i Lab 9), så både `AGENTS.md` og `.agents/` lastes automatisk.
 
 ## Steg 1. Opprett mappen til ferdigheten
 
@@ -71,7 +71,7 @@ Skriv maks 2 til 3 setninger i raden som svarer på tre ting.
 
 ## Steg 3. Legg inn snubletråden i AGENTS.md
 
-Åpne `AGENTS.md` inne i `demo-app/` (som du opprettet i Lab 9), og legg til denne korte blokken nederst.
+Åpne `AGENTS.md` inne i `demo-app/` (som du opprettet i Lab 8), og legg til denne korte blokken nederst.
 
 ```markdown
 ## Arkitekturspor og dokumentasjon
@@ -99,7 +99,7 @@ Fordi lagringsmodellen ble lagt om, slår snubletråden i `AGENTS.md` inn. Se ov
 
 1. `docs/README.md` er opprettet med tabellen *Hvor i koden endrer jeg X?* og eksakte funksjonsnavn å søke opp med `Ctrl+F`.
 2. `developerlog.md` har fått rad `#1` som forklarer hvorfor lokal JSON lagring ble valgt og hva man må passe på ved skriving til disk under tester.
-3. Lot du `Stop` hooken fra Lab 9 stå på, sjekket den samtidig helt automatisk at begge de nye dokumentasjonsfilene er frie for tankestreker, midtpunkt og kolon i overskrifter før agenten fikk avslutte.
+3. Lot du `Stop` hooken fra Lab 8 stå på, sjekket den samtidig helt automatisk at begge de nye dokumentasjonsfilene er frie for tankestreker, midtpunkt og kolon i overskrifter før agenten fikk avslutte.
 
 > **Merk.** Du ser kanskje ingen `data/tasks.json` i mappen før du starter serveren selv, fordi gode tester bruker en midlertidig testfil som ryddes opp etter kjøring. Kjør `npm start`, åpne `http://localhost:4000`, kryss av eller legg til en oppgave, og se at `data/tasks.json` nå ligger på disk og husker alt selv om du stopper og starter serveren på nytt!
 
@@ -113,3 +113,10 @@ Før du runder av den siste labben, kjenn på hvordan dette fungerer når du kom
 > Les `docs/README.md` og `developerlog.md` og gi meg en kort teknisk gjennomgang i fem punkter av hvordan lagring og sikkerhet henger sammen før jeg koder videre selv.
 
 Se på svaret du får tilbake. På noen få sekunder har du full oversikt over filene, ansvarsdelingen og fallgruvene i kodebasen uten at agenten trengte å lese gjennom hele prosjektet. Det er slik det føles å beholde eierskapet til egen kode.
+
+Lagre til slutt det ferdige oppsettet i Git (kjør fra `demo-app/`) slik at arbeidsmappen er helt ren før avslutningen og eventuelle egne prosjekter videre.
+
+```bash
+git add .
+git commit -m "Fullfør Modul 5 kodekart og lagring i demo-app"
+```

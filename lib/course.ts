@@ -3,7 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
 
-export type LessonKind = "fagstoff" | "lab" | "oversikt";
+export type LessonKind = "fagstoff" | "lab";
 
 export interface LessonSummary {
   id: string;

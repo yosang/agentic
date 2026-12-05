@@ -30,6 +30,8 @@ For at uavhengig kontroll skal være rask nok til å brukes i hverdagen, holdes 
 | `FAIL` | Minst en feil, sikkerhetsmangel eller uønsket bieffekt ble funnet, oppgitt med filnavn, linje og konkret konsekvens | Rettes av arbeideragenten og kontrolleres på nytt (maks tre forsøk) |
 | `PARTIAL` | Koden ser riktig ut statisk i diffen, men kjørende tester, database eller nettverkskall ble ikke bekreftet | Utvikleren får en ærlig liste over hva som ikke er testet og tar avgjørelsen selv |
 
+Etter en stund med egne agenter og faste rammer som beskyttet mot slurv, la jeg merke til et nytt mønster. Uansett hvor mange ganger jeg ba en agent lete etter feil eller sikkerhetshull, fant den alltid noe som tilsynelatende måtte fikses, selv i helt ren kode. Språkmodeller har nemlig en sterk trang til å være til nytte og finne et eller annet når de blir bedt om å lete, så kontrollagenten må få klar beskjed om at `PASS` uten funn er et helt gyldig svar.
+
 ## Et konkret eksempel i demo-app
 
 Åpne `demo-app/server.js` og se på ruten `/api/admin/export` rundt linje 22 til 33. Den sjekker headeren `x-admin-token` mot `process.env.ADMIN_TOKEN` og returnerer `401` hvis den mangler eller ikke stemmer.

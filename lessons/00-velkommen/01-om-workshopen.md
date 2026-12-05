@@ -31,14 +31,15 @@ Når du har jobbet deg gjennom de ti hovedlabbene og de praktiske mellomstegene,
 
 ## Hvor lang tid det tar
 
-Workshopen tar rundt **5,5 til 7 timer** effektiv tid hvis du skriver, kjører og tester alt selv underveis.
+Workshopen tar rundt **6,5 til 8 timer** effektiv tid hvis du skriver, kjører og tester alt selv underveis.
 
 | Del | Estimert tid | Tempo ved siden av studier |
 | :--- | :--- | :--- |
-| Modul 1. Grunnlaget | 45 til 60 min | En rolig økt med ren HTML, CSS og `AGENTS.md` |
+| Velkommen | Ca. 20 min | Kort introduksjon, fork og valg av gratis agentverktøy |
+| Modul 1. Grunnlaget | 1 til 1,5 timer | En rolig økt med ren HTML, CSS, `AGENTS.md` og første `SKILL.md` |
 | Modul 2. Proof Agent | 1,5 til 2 timer | En kveld med første Node skript og uavhengig kontroll |
-| Modul 3. Data Forge | 1,5 til 2 timer | En kveld med manifest og `feature-slice` |
-| Modul 4. Orkestrering | 1 til 1,5 timer | En økt med tilstandsfil, CI og hooks |
+| Modul 3. Data Forge | 2 til 2,5 timer | En kveld med manifest, `feature-slice`, manuell test og Prettier |
+| Modul 4. Orkestrering | 1 til 1,5 timer | En økt med tilstandsfil, hooks og CI |
 | Modul 5. Eierskap | 30 til 45 min | En kort avslutningsøkt med kodekart og overtakelse |
 
 Hvis du vil gjennom det kjapt, klarer du hele kurset på en rolig helg. Tar du det ved siden av Noroff og jobb, er du gjennom alt på tre til fire uker uten stress.

@@ -21,7 +21,20 @@ cd demo-app
 npm start
 ```
 
-Åpne Postman og test tre konkrete kall mot `http://localhost:4000/api/tasks`.
+Åpne Postman (eller et annet API verktøy som Thunder Client eller Bruno) og test tre konkrete kall mot `http://localhost:4000/api/tasks`.
+
+<details>
+  <summary>Har du ikke Postman installert? Kjør de tre testene rett i en ny terminal</summary>
+  <p>Bruk <code>curl.exe</code> i stedet for <code>curl</code> hvis du sitter i Windows PowerShell.</p>
+  <pre><code># 1. Skrivefeil i nøkkelen (skal gi 400 Bad Request)
+curl -i -X POST http://localhost:4000/api/tasks -H "Content-Type: application/json" -d "{\"tile\":\"min nye oppgave\"}"
+
+# 2. Gyldig oppgave (skal gi 201 Created)
+curl -i -X POST http://localhost:4000/api/tasks -H "Content-Type: application/json" -d "{\"title\":\"min nye oppgave\"}"
+
+# 3. Kjør kall nummer 2 en gang til og hent listen
+curl http://localhost:4000/api/tasks</code></pre>
+</details>
 
 1. Send en bevisst skrivefeil i nøkkelen (`tile` fremfor `title`) som en `POST` forespørsel.
 

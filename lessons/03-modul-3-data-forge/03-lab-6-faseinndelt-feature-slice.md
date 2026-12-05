@@ -1,6 +1,6 @@
 ---
 title: "Lab 6. Faseinndelt bygging med feature-slice"
-description: "Bygg en 3 fasers arbeidsflyt med egne filer i references/ per fase, og bruk den til å legge til et nytt endepunkt i demo-app."
+description: "Bygg en trefasers arbeidsflyt med egne filer i references/ per fase, og bruk den til å legge til et nytt endepunkt i demo-app."
 order: 3
 duration: "40 min"
 kind: "lab"

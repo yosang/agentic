@@ -1,7 +1,7 @@
 ---
-title: "Lab 9. Prosjektregler og hooks"
-description: "Koble sammen alle tre kontrollnivåene i demo-app med en slank AGENTS.md på Nivå 2 og en automatisk Stop hook på Nivå 3."
-order: 3
+title: "Lab 8. Prosjektregler og hooks"
+description: "Koble sammen alle tre kontrollnivåene lokalt i demo-app med en slank AGENTS.md på Nivå 2 og en automatisk Stop hook på Nivå 3."
+order: 2
 duration: "25 min"
 kind: "lab"
 ---
@@ -12,7 +12,7 @@ På slutten av Modul 2 så du hvordan de tre kontrollnivåene henger sammen i et
 
 Selv når en agent har fått tydelig beskjed i både `AGENTS.md` og `SKILL.md`, er det fortsatt en språkmodell som prioriterer underveis. I en lang økt med mange filer kan den glemme å kjøre et sjekkskript før den sier seg ferdig. I denne labben legger du inn både **Nivå 2** (`demo-app/AGENTS.md`) og **Nivå 3** (en lokal `Stop` hook) og tester forskjellen med egne øyne.
 
-> **Bytt workspace før du starter.** Åpne **`demo-app/` som eget workspace** i editoren nå (og behold `demo-app/` åpent både gjennom denne labben og gjennom Lab 10 i Modul 5). Agentverktøy laster kun hooks og `.agents/` fra det åpne workspacet og oppover, aldri nedover i undermapper.
+> **Aktivt workspace.** Behold **`demo-app/` åpent som eget workspace** fra utfordringen i Lab 7 (åpne `demo-app/` med `File` og `Open Folder` hvis du ikke allerede står der). Agentverktøy laster kun hooks og `.agents/` fra det åpne workspacet og oppover, aldri nedover i undermapper.
 
 ## Steg 1. Skriv en slank AGENTS.md på Nivå 2
 
@@ -289,4 +289,4 @@ Vil du ha kontekstvokteren aktiv i **alle** prosjektene dine uten å kopiere den
 | Faste rammer som gjelder på hver eneste oppgave i prosjektet | **Nivå 2 (`AGENTS.md`)** | Sikkerhetskrav, arkitektur og testkommandoer |
 | Kritiske grenser som aldri får lov til å glippe | **Nivå 3 (Hooks og GitHub Actions)** | `check-copy.mjs`, `npm test`, `tsc --noEmit` |
 
-Behold **`demo-app/` åpent som workspace** når du nå går inn i den femte og siste modulen. Der løser vi hva som skjer når en agent har bygget kode i ukesvis og du selv skal ta over tastaturet uten å miste oversikten.
+> **Før du går til Lab 9.** Åpne hovedmappen **`agentic` som aktivt workspace** i editoren, slik at vi kan legge på plass GitHub Actions i roten av repoet ditt og committe hele oppsettet fra Modul 4.

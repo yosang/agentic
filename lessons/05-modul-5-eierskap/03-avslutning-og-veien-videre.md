@@ -46,7 +46,7 @@ Vil du øve mer med en gang, kan du kopiere ut `demo-app/`, kjøre `git init` og
 
 ## Spørsmål, tilbakemeldinger og bidrag
 
-Denne workshopen er et levende åpen kildekodeprosjekt, og tilbakemeldinger fra deg som har gått gjennom den gjør den bedre for alle som kommer etter.
+Denne workshopen er et levende, åpent kildekodeprosjekt, og tilbakemeldinger fra deg som har gått gjennom den gjør den bedre for alle som kommer etter.
 
 - Har du spørsmål rundt noe i pensumet, fant en feil eller stusset over en forklaring, opprett gjerne en **Issue** på [github.com/yosang/agentic/issues](https://github.com/yosang/agentic/issues).
 - Har du forslag til forbedringer, flere eksempler eller rettelser du vil bidra med selv, er en **Pull Request** på [github.com/yosang/agentic](https://github.com/yosang/agentic) hjertelig velkommen.
@@ -56,7 +56,7 @@ Denne workshopen er et levende åpen kildekodeprosjekt, og tilbakemeldinger fra 
 
 Frem til nå har du fått prøvd deg på labber, enkel CSS bygging og en `demo-app` som er så håndterbar at en hvilken som helst agent kan bygge nye funksjoner på den i søvne. Men du har ennå ikke fått prøvd deg på en **ekte kodebase**!
 
-En ekte kodebase er gjerne ferdig etablert fra før av. En eller flere utviklere har jobbet på den tidligere, den er gjennomtenkt på en bestemt måte, og når du først skal hive inn din aller første funksjon kan det virke ganske skummelt. Sånn var det med meg også da jeg hoppet inn i Ember Booking prosjektet mitt.
+En ekte kodebase er gjerne ferdig etablert fra før av. En eller flere utviklere har jobbet på den tidligere, den er gjennomtenkt på en bestemt måte, og når du først skal hive inn din aller første funksjon kan det virke ganske skummelt. Sånn var det med meg også da jeg bygget videre på bookingsystemet mitt, [Ember Booking](https://yosmel.no).
 
 Så nå skal du få prøve deg selv. Jeg har et spesielt ønske til deg for selve kursportalen du sitter i akkurat nå. Jeg skulle gjerne hatt en funksjon der vi kan **åpne og lukke sidenavigasjonen** på desktop, slik at innholdet i kursportalen blir sentrert og helt fritt for distraksjoner når man leser. Kan du legge inn det?
 
@@ -64,7 +64,7 @@ Her er hvordan jeg anbefaler at du går frem så du kan være trygg på at agent
 
 1. **Åpne `agentic` i eget workspace.** Åpne selve rotmappen av `agentic` forken din som eget workspace i editoren, og opprett en ny branch fra `main` (for eksempel `git checkout -b funksjon/skjul-sidemeny`).
 2. **Sett opp `.agents/skills/` og arkitekturen din.** Har du labbene liggende fra før, gjør du dem om til en `.agents/skills/` mappe i roten av `agentic` og setter opp hele arkitekturen for agentisk utvikling som du har bygget gjennom kurset (inkludert manifest, fasesjekk og uavhengig kontroll).
-3. **Bygg videre på eksisterende `AGENTS.md`.** I rotmappen ligger det allerede en `AGENTS.md` fil som er generert av Next.js. La den eksisterende blokken der ligge i fred, og legg til dine egne prosjektregler under for denne oppgaven (som å kjøre `npm run typecheck`, følge stilen i `app/globals.css` og bevare mobilmenyen).
+3. **Bygg videre på eksisterende `AGENTS.md`.** I rotmappen ligger det allerede en `AGENTS.md` fil som er generert av Next.js. La den eksisterende blokken der ligge i fred, og legg til dine egne prosjektregler under for denne oppgaven (som å kjøre `npm run typecheck`, følge stilen i `app/globals.css` og bevare mobilmenyen). Merk at Next.js blokken inneholder tankestreker som `next dev` skriver tilbake automatisk, så hvis du tar med `copy-guard` eller `Stop` hooken her, må du enten peke skriptet mot bestemte mapper (som `lessons` og `docs`) eller la `check-copy.mjs` hoppe over `AGENTS.md`.
 4. **Fyr løs og test manuelt.** Når alt er på plass og du føler deg trygg, ber du agenten din om å fyre løs funksjonaliteten. Kjør `npm install` (hvis du ikke har gjort det fra før) og `npm run dev`, åpne kursportalen lokalt på `http://localhost:3000` og test løsningen grundig selv i nettleseren.
 5. **Send inn en Pull Request.** Når du er fornøyd, legger du kun til filene som tilhører selve funksjonen i commiten din (så øvelsene dine i `lab/` og `.agents/` ikke blir med) og sender en **Pull Request** til meg på [github.com/yosang/agentic](https://github.com/yosang/agentic). Så går jeg gjennom koden din før jeg merger den med `main`.
 

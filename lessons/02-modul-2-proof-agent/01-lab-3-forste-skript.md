@@ -8,7 +8,7 @@ kind: "lab"
 
 ## Fra myke tekstregler til harde fakta
 
-I Lab 2 la vi reglene mot tankestreker, midtpunkt og kolon i overskrifter inn som ren tekst i `clean-ui/SKILL.md`. Det hjelper godt på små sider, men så snart et prosjekt vokser kan en språkmodell fortsatt glippe og overse en linje.
+Før vi bygger selve **Proof Agent** i neste leksjon, trenger du grunnmuren den står på, nemlig et lite Node skript som leser fakta rett fra disken. I Lab 2 la vi reglene mot tankestreker, midtpunkt og kolon i overskrifter inn som ren tekst i `clean-ui/SKILL.md`. Det hjelper godt på små sider, men så snart et prosjekt vokser kan en språkmodell fortsatt glippe og overse en linje.
 
 Et lite Node skript bruker derimot null tokens, kjører på et tidels sekund, og gir nøyaktig samme svar hver eneste gang (på fagspråket kalles dette *deterministisk*). Finner skriptet et brudd avslutter det med exit kode `1`, og er alt rent får du `0`, helt uten rom for gjetting eller at agenten sier *"min feil, her overså jeg visst en linje."*
 
@@ -74,7 +74,7 @@ Legg merke til to grep her. YAML feltet `description` sier både *hva* ferdighet
 
 ## Steg 3. Skriv selve skriptet i Node
 
-Opprett filen `lab/skills/copy-guard/scripts/check-copy.mjs` og lim inn koden under. Kommentarene i koden forklarer hvert steg underveis, og rett under kodeblokken bryter vi ned de viktigste delene.
+Opprett filen `lab/skills/copy-guard/scripts/check-copy.mjs` og lim inn koden under. Du trenger ikke kunne skrive hvert regex mønster i hodet. Fokuser på hovedflyten i de tre delene (finne filer, sjekke hver linje og avslutte med exit kode `0` eller `1`), så bryter vi ned nøkkeldelene rett under koden.
 
 ```javascript
 import fs from "node:fs";

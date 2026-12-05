@@ -217,10 +217,11 @@ git checkout -- demo-app
 
 <details>
   <summary>Står du fast? Sjekk fasiten for stiene her</summary>
-  <p>Disse fire endringene inne i <code>demo-app/.agents/skills/feature-slice/</code> gjør kopien helt uavhengig av <code>lab/</code>.</p>
+  <p>Disse endringene inne i <code>demo-app/.agents/skills/feature-slice/</code> gjør kopien helt uavhengig av <code>lab/</code>.</p>
   <ol>
+    <li>I <code>SKILL.md</code> under <code>## Forutsetning</code> fjerner du referansen til <code>lab/manifests/</code> slik at den kun viser til <code>project.manifest.json</code></li>
     <li>I <code>scripts/verify-phase.mjs</code> endrer du <code>statePath</code> linjen til <code>const statePath = path.resolve(".build-state", `${buildId}.json`);</code></li>
-    <li>I <code>references/phase-1-plan.md</code> peker punkt 5 til <code>.build-state/&lt;build-id&gt;.json</code></li>
+    <li>I <code>references/phase-1-plan.md</code> fjerner du referansen til <code>lab/manifests/</code> i punkt 1, og lar punkt 5 peke til <code>.build-state/&lt;build-id&gt;.json</code></li>
     <li>I <code>references/phase-2-build.md</code> peker punkt 0 til <code>node .agents/skills/feature-slice/scripts/verify-phase.mjs &lt;build-id&gt; 2</code> og punkt 6 til <code>.build-state/&lt;build-id&gt;.json</code></li>
     <li>I <code>references/phase-3-verify.md</code> peker punkt 0 til <code>node .agents/skills/feature-slice/scripts/verify-phase.mjs &lt;build-id&gt; 3</code></li>
   </ol>
@@ -246,4 +247,4 @@ I en liten øvingsapp på et par hundre linjer er det helt naturlig å kjenne p�
 - **Du fanger stille feil før de blir dyre.** I et prosjekt med innlogging, database og tjue filer er det fort gjort for en agent å ødelegge noe gammelt mens den bygger noe nytt. En rask plan, tester og uavhengig diff kontroll tar et halvt minutt ekstra nå, men sparer deg for en hel kveld med feilsøking før innlevering.
 - **Kvaliteten slutter å avhenge av dagsformen.** Reglene bor i versjonskontroll fremfor i flyktige chatmeldinger, og gir samme resultat uansett hvem på gruppa som åpner neste chat.
 
-> **Før du går til Lab 8.** Åpne hovedmappen **`agentic` som aktivt workspace** igjen i editoren, slik at vi kan legge opp GitHub Actions i roten av repoet ditt.
+> **Før du går til Lab 8.** Behold **`demo-app/` åpent som aktivt workspace** i editoren, slik at vi kan legge inn prosjektregler (`AGENTS.md`) og en lokal `Stop` hook rett i `demo-app/` i neste lab.

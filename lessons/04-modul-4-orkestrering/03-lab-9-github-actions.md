@@ -1,7 +1,7 @@
 ---
-title: "Lab 8. GitHub Actions og gjenbruk"
+title: "Lab 9. GitHub Actions og gjenbruk"
 description: "Kjør sjekkskriptene dine automatisk på Nivå 3 i GitHub Actions, og bruk en kort sjekkliste når du flytter ferdigheter til egne prosjekter."
-order: 2
+order: 3
 duration: "20 min"
 kind: "lab"
 ---
@@ -56,17 +56,17 @@ Fordi både serverkoden i `demo-app` og `check-copy.mjs` kun bruker innebygde mo
 
 ## Steg 2. Commit, push og sjekk Actions på GitHub
 
-Lagre nå ferdighetene du har bygget i `lab/`, filterfunksjonen fra Lab 7 i `demo-app/` og den nye arbeidsflyten i `.github/`, og send alt opp til din egen fork på GitHub. (Mappen `.build-state/` ligger allerede i `.gitignore`, så midlertidige tilstandsfiler holdes automatisk utenfor.)
+Lagre nå ferdighetene du har bygget i `lab/`, filterfunksjonen, `AGENTS.md` og hooks fra Lab 7 og Lab 8 i `demo-app/`, og den nye arbeidsflyten i `.github/`, og send alt opp til din egen fork på GitHub. (Mappen `.build-state/` ligger allerede i `.gitignore`, så midlertidige tilstandsfiler holdes automatisk utenfor.)
 
 ```bash
 git add lab demo-app .github
-git commit -m "Legg til ferdigheter, filter og GitHub Actions sjekk"
+git commit -m "Legg til ferdigheter, hooks og GitHub Actions sjekk"
 git push
 ```
 
 Åpne din egen fork på GitHub i nettleseren og klikk på **Actions** fanen øverst (trykk på den grønne bekreftelsesknappen hvis GitHub spør om å aktivere arbeidsflyter første gang i en fork). Der ser du **Skills og kvalitetssjekk** fullføre med grønn hake på noen få sekunder!
 
-Jobber du kun lokalt uten egen fork på GitHub, holder selve `git commit` kommandoen over slik at `demo-app/` har et rent utgangspunkt før Lab 9 og Lab 10.
+Jobber du kun lokalt uten egen fork på GitHub, holder selve `git commit` kommandoen over slik at `demo-app/` har et rent utgangspunkt før Modul 5.
 
 ## Steg 3. Ta ferdighetene med deg videre til egne prosjekter
 
@@ -86,4 +86,4 @@ Gå raskt gjennom disse fire spørsmålene før du kopierer en ferdighet over i 
 3. Sier `description` øverst tydelig både *hva* ferdigheten gjør og *når* den skal aktiveres?
 4. Returnerer alle skript i `scripts/` exit kode `0` ved grønt lys og `1` ved regelbrudd?
 
-Kan du svare ja på alle fire, har du bygget en ren, flyttbar Agent Skill. I neste lab tar vi det siste steget i Modul 4 og kobler sammen alle de tre kontrollnivåene lokalt i `demo-app/` med en slank `AGENTS.md` og en automatisk hook som fanger feil med en gang.
+Kan du svare ja på alle fire, har du bygget en ren, flyttbar Agent Skill. Dermed er hele orkestreringskjeden på plass både lokalt og i CI. I den femte og siste modulen løser vi hva som skjer når en agent har bygget kode i ukesvis og du selv skal ta over tastaturet uten å miste oversikten.
