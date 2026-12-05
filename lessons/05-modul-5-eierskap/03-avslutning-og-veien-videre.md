@@ -8,7 +8,7 @@ kind: "fagstoff"
 
 ## Gratulerer, du er i mål
 
-Du har jobbet deg gjennom alle fem modulene og ti praktiske labber, fra din aller første `AGENTS.md` til en komplett, selvgående utviklingsflyt med faser, tilstandsfil, uavhengig kontroll, hooks, CI og passivt kodekart. Det er ingen liten prestasjon.
+Du har jobbet deg gjennom alle fem modulene og ti praktiske labber, fra din aller første `AGENTS.md` til en komplett, selvgående utviklingsflyt med faser, tilstandsfil, uavhengig kontroll, hooks, CI og passivt kodekart.
 
 ## Hele kjeden du har bygget
 
@@ -34,7 +34,7 @@ Bak alle filene og skriptene ligger fire enkle prinsipper som varer lenger enn b
 3. **Bruk de tre kontrollnivåene bevisst.** **Nivå 1** (`SKILL.md`) for arbeidsflyter ved behov, **Nivå 2** (`AGENTS.md`) for faste prosjektregler, og **Nivå 3** (hooks og GitHub Actions) som siste sikkerhetsnett for det som aldri får lov til å glippe.
 4. **Du eier koden.** En god arbeidsflyt lar deg beholde oversikten slik at du kan ta over tastaturet på 20 sekunder når det virkelig gjelder.
 
-## Slik oversetter du dette til daglig praksis
+## Slik tar du dette i bruk i hverdagen
 
 Du trenger ikke kopiere hele verktøykassen inn i hvert eneste nye prosjekt på dag en. Start lett og bygg på etter hvert som prosjektet vokser.
 

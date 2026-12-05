@@ -19,9 +19,9 @@ Du trenger ikke betale en krone eller legge inn bankkort for å gjennomføre hel
 | Verktøy | Gratis uten betalingskort | Hva du får | Passer best for |
 | :--- | :--- | :--- | :--- |
 | **Google Antigravity** | Ja (vanlig Google konto) | Egen editor med innebygd agent, filtilgang, terminal og ukentlig gratis kvote | Deg som vil rett i gang på to minutter med støtte for subagenter og `.agents/skills/` |
-| **GitHub Copilot i VS Code** | Ja (GitHub Free eller **GitHub Student Pack**) | Innebygd chat og agentmodus rett i VS Code, utvidet kvote gratis for studenter | Deg som allerede bruker VS Code på Noroff og vil bruke student e-posten din |
+| **GitHub Copilot i VS Code** | Ja (GitHub Free eller **GitHub Student Pack**) | Innebygd chat og agentmodus rett i VS Code, utvidet kvote gratis for studenter | Deg som allerede bruker VS Code på Noroff og vil bruke e-posten fra skolen |
 | **Cursor** | Ja (Hobby nivå) | VS Code basert editor med agentmodus og en begrenset gratis kvote | Deg som vil teste Cursor før du eventuelt betaler senere |
-| **Claude Code** | Nei (krever betalt plan eller API kort) | Terminalbasert agent med sterk resonnering | Kun aktuelt hvis du allerede har et betalt abonnement |
+| **Claude Code** | Nei (krever betalt plan eller betalingskort for API) | Terminalbasert agent med sterk resonnering | Kun aktuelt hvis du allerede har et betalt abonnement |
 
 Vil du senere eksperimentere med helt åpne utvidelser i VS Code (som **Cline** eller **Continue**), kan de også kobles mot gratis nøkler fra Google AI Studio eller lokale modeller via **Ollama**. For denne workshopen er likevel **Google Antigravity** eller **GitHub Copilot i VS Code** klart enklest.
 
@@ -35,7 +35,7 @@ Vil du senere eksperimentere med helt åpne utvidelser i VS Code (som **Cline** 
 
 ### Valg B. VS Code med GitHub Copilot Student
 
-1. Gå til [education.github.com](https://education.github.com) og søk om **GitHub Student Developer Pack** med studentbeviset eller skole e-posten din (helt gratis og uten kort). Mens du venter på godkjenning fungerer også vanlig **GitHub Copilot Free**.
+1. Gå til [education.github.com](https://education.github.com) og søk om **GitHub Student Developer Pack** med studentbeviset eller e-posten fra skolen (helt gratis og uten kort). Mens du venter på godkjenning fungerer også vanlig **GitHub Copilot Free**.
 2. Åpne **VS Code**, gå til Extensions (`Ctrl + Shift + X` på Windows eller `Cmd + Shift + X` på Mac) og installer **GitHub Copilot** og **GitHub Copilot Chat**.
 3. Logg inn med GitHub kontoen din nede til venstre i VS Code, åpne `agentic` mappen og bytt chatpanelet til **Agent** modus.
 

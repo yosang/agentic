@@ -1,6 +1,6 @@
 ---
 title: "Proof Agent under panseret"
-description: "Hvorfor en agent aldri bør godkjenne sitt eget arbeid, og hvordan en uavhengig kontrollagent fanger logikk og sikkerhetsfeil som vanlige skript ikke ser."
+description: "Hvorfor en agent aldri bør godkjenne sitt eget arbeid, og hvordan en uavhengig kontrollagent fanger feil i logikk og sikkerhet som vanlige skript ikke ser."
 order: 2
 duration: "10 min"
 kind: "fagstoff"

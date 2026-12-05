@@ -110,6 +110,6 @@ Før du runder av den siste labben, kjenn på hvordan dette fungerer når du kom
 1. Åpne `docs/README.md`, finn funksjonsnavnet for lagring i tabellen, og bruk `Ctrl+F` inne i `server.js` for å hoppe rett til riktig linje på fem sekunder.
 2. Start deretter en **helt ny, tom chat** i `demo-app/` og send denne meldingen.
 
-> Les `docs/README.md` og `developerlog.md` og gi meg en 5 punkts teknisk gjennomgang av hvordan lagring og sikkerhet henger sammen før jeg koder videre selv.
+> Les `docs/README.md` og `developerlog.md` og gi meg en kort teknisk gjennomgang i fem punkter av hvordan lagring og sikkerhet henger sammen før jeg koder videre selv.
 
 Se på svaret du får tilbake. På noen få sekunder har du full oversikt over filene, ansvarsdelingen og fallgruvene i kodebasen uten at agenten trengte å lese gjennom hele prosjektet. Det er slik det føles å beholde eierskapet til egen kode.

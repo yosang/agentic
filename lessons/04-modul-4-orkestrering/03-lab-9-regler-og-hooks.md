@@ -28,7 +28,7 @@ Dette er en kompakt Node oppgaveapp med innebygd HTTP server.
 ## Faste krav
 
 - Endepunktet `/api/admin/export` skal alltid kreve gyldig `x-admin-token` og svare `401` ellers.
-- Hold selve serverkoden fri for eksterne pakker i kjøretid (kun innebygde Node moduler, kun utviklerverktøy som Prettier i `devDependencies`).
+- Hold selve serverkoden fri for eksterne pakker (kun innebygde Node moduler, kun utviklerverktøy som Prettier i `devDependencies`).
 
 ## Obligatoriske sjekker før commit
 
@@ -39,7 +39,7 @@ Dette er en kompakt Node oppgaveapp med innebygd HTTP server.
 
 Hele filen er under 20 linjer. Du la kanskje merke til at vi ventet helt til nå med å lage `AGENTS.md` i `demo-app/`. Grunnen er at alle byggeklossene nå ligger klare i `demo-app/.agents/skills/`. I praksis er `demo-app/` nå en komplett, selvgående app du kunne kopiert rett ut i et eget repo og bygget videre på.
 
-## Steg 2. Sett opp en livssyklus hook på Nivå 3
+## Steg 2. Sett opp en automatisk hook på Nivå 3
 
 En ferdighet aktiveres når modellen synes det passer, mens en **hook** fyres av selve kodeeditoren **hver eneste gang** en bestemt hendelse inntreffer (som `PreToolUse` før en kommando kjører, `PostToolUse` etter filredigering, eller `Stop` i det øyeblikket agenten prøver å avslutte svaret sitt).
 

@@ -79,6 +79,6 @@ Gjennom resten av kurset skiller vi mellom **tre kontrollnivåer** etter hvor st
 | :--- | :--- | :--- | :--- |
 | **Nivå 1. Oppdagelse ved behov** | `.agents/skills/<navn>/SKILL.md` | Agenten leser `description` og åpner ferdigheten når oppgaven passer | Modul 1 til Modul 3 (her er vi nå) |
 | **Nivå 2. Faste prosjektregler** | `AGENTS.md` i prosjektroten | Lastes inn i hver eneste chat i prosjektet som faste påminnelser | Grunnlag i Modul 1, kobles på `demo-app` i Modul 4 (Lab 9) |
-| **Nivå 3. Mekanisk tvang** | Livssyklus hooks og GitHub Actions | Kjører skript helt automatisk ved filendring, stopp eller `git push` | Modul 4 (Lab 8 og Lab 9) |
+| **Nivå 3. Mekanisk tvang** | Automatiske hooks og GitHub Actions | Kjører skript helt automatisk ved filendring, stopp eller `git push` | Modul 4 (Lab 8 og Lab 9) |
 
 > **Før du går til Modul 3.** Åpne hovedmappen **`agentic` som aktivt workspace** igjen i editoren, slik at du har tilgang til både `lab/` og `demo-app/` når vi bygger **Data Forge** i neste modul.

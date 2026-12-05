@@ -44,7 +44,7 @@ Kontekstvinduet er ikke en abstrakt teori, men et konkret tall som vokser for hv
 
 ### Tiltak for å holde deg under 50 prosent
 
-Du trenger ikke gjette deg frem til et rent kontekstvindu. Fire enkle vaner holder deg i den grønne sonen:
+Du trenger ikke gjette deg frem til et rent kontekstvindu. Fire enkle vaner holder deg i den grønne sonen.
 
 1. **Lagre planen på disk og start ny chat.** Når arkitekturvalg og sjekkliste er skrevet ned i en fil, kan du starte en fersk samtale for neste fase. Den nye chatten leser bare den korte planen fremfor hundrevis av linjer med gammel diskusjon.
 2. **Komprimer før det kniper.** Bruk `/compact` når en delfase er ferdig, ikke først når agenten allerede har begynt å surre.

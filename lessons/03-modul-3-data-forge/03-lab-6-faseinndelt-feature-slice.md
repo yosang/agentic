@@ -135,4 +135,4 @@ Følg med på hva som skjer når du svarer *kjør på* (eller tilpasser planen f
 2. I Fase 2 implementerer den kun `POST /api/tasks` og legger til tester i `demo-app/test.mjs`.
 3. I Fase 3 ser den i manifestet at `"test": "npm test"` er eneste aktive kommando, kjører den automatisk og bekrefter at alt består.
 
-Men betyr grønne tester at endepunktet faktisk tåler virkelige brukere? I neste leksjon tester vi serveren manuelt og oppdager en klassisk blindflekk.
+Men betyr grønne tester at endepunktet faktisk tåler virkelige brukere? I neste leksjon tester vi serveren manuelt og oppdager en klassisk blindsone.

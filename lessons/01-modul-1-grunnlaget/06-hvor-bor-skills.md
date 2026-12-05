@@ -1,6 +1,6 @@
 ---
 title: "Hvor skal skills ligge"
-description: "Test automatisk oppdagelse i praksis med .agents/skills/ i my-website, og lær forskjellen på prosjekt og globale ferdigheter."
+description: "Test automatisk oppdagelse i praksis med .agents/skills/ i my-website, og lær forskjellen på lokale og globale ferdigheter."
 order: 6
 duration: "10 min"
 kind: "lab"
@@ -63,7 +63,7 @@ Etter en liten test som denne er det helt naturlig å tenke at en vanlig prompt 
 
 ### Kunne jeg ikke bare skrevet alt i en vanlig prompt
 
-Jo, for en engangs nettside du lager på ti minutter og aldri rører igjen, er en vanlig prompt raskere. Poenget med `AGENTS.md` og `.agents/skills/` slår først inn så snart prosjektet varer lenger enn en kveld, eller når du samarbeider med andre. I en vanlig chat forsvinner rammene når fanen lukkes, slik at du må kopiere og lime inn en stadig lengre instruks på hver ny chat. Når rammene ligger i Git sammen med koden, kan du åpne en helt fersk samtale to uker senere og få samme resultat på en kort setning.
+Jo, for en engangsnettside du lager på ti minutter og aldri rører igjen, er en vanlig prompt raskere. Poenget med `AGENTS.md` og `.agents/skills/` slår først inn så snart prosjektet varer lenger enn en kveld, eller når du samarbeider med andre. I en vanlig chat forsvinner rammene når fanen lukkes, slik at du må kopiere og lime inn en stadig lengre instruks på hver ny chat. Når rammene ligger i Git sammen med koden, kan du åpne en helt fersk samtale to uker senere og få samme resultat på en kort setning.
 
 ### Bruker ikke agenten kontekst på å lese filene uansett
 
@@ -77,7 +77,7 @@ Fordi lange chatter er hovedgrunnen til at KI skrevet kode blir rotete. Alle gam
 
 Vil du heller at en ferdighet skal være tilgjengelig i **alle** prosjekter du åpner på maskinen, legger du den i editorens globale skills mappe under hjemmemappen din (`C:\Users\<brukernavn>\.gemini\config\skills\` på Windows, `~/.gemini/config/skills/` på Mac og Linux i Antigravity).
 
-Globale ferdigheter har likevel en viktig tradeoff. Hver globale ferdighet laster sin `description` inn i alle samtaler på tvers av alle prosjekter, og en bred designferdighet kan slå inn ubedt i et prosjekt der du ikke ville ha den.
+Globale ferdigheter har likevel en tydelig ulempe. Hver globale ferdighet laster sin `description` inn i alle samtaler på tvers av alle prosjekter, og en bred designferdighet kan slå inn ubedt i et prosjekt der du ikke ville ha den.
 
 | Plassering | Fordel | Ulempe | Anbefalt bruk |
 | :--- | :--- | :--- | :--- |

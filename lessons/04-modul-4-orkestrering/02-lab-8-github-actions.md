@@ -86,4 +86,4 @@ Gå raskt gjennom disse fire spørsmålene før du kopierer en ferdighet over i 
 3. Sier `description` øverst tydelig både *hva* ferdigheten gjør og *når* den skal aktiveres?
 4. Returnerer alle skript i `scripts/` exit kode `0` ved grønt lys og `1` ved regelbrudd?
 
-Kan du svare ja på alle fire, har du bygget en ren, flyttbar Agent Skill. I neste lab tar vi det siste steget i Modul 4 og kobler sammen alle de tre kontrollnivåene lokalt i `demo-app/` med en slank `AGENTS.md` og en livssyklus hook som fanger feil i sanntid.
+Kan du svare ja på alle fire, har du bygget en ren, flyttbar Agent Skill. I neste lab tar vi det siste steget i Modul 4 og kobler sammen alle de tre kontrollnivåene lokalt i `demo-app/` med en slank `AGENTS.md` og en automatisk hook som fanger feil med en gang.

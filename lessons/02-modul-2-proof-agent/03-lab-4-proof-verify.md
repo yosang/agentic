@@ -176,7 +176,7 @@ Agenten som skrev koden får aldri godkjenne sitt eget arbeid.
 - Ikke stol på arbeideragentens oppsummering.
 - Hvert funn under `### FAIL` skal oppgi filnavn, linje fra diffen og konkret
   konsekvens.
-- Hvis kjøretid eller tester ikke ble kjørt, bruk `### PARTIAL` i stedet for å
+- Hvis koden eller testene ikke ble kjørt, bruk `### PARTIAL` i stedet for å
   gjette at alt virker.
 ```
 
@@ -230,7 +230,7 @@ Det er mange brikker å holde styr på første gang du setter opp Proof Agent. H
 Ser du tilbake på de fire labbene så langt, dekker hver løsning sitt eget lag av feil.
 
 - **Lab 1 og Lab 2 (`AGENTS.md` og `clean-ui`)** former filstruktur, design og språk underveis mens agenten skriver koden.
-- **Lab 3 (`copy-guard`)** luker ut faste overflatefeil som tankestreker, midtpunkt og kolon i overskrifter. Slike glipper gir ujevnt språk, uten at selve applikasjonen tar skade.
+- **Lab 3 (`copy-guard`)** luker ut faste tegnsettingsfeil som tankestreker, midtpunkt og kolon i overskrifter. Slike glipper gir ujevnt språk, uten at selve appen tar skade.
 - **Lab 4 (`proof-verify`)** fanger endringer som faktisk kan ødelegge en kodebase i drift, som logiske feil, glemte tilgangssjekker, brutte forretningsregler og uventede bieffekter mellom filer.
 
 En logisk feil som en utkommentert `return` etter `401` gir gyldig JavaScript, passerer enkle tekstsjekker og lar serveren starte uten feilmeldinger. Derfor kan ingen fast tegnsjekk alene beskytte selve forretningslogikken, og nettopp derfor kombinerer Proof Agent et skript som henter rå `git diff` med en fersk kontrollagent som vurderer hva koden faktisk gjør.

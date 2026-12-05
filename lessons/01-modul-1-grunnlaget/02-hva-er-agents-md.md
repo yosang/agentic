@@ -34,7 +34,7 @@ Derfor gjør Next.js to smarte grep automatisk når du kjører `npm run dev` ell
 1. De legger oppdatert dokumentasjon lokalt inne i `node_modules/next/dist/docs/`.
 2. De genererer den korte `AGENTS.md` filen i roten av prosjektet som ber enhver KI agent om å slå opp i de lokale filene før den skriver kode.
 
-> Dette er roten i det vi skal bygge sammen i denne workshopen i et nøtteskall.
+> Dette er hele prinsippet bak det vi skal bygge i denne workshopen.
 
 ## Tre ting du bør merke deg
 

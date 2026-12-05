@@ -12,7 +12,9 @@ Hittil i Modul 3 har du bedt agenten bruke `lab/skills/feature-slice` eksplisitt
 
 ## Steg 1. Kopier project-init og feature-slice inn i demo-app
 
-Kjør kommandoene for operativsystemet ditt fra rotmappen `agentic`.
+> **Aktivt workspace.** Pass på at du har hovedmappen **`agentic` som aktivt workspace** (og at terminalen står i rotmappen `agentic`) før du kjører kommandoene under.
+
+Velg kommandoene for operativsystemet ditt.
 
 ```powershell
 # Windows PowerShell

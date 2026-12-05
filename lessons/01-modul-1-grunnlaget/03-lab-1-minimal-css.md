@@ -65,4 +65,4 @@ Når agenten er ferdig, gjør du to raske sjekker.
 1. Åpne `lab/my-website/css/styles.css`. Bekreft at den *kun* inneholder `@import url(...)` linjer, at `variables.css`, `reset.css` og `layout.css` ligger ryddig under `css/imports/`, og at `index.html` har null inline CSS og null JavaScript.
 2. Åpne `lab/my-website/index.html` direkte i nettleseren (dobbeltklikk på filen eller bruk Live Server), og gjør nettleservinduet smalt og bredt for å sjekke at layouten og navigasjonen fungerer responsivt.
 
-Du har nå sett effekten av en presis `AGENTS.md` i praksis. I resten av Modul 1 ser vi hvor grensen går for `AGENTS.md`, og hvordan vi flytter gjenbrukbare design og språkregler ut i vår første **Agent Skill** (`SKILL.md`).
+Du har nå sett effekten av en presis `AGENTS.md` i praksis. I resten av Modul 1 ser vi hvor grensen går for `AGENTS.md`, og hvordan vi flytter gjenbrukbare regler for design og språk ut i vår første **Agent Skill** (`SKILL.md`).

@@ -8,7 +8,7 @@ kind: "fagstoff"
 
 ## Når AGENTS.md alene ikke strekker til
 
-I Lab 1 fungerte `AGENTS.md` utmerket fordi reglene var korte og låste selve arkitekturen i `lab/my-website/`. Men hvis du åpner nettsiden agenten nettopp bygget og ser nøye etter, vil du ofte legge merke til typiske KI uvaner. Språkmodeller elsker å strø rundt seg med små badge merker over overskrifter, tankestreker (`—`) i løpende tekst, tunge skygger på kort og generisk reklametekst.
+I Lab 1 fungerte `AGENTS.md` utmerket fordi reglene var korte og låste selve arkitekturen i `lab/my-website/`. Men hvis du åpner nettsiden agenten nettopp bygget og ser nøye etter, vil du ofte legge merke til typiske KI uvaner. Språkmodeller elsker å strø rundt seg med små badges over overskrifter, tankestreker (`—`) i løpende tekst, tunge skygger på kort og generisk reklametekst.
 
 Fristelsen er å lime tretti nye punkter om design og språk rett inn i `AGENTS.md`. Gjør du det, er du tilbake i fellen fra leksjon 1 der hele kontekstvinduet fylles opp av stilregler på hver eneste melding. I tillegg må du kopiere de samme reglene manuelt inn i neste prosjekt.
 

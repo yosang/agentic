@@ -51,7 +51,7 @@ kortskygger). Denne ferdigheten strammer inn både design og tekst.
   og produktkort som bare gjentar åpenbar informasjon.
 - Unngå tunge `box-shadow` effekter på kort. Bruk heller rolige overflater,
   tynne `1px` rammer og tydelig luft mellom elementer.
-- Hold overskrifter rene uten kolon delte titler (skriv `Mine produkter`
+- Hold overskrifter rene uten titler med kolon (skriv `Mine produkter`
   fremfor `Oversikt: Mine produkter`).
 
 ## Regler for tekst
