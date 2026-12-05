@@ -47,4 +47,4 @@ Hvis du vil gjennom det kjapt, klarer du hele kurset på en rolig helg. Tar du d
 
 Du kan lese og krysse av gjennom hele workshopen på [agentic.yosmel.no](https://agentic.yosmel.no). Progresjonen lagres automatisk i nettleseren din via `localStorage`.
 
-For å løse de praktiske oppgavene i `lab/` og teste mot `demo-app/`, forker du prosjektet til din egen GitHub konto. Neste leksjon tar deg steg for steg gjennom fork, synkronisering og hvordan du sender inn feilmeldinger eller forbedringer.
+Før vi forker prosjektet og rigger verktøyene, ser vi i neste leksjon på selve grunnen til at denne workshopen finnes, og hvorfor ekte programvareutvikling krever langt mer enn en lang chat.

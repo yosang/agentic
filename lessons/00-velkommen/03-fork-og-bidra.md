@@ -1,7 +1,7 @@
 ---
 title: "Åpen kildekode arbeidsflyt"
 description: "Slik forker du prosjektet til din egen GitHub konto, holder kopien oppdatert, og bidrar tilbake med Issues og Pull Requests."
-order: 2
+order: 3
 duration: "6 min"
 kind: "fagstoff"
 ---

@@ -1,16 +1,16 @@
 ---
 title: "Den mentale modellen"
-description: "Hvorfor et stort kontekstvindu skaper støy, og hvordan du fordeler arbeidet rent mellom chat, AGENTS.md, verktøy og Agent Skills."
+description: "Hvordan du unngår overfylte regelbøker på disk, og fordeler arbeidet rent mellom chat, AGENTS.md, skript og Agent Skills."
 order: 1
-duration: "6 min"
+duration: "5 min"
 kind: "fagstoff"
 ---
 
-## Kontekstvinduet har en pris
+## Unngå den overfylte regelboken
 
-En språkmodell husker ingenting fra forrige samtale, og i samtalen du har åpen nå har den et begrenset kontekstvindu. Alt du laster inn på forhånd konkurrerer om oppmerksomheten med selve koden agenten skal skrive eller feilsøke.
+I oppstartsdelen så vi hvorfor regler i en lang chat drukner etter noen runder. Når utviklere først flytter reglene over på disk, går mange rett i neste felle og samler absolutt alt i en eneste enorm instruksjonsfil.
 
-Legger du inn en instruksjonsfil på 500 linjer ved oppstart, må modellen lese alle 500 linjene på hver eneste melding, selv når du bare ber den flytte en knapp. Når kritiske arkitekturkrav ligger begravd sammen med tretti små stilpreferanser, mister modellen fokus, glemmer viktige sjekker eller skriver unødvendig komplisert kode.
+Legger du inn en fil på 500 linjer som lastes fast ved oppstart, må modellen lese alle 500 linjene på hver eneste melding, selv når du bare ber den flytte en knapp. Da får du den samme støyen som i en lang chat, der viktige arkitekturkrav drukner blant tretti små stilpreferanser.
 
 ## Tre verktøy med hver sin jobb
 
