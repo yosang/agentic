@@ -394,12 +394,17 @@ a {
 
 .lesson-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 4px 12px;
   font-size: 0.8125rem;
   font-family: var(--font-mono), monospace;
   color: var(--ink-muted);
   margin-bottom: 10px;
+}
+
+.lesson-meta span {
+  white-space: nowrap;
 }
 
 .lesson-title {
@@ -409,6 +414,7 @@ a {
   line-height: 1.1;
   letter-spacing: -0.025em;
   text-wrap: balance;
+  overflow-wrap: break-word;
   margin: 0 0 12px;
 }
 
@@ -422,7 +428,8 @@ a {
 /* Markdown prose */
 
 .prose {
-  max-width: 62ch;
+  max-width: min(62ch, 100%);
+  min-width: 0;
   color: var(--ink-soft);
 }
 
@@ -435,6 +442,7 @@ a {
   color: var(--ink);
   margin: 2.25rem 0 0.75rem;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 .prose h3 {
@@ -444,11 +452,13 @@ a {
   letter-spacing: -0.015em;
   color: var(--ink);
   margin: 1.75rem 0 0.5rem;
+  overflow-wrap: break-word;
 }
 
 .prose p {
   margin: 0 0 1.1rem;
   text-wrap: pretty;
+  overflow-wrap: break-word;
 }
 
 .prose strong {
@@ -464,6 +474,7 @@ a {
 
 .prose li {
   margin-bottom: 0.45rem;
+  overflow-wrap: break-word;
 }
 
 .prose a {
@@ -471,6 +482,7 @@ a {
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-color: var(--line-strong);
+  overflow-wrap: break-word;
 }
 
 .prose a:hover {
@@ -484,6 +496,7 @@ a {
   color: var(--ink);
   padding: 2px 5px;
   border-radius: 3px;
+  overflow-wrap: anywhere;
 }
 
 .prose pre {
@@ -493,6 +506,8 @@ a {
   color: #f3f2ee;
   border-radius: 4px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
   font-size: 0.84rem;
   line-height: 1.55;
 }
@@ -502,6 +517,7 @@ a {
   color: inherit;
   padding: 0;
   font-size: inherit;
+  overflow-wrap: normal;
 }
 
 .prose blockquote {
@@ -547,10 +563,20 @@ a {
   margin-bottom: 0;
 }
 
+.prose .table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.5rem 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
 .prose table {
   width: 100%;
   border-collapse: collapse;
-  margin: 1.5rem 0;
+  margin: 0;
   font-size: 0.9rem;
 }
 
@@ -562,10 +588,20 @@ a {
   vertical-align: top;
 }
 
+.prose tr:last-child td {
+  border-bottom: none;
+}
+
 .prose th {
   color: var(--ink);
   font-weight: 550;
   background: var(--canvas);
+}
+
+.prose td code,
+.prose th code {
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 .prose img {
@@ -809,8 +845,75 @@ a {
     z-index: 35;
   }
 
+  .main {
+    padding: 1.25rem 1rem;
+  }
+
+  .reading-stage {
+    padding: 1.5rem 1.25rem;
+  }
+
   .pager {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pager-spacer {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .main {
+    padding: 0;
+  }
+
+  .reading-stage {
+    border: none;
+    border-radius: 0;
+    padding: 1.5rem 1.125rem 2.5rem;
+  }
+
+  .lesson-header {
+    padding-bottom: 20px;
+    margin-bottom: 22px;
+  }
+
+  .lesson-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px 6px;
+  }
+
+  .lesson-row-left {
+    align-items: flex-start;
+  }
+
+  .lesson-row-meta {
+    padding-left: 28px;
+  }
+
+  .prose pre {
+    padding: 14px;
+    font-size: 0.8rem;
+  }
+
+  .prose blockquote,
+  .prose details {
+    padding: 12px 14px;
+  }
+
+  .prose table {
+    font-size: 0.84rem;
+  }
+
+  .prose th,
+  .prose td {
+    padding: 8px 10px;
+  }
+
+  .read-toggle {
+    width: 100%;
   }
 }
 

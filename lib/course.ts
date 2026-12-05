@@ -130,7 +130,10 @@ export function getLessonBySlug(sectionSlug: string, lessonSlug: string): Lesson
 
   const { content } = matter(fs.readFileSync(filePath, "utf8"));
   const rawHtml = marked.parse(content, { async: false });
-  const html = rawHtml.replace(/<img (?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async" ');
+  const html = rawHtml
+    .replace(/<img (?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async" ')
+    .replace(/<table(\s[^>]*)?>/g, '<div class="table-wrap"><table$1>')
+    .replace(/<\/table>/g, "</table></div>");
 
   return {
     ...summary,

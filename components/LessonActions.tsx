@@ -37,7 +37,7 @@ export function LessonActions({ lessonId, prev, next }: LessonActionsProps) {
             <span className="pager-title">{prev.title}</span>
           </Link>
         ) : (
-          <div />
+          <div className="pager-spacer" />
         )}
 
         {next ? (
