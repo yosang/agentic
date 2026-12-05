@@ -12,7 +12,7 @@ I Modul 2 bygde du verktøy som kontrollerer koden *etter* at den er skrevet. Me
 
 I GitHub guiden deler ingeniøren Shishir Tewari hvordan teamet hans hos Procore løste dette med en arkitektur han kalte **Data Forge**. Selv om teamet hans bygde datapipelines, passer selve grepet rett inn i vanlige webprosjekter.
 
-Hele oppsettet hviler på én regel. Ingen av ferdighetene inneholder prosjektnavn, mappenavn eller domeneord fra akkurat din app. Alt som er spesifikt for prosjektet ligger i en egen manifestfil på disk som ferdighetene slår opp i når de kjører.
+Hele oppsettet hviler på en fast regel. Ingen av ferdighetene inneholder prosjektnavn, mappenavn eller domeneord fra akkurat din app. Alt som er spesifikt for prosjektet ligger i en egen manifestfil på disk som ferdighetene slår opp i når de kjører.
 
 En god tommelfingerregel avgjør om du har trukket grensen riktig. Kan du gi ferdighetsmappen din til en medelev på et helt annet prosjekt uten å endre en eneste linje i `SKILL.md`, har du truffet blink.
 
@@ -23,7 +23,7 @@ En god tommelfingerregel avgjør om du har trukket grensen riktig. Kan du gi fer
 | **Skann fremfor å skrive for hånd** | Et lite skript undersøker kodebasen og lager manifestet automatisk fremfor at du skriver konfigurasjon manuelt | `project-init` som leser `package.json` og mappestrukturen i et vilkårlig prosjekt |
 | **Faste kommandoer fra manifestet** | Ferdighetene gjetter aldri om et prosjekt bruker Vitest, Jest eller Node sin testkjører, men leser fasiten fra manifestet | Manifestfeltene `commands.test`, `commands.format` og `commands.build` |
 | **Referansefiler ved behov** | Detaljerte oppskrifter ligger i `references/` og åpnes kun i den fasen agenten faktisk befinner seg i | Egne filer i `references/` for Fase 1, Fase 2 og Fase 3 |
-| **Kontekstbudsjett** | Kvaliteten faller merkbart når kontekstvinduet passerer 50 prosent, så større funksjoner deles opp i korte steg med stoppunkt | En 3 fasers `feature-slice` ferdighet som krever godkjent plan før koding |
+| **Kontekstbudsjett** | Kvaliteten faller merkbart når kontekstvinduet passerer 50 prosent, så større funksjoner deles opp i korte steg med stoppunkt | En 3 fasers `feature-slice` ferdighet som krever godkjent plan før kode skrives |
 
 ## Hvorfor kontekstbudsjettet avgjør kodekvaliteten
 

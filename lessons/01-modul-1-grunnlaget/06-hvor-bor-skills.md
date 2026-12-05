@@ -10,7 +10,7 @@ kind: "lab"
 
 I Lab 2 måtte du skrive `Bruk lab/skills/clean-ui` i chatten. Årsaken er enkel. Mappen `lab/skills/` er bare vår egen øvingsmappe i denne workshopen, ikke en standard sti som kodeeditoren skanner ved oppstart.
 
-For at en agent skal oppdage en ferdighet helt av seg selv (uten at du nevner den i chatten og uten å lime den inn i `AGENTS.md`), må den ligge i `.agents/skills/` helt i roten av prosjektet du har åpent.
+For at en kodeeditor som Antigravity eller VS Code med GitHub Copilot skal oppdage en ferdighet ved oppstart (uten at du nevner den i chatten og uten å lime den inn i `AGENTS.md`), må den ligge i `.agents/skills/` i roten av mappen du har åpent som workspace. Editorene skanner nemlig fra det åpne workspacet og oppover mot repo roten, aldri nedover i undermapper.
 
 ## Prøv det selv på my-website
 
@@ -47,17 +47,15 @@ my-website/
 └── AGENTS.md
 ```
 
-### Steg 3. Lag siden på nytt i en ny chat
+### Steg 3. Åpne my-website som workspace og lag siden på nytt
 
-Start en ny chat og send nøyaktig denne bestillingen, helt uten å nevne verken `AGENTS.md` eller `clean-ui`.
+> **Bytt workspace for denne testen.** Åpne mappen **`lab/my-website/` som eget workspace** i editoren (`File` og `Open Folder` på `lab/my-website`), slik at editoren leser `.agents/skills/` ved oppstart akkurat som i et vanlig frittstående prosjekt.
 
-> Lag en enkel produktside inne i `lab/my-website/` med header, introduksjon med to knapper, et rutenett med fire kort, et sidefelt og en footer.
+Start en ny chat og send denne bestillingen, helt uten å nevne mappenavn, `AGENTS.md` eller `clean-ui`.
 
-Se hva som skjer. Agenten finner selv både `AGENTS.md` og `.agents/skills/clean-ui/SKILL.md` og bygger modulær CSS uten badges, tankestreker og pynt på første forsøk.
+> Lag en enkel produktside med header, introduksjon med to knapper, et rutenett med fire kort, et sidefelt og en footer.
 
-![Agenten finner både AGENTS.md og SKILL.md i lab/my-website helt uten at du nevner dem i bestillingen](/images/agents-and-skill-auto.jpg)
-
-> Åpner du `lab/my-website/` som eget workspace i editoren (slik du gjør i vanlige egne prosjekter), trenger du ikke engang nevne mappenavnet. Da holder det med *"Lag en enkel produktside med header, introduksjon med to knapper, et rutenett med fire kort, et sidefelt og en footer."* Det er også slik automatisk oppdagelse fungerer under panseret, ettersom både Antigravity og VS Code med GitHub Copilot leter etter `.agents/` og `AGENTS.md` fra det åpne workspacet og **oppover** mot repo roten, ikke nedover i undermapper. I ekte prosjekter bør derfor `.agents/` alltid ligge i roten av prosjektet du har åpent.
+Se hva som skjer. Ved oppstart leste editoren `name` og `description` fra `.agents/skills/clean-ui/SKILL.md`. Når den ser at du ber om en nettside, åpner den selv resten av `clean-ui/SKILL.md` sammen med `AGENTS.md` og bygger modulær CSS uten badges, tankestreker og pynt på første forsøk.
 
 ## Hvorfor ikke bare skrive en vanlig prompt
 
@@ -87,3 +85,5 @@ Globale ferdigheter har likevel en viktig tradeoff. Hver globale ferdighet laste
 | **Globalt (`~/.gemini/config/skills/`)** | Virker overalt uten oppsett per prosjekt | Spiser litt kontekst i alle prosjekter og kan aktiveres der den ikke hører hjemme | Hold deg til maks 2 til 4 helt generelle personlige ferdigheter du alltid vil ha |
 
 For å slippe å lete etter ferdighetene dine senere, er det smart å samle dem i ett eget lite GitHub prosjekt (for eksempel `ditt-brukernavn/skills`). Når du starter et nytt skoleprosjekt eller kundeprosjekt, kopierer du bare inn de 1 til 2 mappene du faktisk trenger ned i `.agents/skills/`.
+
+> **Før du går videre.** Åpne hovedmappen **`agentic` som aktivt workspace** igjen i editoren før du går til siste leksjon i Modul 1.

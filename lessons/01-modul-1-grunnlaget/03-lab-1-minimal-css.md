@@ -43,7 +43,7 @@ Bygg ren, semantisk HTML og modulær CSS uten JavaScript eller eksterne rammever
 - `css/styles.css` skal kun inneholde `@import url(...)` linjer, ingen direkte CSS regler.
 - Legg grunnmuren (`variables.css`, `reset.css` og `layout.css`) i `css/imports/`, og del opp komponenter i egne CSS filer under `css/`.
 - Samle farger, avstander og avrunding som CSS variabler i `:root` i `variables.css` og bruk dem konsekvent.
-- Skriv mobile-first og responsiv CSS, inkludert en enkel navigasjon som fungerer på både mobil og desktop uten JavaScript.
+- Skriv mobile first og responsiv CSS, inkludert en enkel navigasjon som fungerer på både mobil og desktop uten JavaScript.
 ```
 
 Hele filen er på ti linjer. Legg merke til hva vi bevisst *ikke* skriver. Vi detaljstyrer verken variabelnavn, pikselverdier eller akkurat hvordan mobilmenyen kodes. Agenten får frihet til å løse detaljene selv innenfor de faste rammene.

@@ -42,7 +42,7 @@ description: >-
 # clean-ui
 
 Språkmodeller faller lett tilbake på de samme visuelle og språklige vanene
-(små pynte-badges over overskrifter, tankestreker i brødtekst og tunge
+(små pyntemerker over overskrifter, tankestreker i brødtekst og tunge
 kortskygger). Denne ferdigheten strammer inn både design og tekst.
 
 ## Regler for grensesnitt og CSS

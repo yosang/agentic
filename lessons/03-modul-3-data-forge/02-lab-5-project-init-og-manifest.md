@@ -152,7 +152,7 @@ Kjør først skriptet mot `demo-app/` og lagre resultatet til `lab/manifests/dem
 node lab/skills/project-init/scripts/discover.mjs demo-app lab/manifests/demo-app.manifest.json
 ```
 
-Åpne den genererte filen `lab/manifests/demo-app.manifest.json`. Der ser du hele profilen til øvingsappen (inkludert `.agents/` og `proof.json` hvis du fullførte slutten av Modul 2):
+Åpne den genererte filen `lab/manifests/demo-app.manifest.json`. Der ser du hele profilen til øvingsappen (inkludert `.agents/` og `proof.json` hvis du fullførte slutten av Modul 2).
 
 ```json
 {
@@ -182,7 +182,7 @@ node lab/skills/project-init/scripts/discover.mjs demo-app lab/manifests/demo-ap
 }
 ```
 
-Test deretter nøyaktig det samme skriptet mot roten av selve kursportalen (`.`) uten å lagre til fil:
+Test deretter nøyaktig det samme skriptet mot roten av selve kursportalen (`.`) uten å lagre til fil.
 
 ```bash
 node lab/skills/project-init/scripts/discover.mjs .

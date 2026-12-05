@@ -129,7 +129,8 @@ export function getLessonBySlug(sectionSlug: string, lessonSlug: string): Lesson
   if (!fs.existsSync(filePath)) return null;
 
   const { content } = matter(fs.readFileSync(filePath, "utf8"));
-  const html = marked.parse(content, { async: false });
+  const rawHtml = marked.parse(content, { async: false });
+  const html = rawHtml.replace(/<img (?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async" ');
 
   return {
     ...summary,

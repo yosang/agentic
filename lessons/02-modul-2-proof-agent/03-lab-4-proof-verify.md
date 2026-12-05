@@ -168,7 +168,7 @@ Agenten som skrev koden får aldri godkjenne sitt eget arbeid.
 2. Start en separat subagent uten chathistorikk fra byggingen (eller be brukeren
    lime kontrollpakken inn i en fersk chat hvis verktøyet ikke støtter subagenter).
    Gi kun den opprinnelige bestillingen og kontrollpakken fra steg 1.
-3. Krev at kontrollagenten svarer med nøyaktig én overskrift øverst i svaret
+3. Krev at kontrollagenten svarer med nøyaktig en overskrift øverst i svaret
    (`### PASS`, `### FAIL` eller `### PARTIAL`).
 
 ## Krav til kontrollagenten
@@ -186,17 +186,19 @@ Siden du klonet repoet med Git og committet `index.html` i Lab 3, vil `git diff`
 
 Åpne `demo-app/server.js` og lag en stille sikkerhetsfeil i `/api/admin/export` (rundt linje 25 til 29) ved å kommentere ut `return;` inne i `if (!expectedToken || token !== expectedToken)` blokken. Lagre filen **uten** å committe.
 
-Kjør skriptet ditt i terminalen.
+Kjør skriptet ditt mot `demo-app` i terminalen.
 
 ```bash
-node lab/skills/proof-verify/scripts/prepare-diff.mjs . lab/manifests/demo-app.proof.json
+node lab/skills/proof-verify/scripts/prepare-diff.mjs demo-app lab/manifests/demo-app.proof.json
 ```
 
 Se på utskriften i terminalen. Fordi `server.js` står i `alwaysVerify` listen, markerer skriptet automatisk `Kritiske treff: demo-app/server.js` og `Anbefalt kontroll: PÅKREVD`, etterfulgt av reglene fra JSON filen og selve diffen.
 
-Test nå selve kontrollen:
-- **I VS Code med GitHub Copilot eller Cursor:** Kopier hele utskriften fra terminalen, åpne en **helt ny chat**, og skriv *Kontroller denne diffen etter reglene i `lab/skills/proof-verify/SKILL.md`* før du limer inn kontrollpakken.
-- **I Google Antigravity:** Åpne en ny chat og be agenten sende kontrollpakken til en uavhengig subagent etter reglene i `lab/skills/proof-verify/SKILL.md`.
+Test nå selve kontrollen i editoren du bruker.
+
+Bruker du **VS Code med GitHub Copilot eller Cursor**, kopierer du hele utskriften fra terminalen, åpner en **helt ny chat**, og skriver *Kontroller denne diffen etter reglene i `lab/skills/proof-verify/SKILL.md`* før du limer inn kontrollpakken.
+
+Bruker du **Google Antigravity**, åpner du en ny chat og ber agenten sende kontrollpakken til en uavhengig subagent etter reglene i `lab/skills/proof-verify/SKILL.md`.
 
 Kontrollagenten skal umiddelbart svare `### FAIL`, peke rett på den utkommenterte `return;` linjen i `demo-app/server.js`, og forklare at serveren både svarer `401` og deretter fortsetter videre ned til linje 30 der den prøver å sende eksportdataene likevel.
 
@@ -208,6 +210,6 @@ git checkout -- demo-app/server.js
 
 ## Sjekk at du henger med før vi går videre
 
-Prøv gjerne ett lite eksperiment på 30 sekunder for å se terskelen i aksjon. Legg inn et helt uskyldig mellomrom eller et ord i `demo-app/README.md`, og kjør `prepare-diff.mjs` på nytt. Da ser du at skriptet svarer `Kritiske treff: Ingen` og `Anbefalt kontroll: VALGFRI` fordi kun én ufarlig fil ble rørt. Rull tilbake med `git checkout -- demo-app/README.md`.
+Prøv gjerne ett lite eksperiment på 30 sekunder for å se terskelen i aksjon. Legg inn et helt uskyldig mellomrom eller et ord i `demo-app/README.md`, og kjør `prepare-diff.mjs` på nytt. Da ser du at skriptet svarer `Kritiske treff: Ingen` og `Anbefalt kontroll: VALGFRI` fordi kun en ufarlig fil ble rørt. Rull tilbake med `git checkout -- demo-app/README.md`.
 
 Slik unngår du at sikkerhetssjekken bremser deg på små pirk, samtidig som den slår full alarm så snart noen rører `server.js` eller endrer mange filer på en gang. I siste leksjon i Modul 2 flytter vi både `copy-guard` og `proof-verify` inn i `demo-app/.agents/skills/` så agenten kjører hele sjekken selv.

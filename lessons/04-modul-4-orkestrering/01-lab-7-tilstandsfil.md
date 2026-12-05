@@ -1,6 +1,6 @@
 ---
 title: "Lab 7. Tilstandsfil og fasesjekk"
-description: "Bygg en mekanisk fasesjekk med tilstandsfil (verify-phase.mjs), og koble feature-slice sammen med proof-verify i én sammenhengende kjede."
+description: "Bygg en mekanisk fasesjekk med tilstandsfil (verify-phase.mjs), og koble feature-slice sammen med proof-verify i en sammenhengende kjede."
 order: 1
 duration: "35 min"
 kind: "lab"
@@ -75,19 +75,19 @@ process.exit(0);
 
 ## Steg 3. Test både rød og grønn fasesjekk
 
-Prøv først å starte Fase 2 før det finnes noen tilstandsfil på disk:
+Prøv først å starte Fase 2 før det finnes noen tilstandsfil på disk.
 
 ```bash
 node lab/skills/feature-slice/scripts/verify-phase.mjs add-task-api 2
 ```
 
-Skriptet nekter og avslutter med exit kode `1`:
+Skriptet nekter og avslutter med exit kode `1`.
 
 ```text
 STOPP. Fant ingen tilstandsfil for "add-task-api". Kjør Fase 1 først.
 ```
 
-Opprett nå filen `lab/.build-state/add-task-api.json` for å simulere en godkjent Fase 1:
+Opprett nå filen `lab/.build-state/add-task-api.json` for å simulere en godkjent Fase 1.
 
 ```json
 {
@@ -98,13 +98,13 @@ Opprett nå filen `lab/.build-state/add-task-api.json` for å simulere en godkje
 }
 ```
 
-Kjør kommandoen på nytt:
+Kjør kommandoen på nytt.
 
 ```bash
 node lab/skills/feature-slice/scripts/verify-phase.mjs add-task-api 2
 ```
 
-Nå svarer terminalen med grønt lys:
+Nå svarer terminalen med grønt lys.
 
 ```text
 PASS. Klar for Fase 2 på "add-task-api".
@@ -120,14 +120,14 @@ Til vanlig skal *ikke* du sitte og skrive disse filene for hånd. Når en agent 
 
 Legg inn disse korte punktene i de tre fasefilene under `lab/skills/feature-slice/references/`.
 
-Nederst i `phase-1-plan.md` (etter punkt 4):
+Legg dette punktet nederst i `phase-1-plan.md` (etter punkt 4).
 
 ```markdown
 5. Når brukeren har godkjent planen, opprett `lab/.build-state/<build-id>.json`
    med `"completedPhases": [1]` og en kort oppsummering i `"approvedPlan"`.
 ```
 
-Øverst og nederst i `phase-2-build.md`:
+Legg disse punktene øverst og nederst i `phase-2-build.md`.
 
 ```markdown
 0. Kjør `node lab/skills/feature-slice/scripts/verify-phase.mjs <build-id> 2`
@@ -139,7 +139,7 @@ Nederst i `phase-1-plan.md` (etter punkt 4):
    før du går videre til Fase 3.
 ```
 
-Øverst i `phase-3-verify.md`:
+Legg dette punktet øverst i `phase-3-verify.md`.
 
 ```markdown
 0. Kjør `node lab/skills/feature-slice/scripts/verify-phase.mjs <build-id> 3`
@@ -148,24 +148,24 @@ Nederst i `phase-1-plan.md` (etter punkt 4):
 
 ## Steg 5. Koble feature-slice sammen med proof-verify
 
-Legg til ett siste punkt 5 nederst i `lab/skills/feature-slice/references/phase-3-verify.md`:
+Legg til ett siste punkt 5 nederst i `lab/skills/feature-slice/references/phase-3-verify.md`.
 
 ```markdown
 5. Når alle tester i manifestet har bestått, kjør `proof-verify` ferdigheten
    (`prepare-diff.mjs`) og gjennomfør uavhengig kontroll før du foreslår commit.
 ```
 
-Med den ene linjen har du bundet sammen planlegging, mekanisk fasesjekk, fokusert bygging, formatering, automatiske tester og uavhengig kontroll i én sammenhengende kjede.
+Med den ene linjen har du bundet sammen planlegging, mekanisk fasesjekk, fokusert bygging, formatering, automatiske tester og uavhengig kontroll i en sammenhengende kjede.
 
 ## Steg 6. Test hele kjeden mot demo-app
 
 Slett først den simulerte testfilen `lab/.build-state/add-task-api.json` fra Steg 3 slik at mappen er helt tom før testen.
 
-Start en **ny chat** i rotmappen `agentic` og send denne bestillingen:
+Start en **ny chat** i rotmappen `agentic` og send denne bestillingen.
 
 > Bruk `lab/skills/feature-slice` til å legge til støtte for å filtrere oppgaver på `done=true` eller `done=false` i `GET /api/tasks` i `demo-app`.
 
-Følg med på at alle leddene i kjeden slår inn etter tur:
+Følg med på at alle leddene i kjeden slår inn etter tur.
 
 1. I Fase 1 foreslår agenten en kort plan og stopper for godkjenning.
 
@@ -183,29 +183,29 @@ Følg med på at alle leddene i kjeden slår inn etter tur:
 
 ![Verifisert resultat med PASS fra verify-phase.mjs, tester og uavhengig proof-verify kontroll](/images/lab-7-verified-pass.jpg)
 
-Ta en titt inne i `lab/.build-state/`. Der ligger sporet agenten selv opprettet og oppdaterte underveis:
+Ta en titt inne i `lab/.build-state/`. Der ligger sporet agenten selv opprettet og oppdaterte underveis.
 
 ```json
 {
   "buildId": "filter-tasks-done",
   "completedPhases": [1, 2, 3],
-  "approvedPlan": "Legg til valgfri query-parameter ?done=true|false på GET /api/tasks i demo-app/server.js, returner 400 ved ugyldig verdi, og legg til tester i demo-app/test.mjs."
+  "approvedPlan": "Legg til valgfri query parameter ?done=true|false på GET /api/tasks i demo-app/server.js, returner 400 ved ugyldig verdi, og legg til tester i demo-app/test.mjs."
 }
 ```
 
-Tenk deg hvordan dette fungerer på en travel studiedag. Du godkjenner Fase 1 før lunsj, lukker editoren, og åpner en helt ny chat på kvelden. Da leser den nye chatten denne filen, ser nøyaktig hva som ble avtalt og hvilke faser som er fullført, og bygger videre uten at du trenger å forklare bakgrunnen på nytt. I større prosjekter legger man gjerne `.build-state/` i `.gitignore` slik at den fungerer som lokalt arbeidsminne mens man jobber.
+Tenk deg hvordan dette fungerer på en travel studiedag. Du godkjenner Fase 1 før lunsj, lukker editoren, og åpner en helt ny chat på kvelden. Da leser den nye chatten denne filen, ser nøyaktig hva som ble avtalt og hvilke faser som er fullført, og bygger videre uten at du trenger å forklare bakgrunnen på nytt. I større prosjekter legger man gjerne `.build-state/` i `.gitignore` slik at den fungerer som lokalt minne mens man jobber.
 
 ### Hvorfor dukket det ikke opp noen filterknapper på nettsiden
 
 Start gjerne serveren (`cd demo-app` og `npm start`) og se på `http://localhost:4000`. API endepunktet og testene er på plass, men grensesnittet ser helt likt ut som før!
 
-Forskjellen ligger i hvordan du formulerte bestillingen. På slutten av Modul 3 bestilte du på **brukernivå** (*"Legg til mulighet for å markere en oppgave som ferdig"*), mens du nå bestilte smalt på **API nivå** (*"filtrere oppgaver på `done=true` eller `done=false` i `GET /api/tasks`"*). Fordi `feature-slice` holder agenten strengt til den godkjente planen, rørte den kun `server.js` og `test.mjs` uten å finne på ubedte endringer i `public/index.html`. Vil du ha grensesnittet med i samme runde, ser du det allerede i Fase 1 planen før kodingen starter.
+Forskjellen ligger i hvordan du formulerte bestillingen. På slutten av Modul 3 bestilte du på **brukernivå** (*"Legg til mulighet for å markere en oppgave som ferdig"*), mens du nå bestilte smalt på **API nivå** (*"filtrere oppgaver på `done=true` eller `done=false` i `GET /api/tasks`"*). Fordi `feature-slice` holder agenten strengt til den godkjente planen, rørte den kun `server.js` og `test.mjs` uten å finne på ubedte endringer i `public/index.html`. Vil du ha grensesnittet med i samme runde, ser du det allerede i Fase 1 planen før agenten begynner å skrive kode.
 
 ## Utfordring. Gjør det selvgående inne i demo-app
 
 Nå er det din tur til å koble dette sammen uten en ferdig klipp og lim oppskrift! Du skal flytte den oppgraderte `feature-slice` ferdigheten inn i `demo-app/.agents/skills/` og teste forskjellen med en bestilling på **brukernivå**.
 
-1. Rull først tilbake kun API testen fra Steg 6 slik at `demo-app/` står tilbake på det commitede utgangspunktet ditt fra slutten av Modul 3:
+1. Rull først tilbake kun API testen fra Steg 6 slik at `demo-app/` står tilbake på det commitede utgangspunktet ditt fra slutten av Modul 3.
 
 ```bash
 git checkout -- demo-app
@@ -213,11 +213,11 @@ git checkout -- demo-app
 
 2. Kopier den oppdaterte `lab/skills/feature-slice` mappen inn i `demo-app/.agents/skills/` med `Copy-Item -Recurse -Force lab/skills/feature-slice demo-app/.agents/skills/` (PowerShell) eller `cp -r lab/skills/feature-slice demo-app/.agents/skills/` (Mac og Linux). Dette bygger videre på oppsettet fra [Sett opp ferdighetene i demo-app](/lessons/02-modul-2-proof-agent/04-sett-opp-i-demo-app) og [Selvgående byggeflyt i demo-app](/lessons/03-modul-3-data-forge/06-selvgaende-byggeflyt).
 
-> **Lite hint.** Sjekk stiene på to steder i kopien under `demo-app/.agents/skills/feature-slice/`: inne i `scripts/verify-phase.mjs` (slik at `path.resolve(".build-state", ...)` peker til `.build-state/` inne i `demo-app/` fremfor `lab/.build-state/`), og i de tre fasefilene under `references/` (som nå skal peke til `.agents/skills/...` og `.build-state/...`).
+> **Lite hint.** Sjekk stiene på to steder i kopien under `demo-app/.agents/skills/feature-slice/`, både inne i `scripts/verify-phase.mjs` (slik at `path.resolve(".build-state", ...)` peker til `.build-state/` inne i `demo-app/` fremfor `lab/.build-state/`) og i de tre fasefilene under `references/` (som nå skal peke til `.agents/skills/...` og `.build-state/...`).
 
 <details>
   <summary>Står du fast? Sjekk fasiten for stiene her</summary>
-  <p>Disse fire endringene inne i <code>demo-app/.agents/skills/feature-slice/</code> gjør kopien helt uavhengig av <code>lab/</code>:</p>
+  <p>Disse fire endringene inne i <code>demo-app/.agents/skills/feature-slice/</code> gjør kopien helt uavhengig av <code>lab/</code>.</p>
   <ol>
     <li>I <code>scripts/verify-phase.mjs</code> endrer du <code>statePath</code> linjen til <code>const statePath = path.resolve(".build-state", `${buildId}.json`);</code></li>
     <li>I <code>references/phase-1-plan.md</code> peker punkt 5 til <code>.build-state/&lt;build-id&gt;.json</code></li>
@@ -226,7 +226,7 @@ git checkout -- demo-app
   </ol>
 </details>
 
-3. Åpne **`demo-app/` som eget workspace** i editoren, start en **helt ny chat**, og send denne brukerbestillingen uten å nevne verken `GET /api/tasks`, tilstandsfil, `verify-phase.mjs` eller faser:
+3. Åpne **`demo-app/` som eget workspace** i editoren, start en **helt ny chat**, og send denne brukerbestillingen uten å nevne verken `GET /api/tasks`, tilstandsfil, `verify-phase.mjs` eller faser.
 
 > Legg til mulighet for å filtrere oppgaver på alle, aktive og ferdige.
 
@@ -238,11 +238,11 @@ Se på Fase 1 planen nå. Når du beskriver behovet fra brukerens ståsted, tar 
 
 ## Hva er egentlig vitsen med alt dette oppsettet
 
-Jeg vet hva du kanskje tenker nå: *"Det er mye konfigurasjon, og det tar lang tid å sette opp for en så liten app. Hva er egentlig vitsen?"*
+Jeg vet hva du kanskje tenker nå. *"Det er mye konfigurasjon, og det tar lang tid å sette opp for en så liten app. Hva er egentlig vitsen?"*
 
-I en liten øvingsapp på et par hundre linjer er det helt naturlig å kjenne på det. Gevinsten merker du først når kodebasen vokser:
+I en liten øvingsapp på et par hundre linjer er det helt naturlig å kjenne på det. Gevinsten merker du først når kodebasen vokser.
 
-- **Du bygger verktøykassen én gang, og høster gevinsten hundre ganger.** Skriptene og malene tar du med deg fra prosjekt til prosjekt, mens hver nye funksjon etterpå bare krever en enkel setning.
+- **Du bygger verktøykassen en gang, og høster gevinsten hundre ganger.** Skriptene og malene tar du med deg fra prosjekt til prosjekt, mens hver nye funksjon etterpå bare krever en enkel setning.
 - **Du fanger stille feil før de blir dyre.** I et prosjekt med innlogging, database og tjue filer er det fort gjort for en agent å ødelegge noe gammelt mens den bygger noe nytt. En rask plan, tester og uavhengig diff kontroll tar et halvt minutt ekstra nå, men sparer deg for en hel kveld med feilsøking før innlevering.
 - **Kvaliteten slutter å avhenge av dagsformen.** Reglene bor i versjonskontroll fremfor i flyktige chatmeldinger, og gir samme resultat uansett hvem på gruppa som åpner neste chat.
 

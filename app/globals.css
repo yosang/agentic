@@ -519,11 +519,17 @@ a {
 
 .prose details {
   margin: 1.5rem 0;
-  padding: 12px 16px;
+  padding: 14px 18px;
   background: var(--canvas);
   border: 1px solid var(--line);
   border-radius: 4px;
   color: var(--ink);
+}
+
+.prose blockquote code,
+.prose details code {
+  background: var(--surface);
+  border: 1px solid var(--line);
 }
 
 .prose summary {

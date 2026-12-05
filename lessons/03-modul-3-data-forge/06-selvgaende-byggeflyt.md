@@ -32,7 +32,7 @@ Du trenger ikke kopiere over `lab/manifests/demo-app.manifest.json`. Siden `feat
 
 ## Steg 2. Oppdater skriptstien i demo-app/.agents/skills/project-init/SKILL.md
 
-Åpne kopien i `demo-app/.agents/skills/project-init/SKILL.md` og oppdater punkt 1 slik at den peker til skriptet og manifestet inne i `demo-app/`:
+Åpne kopien i `demo-app/.agents/skills/project-init/SKILL.md` og oppdater punkt 1 slik at den peker til skriptet og manifestet inne i `demo-app/`.
 
 ````markdown
 1. Kjør skriptet mot prosjektmappen.
@@ -46,11 +46,11 @@ node .agents/skills/project-init/scripts/discover.mjs . project.manifest.json
 
 > **Bytt workspace for denne testen.** Åpne **`demo-app/` som aktivt workspace** i editoren slik at alle ferdighetene i `demo-app/.agents/skills/` oppdages automatisk.
 
-Start en **helt ny chat** og send bare denne korte setningen, uten å nevne verken `feature-slice`, `project-init`, manifest, faser, Prettier eller tester:
+Start en **helt ny chat** og send bare denne korte setningen, uten å nevne verken `feature-slice`, `project-init`, manifest, faser, Prettier eller tester.
 
 > Legg til mulighet for å markere en oppgave som ferdig.
 
-Se hvordan ferdighetene du har bygget kobler seg på etter tur:
+Se hvordan ferdighetene du har bygget kobler seg på etter tur.
 
 1. Agenten oppdager `.agents/skills/feature-slice/SKILL.md` fordi du ber om en ny funksjon.
 2. Den ser at `project.manifest.json` mangler i `demo-app/`, kjører `project-init` (`discover.mjs`) selv og finner både `npm run format` og `npm test`.

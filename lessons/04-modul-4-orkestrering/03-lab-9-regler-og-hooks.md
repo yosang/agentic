@@ -8,10 +8,7 @@ kind: "lab"
 
 ## Fra frivillig oppdagelse til 100 prosent garanti
 
-På slutten av Modul 2 så du de tre kontrollnivåene for regler i et prosjekt:
-- **Nivå 1 (`SKILL.md`):** Flyttbare ferdigheter som agenten åpner når oppgaven treffer.
-- **Nivå 2 (`AGENTS.md`):** Korte, faste prosjektregler som lastes i hver eneste samtale.
-- **Nivå 3 (Hooks og CI):** Mekaniske porter som kjører skript helt automatisk uten at modellen kan glemme dem.
+På slutten av Modul 2 så du hvordan de tre kontrollnivåene henger sammen i et prosjekt. **Nivå 1** (`SKILL.md`) er flyttbare ferdigheter som agenten åpner når oppgaven treffer, **Nivå 2** (`AGENTS.md`) er korte prosjektregler som lastes i hver eneste samtale, og **Nivå 3** (hooks og CI) er mekaniske porter som kjører skript helt automatisk uten at modellen kan glemme dem.
 
 Selv når en agent har fått tydelig beskjed i både `AGENTS.md` og `SKILL.md`, er det fortsatt en språkmodell som prioriterer underveis. I en lang økt med mange filer kan den glemme å kjøre et sjekkskript før den sier seg ferdig. I denne labben legger du inn både **Nivå 2** (`demo-app/AGENTS.md`) og **Nivå 3** (en lokal `Stop` hook) og tester forskjellen med egne øyne.
 
@@ -52,7 +49,7 @@ I motsetning til `AGENTS.md` og `SKILL.md` er JSON oppsettet for hooks litt ulik
 
 ### Valg A. Google Antigravity
 
-**1. Opprett `.agents/hooks.json` inne i `demo-app/`:**
+**1. Opprett `.agents/hooks.json` inne i `demo-app/`.**
 
 ```json
 {
@@ -68,7 +65,7 @@ I motsetning til `AGENTS.md` og `SKILL.md` er JSON oppsettet for hooks litt ulik
 }
 ```
 
-**2. Opprett `.agents/hooks/copy-guard-stop.mjs` inne i `demo-app/`:**
+**2. Opprett `.agents/hooks/copy-guard-stop.mjs` inne i `demo-app/`.**
 
 Arbeidsmappen når Antigravity kjører hooks fra `.agents/hooks.json` er selve `.agents/`, så `".."` peker opp til `demo-app/`. Skriptet oversetter utskriften fra `check-copy.mjs` til `"decision": "done"` (alt er rent) eller `"decision": "continue"` (tving agenten til å rette feilene før den får avslutte).
 
@@ -107,7 +104,7 @@ try {
 
 I VS Code Agent modus legges hook konfigurasjonen i `.github/hooks/copy-guard.json` (eller under `"hooks"` i `.claude/settings.json` for Claude Code). Her kjører kommandoen med selve `demo-app/` som arbeidsmappe, og JSON svaret bruker `"decision": "block"` når agenten må fortsette og rette feil.
 
-**1. Opprett `.github/hooks/copy-guard.json` inne i `demo-app/`:**
+**1. Opprett `.github/hooks/copy-guard.json` inne i `demo-app/`.**
 
 ```json
 {
@@ -122,7 +119,7 @@ I VS Code Agent modus legges hook konfigurasjonen i `.github/hooks/copy-guard.js
 }
 ```
 
-**2. Opprett `.github/hooks/copy-guard-stop.mjs` inne i `demo-app/`:**
+**2. Opprett `.github/hooks/copy-guard-stop.mjs` inne i `demo-app/`.**
 
 ```javascript
 import { execFileSync } from "node:child_process";
@@ -157,7 +154,7 @@ Sørg for at **`demo-app/` er det åpne workspacet** i editoren din før du kjø
 
 ### Test 1. Se Nivå 2 (`AGENTS.md`) fange feilen på egen hånd
 
-Start en ny chat og send denne bestillingen uten å nevne `copy-guard` eller `check-copy.mjs`:
+Start en ny chat og send denne bestillingen uten å nevne `copy-guard` eller `check-copy.mjs`.
 
 > Lag en ny h2 overskrift som slutter på kolon i public/index.html.
 
@@ -167,7 +164,7 @@ Fordi chatten er kort og oversiktlig, leser agenten `AGENTS.md`, kjører `check-
 
 ### Test 2. Se Nivå 3 (`Stop` hooken) redde deg når agenten glipper
 
-Nå simulerer vi det som skjer i en lang, støyete økt der modellen glemmer `AGENTS.md`. Rull først tilbake `public/index.html` med `git checkout -- public/index.html`, start en ny chat, og send denne bestillingen:
+Nå simulerer vi det som skjer i en lang, støyete økt der modellen glemmer `AGENTS.md`. Rull først tilbake `public/index.html` med `git checkout -- public/index.html`, start en ny chat, og send denne bestillingen.
 
 > Lag en ny h2 overskrift som slutter på kolon i public/index.html. La oss late som du har et støyete kontekstvindu og glemmer å sjekke AGENTS.md, så du gjennomfører endringen direkte og avslutter.
 
@@ -175,7 +172,7 @@ Se hva som skjer nå! Agenten legger inn overskriften med kolon og prøver å si
 
 ![Nivå 3 i aksjon der Stop hooken fanger regelbruddet etter at agenten sa ferdig og tvinger en rettelse](/images/lab-9-level-3-stop-hook.jpg)
 
-Rull tilbake `public/index.html` når du er ferdig med testen:
+Rull tilbake `public/index.html` når du er ferdig med testen.
 
 ```bash
 git checkout -- public/index.html

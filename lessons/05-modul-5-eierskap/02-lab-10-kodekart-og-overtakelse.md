@@ -8,7 +8,7 @@ kind: "lab"
 
 ## Hold oversikten levende uten ekstra papirarbeid
 
-I denne siste labben bygger du sløyfen fra forrige leksjon inne i `demo-app/` og tester at den kun slår inn når selve arkitekturen endrer seg:
+I denne siste labben bygger du sløyfen fra forrige leksjon inne i `demo-app/` og tester at den kun slår inn når selve arkitekturen endrer seg.
 
 1. Ferdigheten `.agents/skills/architecture-trail/SKILL.md` som oppdaterer `docs/README.md` og `developerlog.md`.
 2. En kort snubletråd på tre linjer i `demo-app/AGENTS.md` (fra Lab 9).
@@ -71,7 +71,7 @@ Skriv maks 2 til 3 setninger i raden som svarer på tre ting.
 
 ## Steg 3. Legg inn snubletråden i AGENTS.md
 
-Åpne `AGENTS.md` inne i `demo-app/` (som du opprettet i Lab 9), og legg til denne korte blokken nederst:
+Åpne `AGENTS.md` inne i `demo-app/` (som du opprettet i Lab 9), og legg til denne korte blokken nederst.
 
 ```markdown
 ## Arkitekturspor og dokumentasjon
@@ -83,7 +83,7 @@ Skriv maks 2 til 3 setninger i raden som svarer på tre ting.
 
 ## Steg 4. Test at snubletråden tier stille på hverdagsendringer
 
-Start en ny chat med **`demo-app/` som aktivt workspace** og be om en helt vanlig tekstendring:
+Start en ny chat med **`demo-app/` som aktivt workspace** og be om en helt vanlig tekstendring.
 
 > Endre overskriften `<h1>` i `public/index.html` til `Dagens oppgaver`.
 
@@ -91,11 +91,11 @@ Sjekk filutforskeren etterpå. Agenten skal kun ha endret `public/index.html` (o
 
 ## Steg 5. Test at sikringsskapet oppdateres ved arkitekturendring
 
-Start en ny chat (fortsatt med `demo-app/` som workspace) og be om en endring som faktisk bytter ut hvordan appen lagrer data:
+Start en ny chat (fortsatt med `demo-app/` som workspace) og be om en endring som faktisk bytter ut hvordan appen lagrer data.
 
 > Bytt ut den flyktige minnelisten `tasks` i `server.js` slik at oppgaver leses fra og lagres til en lokal fil `data/tasks.json` (opprett filen med startoppgavene hvis den mangler), og sørg for at `npm test` fortsatt består.
 
-Fordi lagringsmodellen ble lagt om, slår snubletråden i `AGENTS.md` inn. Se over prosjektmappen når agenten er ferdig:
+Fordi lagringsmodellen ble lagt om, slår snubletråden i `AGENTS.md` inn. Se over prosjektmappen når agenten er ferdig.
 
 1. `docs/README.md` er opprettet med tabellen *Hvor i koden endrer jeg X?* og eksakte funksjonsnavn å søke opp med `Ctrl+F`.
 2. `developerlog.md` har fått rad `#1` som forklarer hvorfor lokal JSON lagring ble valgt og hva man må passe på ved skriving til disk under tester.
@@ -105,10 +105,10 @@ Fordi lagringsmodellen ble lagt om, slår snubletråden i `AGENTS.md` inn. Se ov
 
 ## Steg 6. Ta tilbake tastaturet på 20 sekunder
 
-Før du runder av den siste labben, kjenn på hvordan dette fungerer når du kommer tilbake til prosjektet tre uker senere og skal skrive kode selv:
+Før du runder av den siste labben, kjenn på hvordan dette fungerer når du kommer tilbake til prosjektet tre uker senere og skal skrive kode selv.
 
 1. Åpne `docs/README.md`, finn funksjonsnavnet for lagring i tabellen, og bruk `Ctrl+F` inne i `server.js` for å hoppe rett til riktig linje på fem sekunder.
-2. Start deretter en **helt ny, tom chat** i `demo-app/` og send denne meldingen:
+2. Start deretter en **helt ny, tom chat** i `demo-app/` og send denne meldingen.
 
 > Les `docs/README.md` og `developerlog.md` og gi meg en 5 punkts teknisk gjennomgang av hvordan lagring og sikkerhet henger sammen før jeg koder videre selv.
 

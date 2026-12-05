@@ -10,7 +10,7 @@ kind: "lab"
 
 Har du opplevd å be en KI agent om en ny funksjon, bare for å se den endre seks filer på rad med en datamodell du slett ikke ønsket deg?
 
-I denne labben bygger du ferdigheten `feature-slice` som tvinger frem en sunn arbeidsrytme i tre trinn. I stedet for å stappe alle reglene inn i én lang `SKILL.md`, legger vi oppskriften for hver fase i sin egen fil under `references/`.
+I denne labben bygger du ferdigheten `feature-slice` som tvinger frem en sunn arbeidsrytme i tre trinn. I stedet for å stappe alle reglene inn i en lang `SKILL.md`, legger vi oppskriften for hver fase i sin egen fil under `references/`.
 
 ```text
 lab/skills/feature-slice/
@@ -67,7 +67,7 @@ Bygg kun det som ble godkjent i Fase 1.
 
 1. Hold endringen liten og avgrenset (helst under 150 til 200 linjer).
 2. Ikke rydd eller skriv om urelatert kode i samme runde.
-3. Oppdater eller legg til minst én test som beviser at den nye funksjonen
+3. Oppdater eller legg til minst en test som beviser at den nye funksjonen
    virker.
 4. Gå direkte videre til Fase 3 når endringen er lagret på disk.
 ```
@@ -110,7 +110,7 @@ tilhørende fil under `lab/manifests/`). Hvis den ikke finnes, eller hvis
 `package.json` eller `discover.mjs` er nyere enn manifestet, kjør
 `project-init` (`discover.mjs`) først slik at manifestet alltid er oppdatert.
 
-## Faser som lastes én om gangen
+## Faser som lastes en om gangen
 
 | Fase | Fil som skal leses | Stoppunkt |
 | :--- | :--- | :--- |
@@ -129,7 +129,7 @@ Du trenger ikke engang nevne `demo-app.manifest.json` i meldingen. Agenten leser
 
 ![Fase 1 plan fra feature-slice der agenten leser manifestet og stopper før kode skrives](/images/feature-slice-phase-1.jpg)
 
-Følg med på hva som skjer når du svarer *kjør på* (eller tilpasser planen først hvis du vil ha noe annerledes):
+Følg med på hva som skjer når du svarer *kjør på* (eller tilpasser planen først hvis du vil ha noe annerledes).
 
 1. Agenten rørte ikke en eneste kodefil før du ga grønt lys.
 2. I Fase 2 implementerer den kun `POST /api/tasks` og legger til tester i `demo-app/test.mjs`.

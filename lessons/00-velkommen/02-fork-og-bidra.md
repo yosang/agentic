@@ -22,7 +22,7 @@ git clone https://github.com/<ditt-brukernavn>/agentic.git
 cd agentic
 ```
 
-3. Leser du kurset på [agentic.yosmel.no](https://agentic.yosmel.no), trenger du ikke installere noe mer i rotmappen og kan åpne `agentic` rett i editoren din. Vil du derimot kjøre selve kursportalen lokalt på `http://localhost:3000`, installerer du pakkene og starter utviklingsserveren:
+3. Leser du kurset på [agentic.yosmel.no](https://agentic.yosmel.no), trenger du ikke installere noe mer i rotmappen og kan åpne `agentic` rett i editoren din. Vil du derimot kjøre selve kursportalen lokalt på `http://localhost:3000`, installerer du pakkene og starter utviklingsserveren.
 
 ```bash
 npm install

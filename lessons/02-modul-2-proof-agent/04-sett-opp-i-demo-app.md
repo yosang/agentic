@@ -32,15 +32,15 @@ cp lab/manifests/demo-app.proof.json demo-app/proof.json
 
 ## Steg 2. Oppdater skriptstiene i kopiene under demo-app
 
-Når du åpner `demo-app/` som et eget prosjekt senere, skal ferdighetene peke til skriptene inne i `demo-app/.agents/skills/` fremfor `lab/`. Gjør to raske oppdateringer i kopiene du nettopp lagde:
+Når du åpner `demo-app/` som et eget prosjekt senere, skal ferdighetene peke til skriptene inne i `demo-app/.agents/skills/` fremfor `lab/`. Gjør to raske oppdateringer i kopiene du nettopp lagde.
 
-1. Åpne `demo-app/.agents/skills/copy-guard/SKILL.md` og oppdater kommandoen under `## Kommando`:
+1. Åpne `demo-app/.agents/skills/copy-guard/SKILL.md` og oppdater kommandoen under `## Kommando`.
 
 ```bash
 node .agents/skills/copy-guard/scripts/check-copy.mjs <mappe-eller-fil>
 ```
 
-2. Åpne `demo-app/.agents/skills/proof-verify/SKILL.md` og oppdater punkt 1 under `## Arbeidsflyt`:
+2. Åpne `demo-app/.agents/skills/proof-verify/SKILL.md` og oppdater punkt 1 under `## Arbeidsflyt`.
 
 ```markdown
 1. Kjør `node .agents/skills/proof-verify/scripts/prepare-diff.mjs . proof.json`
@@ -73,7 +73,7 @@ git checkout -- server.js
 
 Du har nå sett automatisk oppdagelse i praksis for både ren tekst (`clean-ui` i Modul 1) og skriptbasert kontroll (`copy-guard` og `proof-verify` her i Modul 2). Det eneste du fortsatt måtte huske selv var å be om kontrollen før commit.
 
-Gjennom resten av kurset skiller vi mellom **tre kontrollnivåer** etter hvor strengt en regel må håndheves:
+Gjennom resten av kurset skiller vi mellom **tre kontrollnivåer** etter hvor strengt en regel må håndheves.
 
 | Kontrollnivå | Hvor regelen bor | Hvordan den slår inn | Hvor i kurset |
 | :--- | :--- | :--- | :--- |

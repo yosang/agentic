@@ -72,7 +72,7 @@ test.mjs 23ms
 
 ## Steg 4. La project-init oppdage format kommandoen
 
-Åpne `lab/skills/project-init/scripts/discover.mjs` og legg til `format` linjen under `commands`:
+Åpne `lab/skills/project-init/scripts/discover.mjs` og legg til `format` linjen under `commands`.
 
 ```javascript
     commands: {
@@ -89,7 +89,7 @@ Fordi `feature-slice/SKILL.md` sjekker om `package.json` eller `discover.mjs` er
 
 ## Steg 5. Koble formatering inn i Fase 3 og struktur inn i Fase 2
 
-Oppdater punkt 1 i `lab/skills/feature-slice/references/phase-3-verify.md` slik at Fase 3 alltid formaterer koden før testene kjøres:
+Oppdater punkt 1 i `lab/skills/feature-slice/references/phase-3-verify.md` slik at Fase 3 alltid formaterer koden før testene kjøres.
 
 ```markdown
 1. Kjør alle tilgjengelige kommandoer fra `manifest.commands` i rekkefølgen
@@ -97,7 +97,7 @@ Oppdater punkt 1 i `lab/skills/feature-slice/references/phase-3-verify.md` slik 
    som er `null`.
 ```
 
-Legg deretter til ett nytt punkt 5 nederst i `lab/skills/feature-slice/references/phase-2-build.md` for de to tingene Prettier *ikke* kan tenke ut selv:
+Legg deretter til ett nytt punkt 5 nederst i `lab/skills/feature-slice/references/phase-2-build.md` for de to tingene Prettier *ikke* kan tenke ut selv.
 
 ```markdown
 5. Legg til en kort JSDoc kommentar over nye hjelpefunksjoner og tomme linjer
@@ -112,7 +112,7 @@ Nå bruker du både det oppgraderte `feature-slice` oppsettet og vanen fra forri
 
 > Bruk `lab/skills/feature-slice` til å legge til et `DELETE /api/tasks/:id` endepunkt i `demo-app/server.js` som sletter oppgaven med gitt `id` og returnerer `204 No Content`, samt `404` hvis oppgaven ikke finnes.
 
-Se hva som skjer i denne runden sammenlignet med Lab 6:
+Se hva som skjer i denne runden sammenlignet med Lab 6.
 
 1. Agenten oppdager at `demo-app.manifest.json` er eldre enn `package.json` og `discover.mjs`, og kjører `discover.mjs` på nytt slik at `"format": "npm run format"` kommer med i manifestet før den skriver planen.
 

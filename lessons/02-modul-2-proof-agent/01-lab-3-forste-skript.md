@@ -115,7 +115,7 @@ function collectFiles(targetPath) {
 }
 
 /**
- * Sjekker linjene i én fil og returnerer en liste med eventuelle regelbrudd.
+ * Sjekker linjene i en fil og returnerer en liste med eventuelle regelbrudd.
  * @param {string} filePath
  * @returns {Array<{ filePath: string, lineNumber: number, rule: string, text: string }>}
  */
@@ -242,7 +242,7 @@ git commit -m "Rett språkfeil i demo-app"
 
 ## Prøv selv på nettsiden din fra Modul 1
 
-Fordi `check-copy.mjs` ikke inneholder et eneste ord om `demo-app`, kan du peke det mot hvilken som helst mappe. Prøv å kjøre det mot nettsiden agenten din lagde i Modul 1:
+Fordi `check-copy.mjs` ikke inneholder et eneste ord om `demo-app`, kan du peke det mot hvilken som helst mappe. Prøv å kjøre det mot nettsiden agenten din lagde i Modul 1.
 
 ```bash
 node lab/skills/copy-guard/scripts/check-copy.mjs lab/my-website
