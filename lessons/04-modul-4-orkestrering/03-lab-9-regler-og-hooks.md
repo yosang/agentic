@@ -180,6 +180,107 @@ git checkout -- public/index.html
 
 La gjerne `Stop` hooken bli stående aktiv videre inn i Lab 10 (vil du senere slå av en hook midlertidig i egne prosjekter, kan du sette `"enabled": false` i Antigravity eller fjerne oppføringen fra hook filen).
 
+## Valgfritt steg 4. Kontekstvokter med PreInvocation hook
+
+I Modul 3 snakket vi om at kodekvaliteten faller når kontekstvinduet passerer 50 prosent, og at det er lett å glemme `/compact` eller ny chat midt i en økt. Med en `PreInvocation` hook kan du la et lite skript lese siste tokentall fra samtaleloggen før hvert modellkall og varsle deg automatisk når du nærmer deg grensen.
+
+I Antigravity kan hooken vise varselet kun til deg i chatten via `metadata.user_markdown`, mens meldingen til modellen står tom (`""`). Da får du påminnelsen uten å bruke ekstra tokens på å advare deg selv.
+
+**1. Opprett `.agents/hooks/context-budget.mjs` inne i `demo-app/`.**
+
+```javascript
+import fs from "node:fs";
+
+// Sett grensen lavt (f.eks. 20_000) når du tester, og skru den opp til modellens budsjett etterpå
+const CONTEXT_LIMIT = 20_000;
+const WARN_PCT = 30;
+const DANGER_PCT = 50;
+
+const input = JSON.parse(fs.readFileSync(0, "utf8") || "{}");
+const transcriptPath = input.transcriptPath;
+
+if (!transcriptPath || !fs.existsSync(transcriptPath)) {
+    console.log("{}");
+    process.exit(0);
+}
+
+const lines = fs.readFileSync(transcriptPath, "utf8").trim().split("\n");
+let tokens = 0;
+
+for (let i = lines.length - 1; i >= 0; i--) {
+    try {
+        const entry = JSON.parse(lines[i]);
+        if (entry.type === "PLANNER_RESPONSE" && typeof entry.input_tokens === "number") {
+            tokens = entry.input_tokens + (entry.cache_read_tokens || 0);
+            break;
+        }
+    } catch {
+        // Hopp over linjer som eventuelt ikke er ferdig skrevet
+    }
+}
+
+const pct = Math.round((tokens / CONTEXT_LIMIT) * 100);
+
+if (pct < WARN_PCT) {
+    console.log("{}");
+    process.exit(0);
+}
+
+const zone = pct >= DANGER_PCT ? "RØD SONE" : "GUL SONE";
+const advice =
+    pct >= DANGER_PCT
+        ? "Kjør `/compact` eller start en ny chat før du går videre."
+        : "Vurder `/compact` når du er ferdig med denne deloppgaven.";
+
+console.log(
+    JSON.stringify({
+        injectSteps: [
+            {
+                systemMessage: {
+                    systemMessage: "",
+                    metadata: {
+                        user_markdown: `**Kontekstvokter (${zone}).** Ca. ${pct} % av budsjettet brukt (${tokens.toLocaleString("nb-NO")} tokens). ${advice}`,
+                    },
+                },
+            },
+        ],
+    })
+);
+```
+
+**2. Legg til `context-budget` i `.agents/hooks.json` inne i `demo-app/`.**
+
+```json
+{
+  "copy-guard": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node hooks/copy-guard-stop.mjs",
+        "timeout": 15
+      }
+    ]
+  },
+  "context-budget": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node hooks/context-budget.mjs",
+        "timeout": 5
+      }
+    ]
+  }
+}
+```
+
+> **Bruker du Claude Code eller VS Code?** Mønsteret er det samme, men hendelsen heter `UserPromptSubmit`, og feltet på `stdin` heter `transcript_path` (der tokentallene ligger under `message.usage.input_tokens` og `cache_read_input_tokens`).
+
+**3. Test varslingen på 30 sekunder.**
+
+Start en ny chat i `demo-app/` og send to korte meldinger. Med `CONTEXT_LIMIT = 20_000` treffer du grensen nesten med en gang, og varselet dukker opp i chatten før modellen svarer. Skru deretter `CONTEXT_LIMIT` opp til et realistisk budsjett for modellen du bruker (for eksempel `200_000` eller `1_000_000`).
+
+Vil du ha kontekstvokteren aktiv i **alle** prosjektene dine uten å kopiere den inn på nytt, flytter du bare oppsettet til `~/.gemini/config/hooks.json` og skriptet til `~/.gemini/config/hooks/context-budget.mjs`. Ønsker du en hard brems ved 50 prosent fremfor et mykt varsel, kan du returnere `errorMessage` sammen med `"terminationBehavior": "terminate"` i rød sone.
+
 ## Når du bør velge hvert av de tre nivåene
 
 | Behov i prosjektet | Anbefalt nivå | Eksempel |

@@ -49,6 +49,6 @@ Du trenger ikke gjette deg frem til et rent kontekstvindu. Fire enkle vaner hold
 1. **Lagre planen på disk og start ny chat.** Når arkitekturvalg og sjekkliste er skrevet ned i en fil, kan du starte en fersk samtale for neste fase. Den nye chatten leser bare den korte planen fremfor hundrevis av linjer med gammel diskusjon.
 2. **Komprimer før det kniper.** Bruk `/compact` når en delfase er ferdig, ikke først når agenten allerede har begynt å surre.
 3. **Deleger tung leting til subagenter.** Når en subagent leser ti filer for å finne et svar, skjer lesingen i subagentens eget kontekstvindu. Bare det korte sammendraget havner tilbake i hovedsamtalen din.
-4. **Håndhev grensen mekanisk (valgfritt).** I verktøy som støtter hooks (som Antigravity og Claude Code, som du skal jobbe med i Modul 4) kan et lite skript lese tokenbruken før hvert modellkall og gi deg et varsel når du passerer 30 eller 50 prosent.
+4. **Håndhev grensen mekanisk (valgfritt).** I verktøy som støtter hooks (som Antigravity og Claude Code, som du får et ferdig oppsett for i Lab 9 i Modul 4) kan et lite skript lese tokenbruken før hvert modellkall og gi deg et varsel når du passerer 30 eller 50 prosent.
 
 Ved å dele arbeidet i tre korte faser (planlegging, fokusert bygging og verifisering) slipper agenten å drukne i sin egen chathistorikk. I de neste to labbene bygger du både prosjektskanneren `project-init` og den faseinndelte byggeferdigheten `feature-slice` fra bunnen av.
