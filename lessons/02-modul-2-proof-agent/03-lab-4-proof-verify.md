@@ -212,4 +212,14 @@ git checkout -- demo-app/server.js
 
 Prøv gjerne ett lite eksperiment på 30 sekunder for å se terskelen i aksjon. Legg inn et helt uskyldig mellomrom eller et ord i `demo-app/README.md`, og kjør `prepare-diff.mjs` på nytt. Da ser du at skriptet svarer `Kritiske treff: Ingen` og `Anbefalt kontroll: VALGFRI` fordi kun en ufarlig fil ble rørt. Rull tilbake med `git checkout -- demo-app/README.md`.
 
-Slik unngår du at sikkerhetssjekken bremser deg på små pirk, samtidig som den slår full alarm så snart noen rører `server.js` eller endrer mange filer på en gang. I siste leksjon i Modul 2 flytter vi både `copy-guard` og `proof-verify` inn i `demo-app/.agents/skills/` så agenten kjører hele sjekken selv.
+Slik unngår du at sikkerhetssjekken bremser deg på små pirk, samtidig som den slår full alarm så snart noen rører `server.js` eller endrer mange filer på en gang.
+
+## Oppsummering under panseret
+
+Det er mange brikker å holde styr på første gang du setter opp Proof Agent. Hele oppsettet bygger på tre adskilte roller som spiller sammen.
+
+- **Manifestet (`demo-app.proof.json`)** holder alt som er spesifikt for prosjektet. Det definerer både *når* kontroll er påkrevd gjennom `thresholds` (`minFilesChanged` og `alwaysVerify`), og *hva* som skal sjekkes gjennom `rules`. Fordi dette ligger i en egen JSON fil, kan selve ferdigheten gjenbrukes på nye prosjekter uten å endre en linje kode.
+- **Skriptet (`prepare-diff.mjs`)** bygger den uavhengige kontrollpakken. Det henter faktiske bevis rett fra Git (`git diff` og nyopprettede filer), regner ut om kontrollen er `PÅKREVD` eller `VALGFRI` ut fra manifestet, og pakker dette sammen med prosjektreglene uten et eneste ord fra byggechatten.
+- **Ferdigheten (`SKILL.md`)** er arbeidsflyten og kontrakten. Den slår fast at arbeideragenten aldri får godkjenne eget arbeid, at kontrollen skal kjøres i en fersk subagent (eller ny chat) som kun får den opprinnelige bestillingen og kontrollpakken, og at svaret må starte med én av tre dommer (`### PASS`, `### FAIL` med filnavn, linje og konsekvens, eller `### PARTIAL` dersom tester ikke ble kjørt).
+
+I siste leksjon i Modul 2 flytter vi både `copy-guard` og `proof-verify` inn i `demo-app/.agents/skills/` så agenten kjører hele sjekken selv.
