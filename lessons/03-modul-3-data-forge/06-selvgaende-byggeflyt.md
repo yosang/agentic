@@ -107,6 +107,6 @@ Ser du Modul 1, 2 og 3 under ett, dekker hvert lag sin del av utviklingsarbeidet
 - **Modul 2 (`copy-guard` og `proof-verify`)** sjekker resultatet mekanisk og lar en uavhengig kontrollagent vurdere rå `git diff` mot reglene i `proof.json`.
 - **Modul 3 (`project-init`, `feature-slice` og Prettier)** styrer selve byggeflyten fra en kort bestilling til ferdig formatert og testet kode.
 
-Så langt hviler fortsatt rekkefølgen på fasene og kjøringen av kontrollene på at agenten følger instruksjonene frivillig. I Modul 4 låser vi hele kjeden mekanisk med tilstandsfil, GitHub Actions og automatiske hooks.
+Så langt hviler fortsatt rekkefølgen på fasene og kjøringen av kontrollene på at agenten følger instruksjonene frivillig. Hvis kontekstvinduet fyller seg opp og agenten glipper underveis, kan den finne på å hoppe over viktige steg i kjeden selv om reglene sier tydelig at den ikke får lov. Vi kan altså ikke stole blindt på agenten når kontekstvinduet begynner å koke. I Modul 4 låser vi derfor hele kjeden mekanisk med tilstandsfil, GitHub Actions og automatiske hooks.
 
 > **Før du går til Modul 4.** Åpne hovedmappen **`agentic` som aktivt workspace** igjen i editoren før du starter på Lab 7.
