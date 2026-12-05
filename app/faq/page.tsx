@@ -132,10 +132,9 @@ const FAQ_ITEMS: FaqItem[] = [
         forskjellig fra kjøring til kjøring og fra modell til modell.
       </>,
       <>
-        Poenget i workshopen er ikke at teksten i chatten skal være ordrett lik skjermbildet, men at
-        rammene rundt holder: at agenten stopper for godkjenning i Fase 1, at sjekkskriptene svarer
-        med exit kode <code>0</code>, at <code>npm test</code> består, og at kontrollagenten fanger
-        ekte regelbrudd.
+        Det viktige i workshopen er at rammene rundt holder, altså at agenten stopper for
+        godkjenning i Fase 1, at sjekkskriptene svarer med exit kode <code>0</code>, at{" "}
+        <code>npm test</code> består, og at kontrollagenten fanger ekte regelbrudd.
       </>,
     ],
   },

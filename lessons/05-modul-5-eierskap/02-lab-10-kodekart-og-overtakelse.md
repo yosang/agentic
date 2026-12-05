@@ -57,7 +57,7 @@ linjer) med en tabell kalt `## Hvor i koden endrer jeg X?` med tre kolonner
 
 ## 2. Legg til en rad i developerlog.md
 
-Opprett eller oppdater tabellen `## Sentrale arkitekturbeslutninger (ADR)` i
+Opprett eller oppdater tabellen `## Sentrale arkitekturbeslutninger` i
 `developerlog.md` i prosjektroten med tre kolonner (`#`, `Område`, `Beslutning
 og begrunnelse`).
 

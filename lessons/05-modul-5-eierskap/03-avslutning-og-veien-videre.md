@@ -32,7 +32,7 @@ Bak alle filene og skriptene ligger fire enkle prinsipper som varer lenger enn b
 1. **Kort kontekst slår lange prompter.** Gradvis innlasting (*progressive disclosure*) i `.agents/skills/` gjør at agenten kun laster det den faktisk trenger akkurat nå.
 2. **La modeller bruke skjønn og la skript ta fakta.** Språkmodeller er sterke på problemløsning, men svake på å huske mekaniske regler i lange chatter. Små Node skript tar aldri feil.
 3. **Bruk de tre kontrollnivåene bevisst.** **Nivå 1** (`SKILL.md`) for arbeidsflyter ved behov, **Nivå 2** (`AGENTS.md`) for faste prosjektregler, og **Nivå 3** (hooks og GitHub Actions) som siste sikkerhetsnett for det som aldri får lov til å glippe.
-4. **Du eier koden.** En god arbeidsflyt handler ikke om å gi fra seg kontrollen, men om å beholde oversikten slik at du kan ta over tastaturet på 20 sekunder når det virkelig gjelder.
+4. **Du eier koden.** En god arbeidsflyt lar deg beholde oversikten slik at du kan ta over tastaturet på 20 sekunder når det virkelig gjelder.
 
 ## Slik oversetter du dette til daglig praksis
 

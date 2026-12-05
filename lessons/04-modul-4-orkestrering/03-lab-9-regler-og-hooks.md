@@ -100,7 +100,7 @@ try {
 }
 ```
 
-### Valg B. VS Code med GitHub Copilot (eller Claude Code)
+### Valg B. VS Code med GitHub Copilot
 
 I VS Code Agent modus legges hook konfigurasjonen i `.github/hooks/copy-guard.json` (eller under `"hooks"` i `.claude/settings.json` for Claude Code). Her kjører kommandoen med selve `demo-app/` som arbeidsmappe, og JSON svaret bruker `"decision": "block"` når agenten må fortsette og rette feil.
 
@@ -152,7 +152,7 @@ try {
 
 Sørg for at **`demo-app/` er det åpne workspacet** i editoren din før du kjører de to testene under.
 
-### Test 1. Se Nivå 2 (`AGENTS.md`) fange feilen på egen hånd
+### Test 1. Se Nivå 2 fange feilen på egen hånd
 
 Start en ny chat og send denne bestillingen uten å nevne `copy-guard` eller `check-copy.mjs`.
 
@@ -162,7 +162,7 @@ Fordi chatten er kort og oversiktlig, leser agenten `AGENTS.md`, kjører `check-
 
 ![Nivå 2 i aksjon der agenten selv husker AGENTS.md og retter overskriften før den svarer](/images/lab-9-level-2-agents.jpg)
 
-### Test 2. Se Nivå 3 (`Stop` hooken) redde deg når agenten glipper
+### Test 2. Se Nivå 3 redde deg når agenten glipper
 
 Nå simulerer vi det som skjer i en lang, støyete økt der modellen glemmer `AGENTS.md`. Rull først tilbake `public/index.html` med `git checkout -- public/index.html`, start en ny chat, og send denne bestillingen.
 

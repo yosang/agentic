@@ -223,6 +223,6 @@ Det er mange brikker å holde styr på første gang du setter opp Proof Agent. H
   - Tre eller flere endrede filer gir alltid `PÅKREVD`, selv om ingen følsomme filer er rørt.
   - En eller to endrede filer der minst en matcher `alwaysVerify` (som `server.js`) gir også `PÅKREVD`.
   - Kun når færre enn tre filer er endret *og* ingen følsomme filer er rørt, merkes kontrollpakken som `VALGFRI`.
-- **Ferdigheten (`SKILL.md`)** er arbeidsflyten og kontrakten. Den slår fast at arbeideragenten aldri får godkjenne eget arbeid, at kontrollen skal kjøres i en fersk subagent (eller ny chat) som kun får den opprinnelige bestillingen og kontrollpakken, og at svaret må starte med én av tre dommer (`### PASS`, `### FAIL` med filnavn, linje og konsekvens, eller `### PARTIAL` dersom tester ikke ble kjørt).
+- **Ferdigheten (`SKILL.md`)** er arbeidsflyten og kontrakten. Den slår fast at arbeideragenten aldri får godkjenne eget arbeid, at kontrollen skal kjøres i en fersk subagent (eller ny chat) som kun får den opprinnelige bestillingen og kontrollpakken, og at svaret må starte med en av tre dommer (`### PASS`, `### FAIL` med filnavn, linje og konsekvens, eller `### PARTIAL` dersom tester ikke ble kjørt).
 
 I siste leksjon i Modul 2 flytter vi både `copy-guard` og `proof-verify` inn i `demo-app/.agents/skills/` så agenten kjører hele sjekken selv.
