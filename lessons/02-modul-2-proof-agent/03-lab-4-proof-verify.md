@@ -225,4 +225,14 @@ Det er mange brikker å holde styr på første gang du setter opp Proof Agent. H
   - Kun når færre enn tre filer er endret *og* ingen følsomme filer er rørt, merkes kontrollpakken som `VALGFRI`.
 - **Ferdigheten (`SKILL.md`)** er arbeidsflyten og kontrakten. Den slår fast at arbeideragenten aldri får godkjenne eget arbeid, at kontrollen skal kjøres i en fersk subagent (eller ny chat) som kun får den opprinnelige bestillingen og kontrollpakken, og at svaret må starte med en av tre dommer (`### PASS`, `### FAIL` med filnavn, linje og konsekvens, eller `### PARTIAL` dersom tester ikke ble kjørt).
 
+### Forskjellen fra de tidligere labbene
+
+Ser du tilbake på de fire labbene så langt, dekker hver løsning sitt eget lag av feil.
+
+- **Lab 1 og Lab 2 (`AGENTS.md` og `clean-ui`)** former filstruktur, design og språk underveis mens agenten skriver koden.
+- **Lab 3 (`copy-guard`)** luker ut faste overflatefeil som tankestreker, midtpunkt og kolon i overskrifter. Slike glipper gir ujevnt språk, uten at selve applikasjonen tar skade.
+- **Lab 4 (`proof-verify`)** fanger endringer som faktisk kan ødelegge en kodebase i drift, som logiske feil, glemte tilgangssjekker, brutte forretningsregler og uventede bieffekter mellom filer.
+
+En logisk feil som en utkommentert `return` etter `401` gir gyldig JavaScript, passerer enkle tekstsjekker og lar serveren starte uten feilmeldinger. Derfor kan ingen fast tegnsjekk alene beskytte selve forretningslogikken, og nettopp derfor kombinerer Proof Agent et skript som henter rå `git diff` med en fersk kontrollagent som vurderer hva koden faktisk gjør.
+
 I siste leksjon i Modul 2 flytter vi både `copy-guard` og `proof-verify` inn i `demo-app/.agents/skills/` så agenten kjører hele sjekken selv.
