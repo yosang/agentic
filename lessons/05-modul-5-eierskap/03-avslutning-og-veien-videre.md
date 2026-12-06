@@ -42,6 +42,8 @@ På **dag 1 i et nytt prosjekt** holder det å legge inn en kort `AGENTS.md` på
 
 Når **prosjektet får flere filer eller medutviklere**, legger du til `proof-verify` med en enkel `proof.json` for de mest kritiske filene og setter opp en rask GitHub Actions sjekk på `push` og `pull_request`. Dukker det opp en feil som aldri har lov til å glippe, lager du et lite deterministisk skript og kobler det på som en hook eller CI port.
 
+Når du skal **lage helt nye ferdigheter selv**, trenger du ikke starte med en tom fil og gjette alle regler på forhånd. Løs oppgaven en gang sammen med agenten i en vanlig chat og rett opp feilene underveis til resultatet sitter. Før du lukker samtalen, ber du agenten oppsummere det som fungerte og feilene dere rettet som en ny, slank `SKILL.md` i `.agents/skills/`.
+
 Før du leverer en skoleoppgave, en eksamen eller en Pull Request på jobb, ta en enkel sjekk med lukket editor. Kan du forklare med egne ord hvorfor datamodellen, rammene og sikkerhetssjekken er bygget som de er, og skrive videre i filene uten hjelp? Hvis svaret er nei, har agenten tatt faglige valg du selv skulle tatt.
 
 Vil du øve mer med en gang, kan du kopiere ut `demo-app/`, kjøre `git init` og bygge videre på den som ditt eget repo med nye funksjoner. Da får du kjent hele kjeden i fingrene på et ekte lite prosjekt.

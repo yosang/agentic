@@ -33,6 +33,6 @@ Denne måten å laste informasjon på kalles gradvis innlasting, på engelsk *pr
 | Når oppgaven treffer | Resten av selve `SKILL.md` (helst under 100 til 150 linjer) | Lastes bare når du faktisk ber om den typen jobb |
 | Under utførelse | Kun den ene filen i `references/` eller det ene skriptet i `scripts/` som trengs | Tunge tabeller og sjekker holdes helt ute av minnet ellers |
 
-Fordi alt er vanlige tekstfiler og standard skript, fungerer den samme mappen på tvers av Antigravity, GitHub Copilot, Claude Code og Cursor (*Build once, run on any agent*).
+Tenk på mappen som en verktøykasse der `name` og `description` er merkelappen utenpå kassen som avgjør om agenten i det hele tatt åpner den. Formatet følger den åpne standarden på [agentskills.io](https://agentskills.io), slik at den samme mappen fungerer på tvers av Antigravity, GitHub Copilot, Claude Code og Cursor (*Build once, run on any agent*).
 
 I neste leksjon bygger du din aller første `SKILL.md` (helt uten Node kode eller skript ennå) for å luke bort typiske KI uvaner fra nettsiden du lagde i Lab 1.
