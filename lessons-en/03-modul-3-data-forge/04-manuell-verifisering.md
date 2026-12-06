@@ -24,16 +24,52 @@ npm start
 Open Postman (or another API client like Thunder Client or Bruno) and run three concrete calls against `http://localhost:4000/api/tasks`.
 
 <details>
-  <summary>Do not have Postman installed? Run the three tests straight in a new terminal</summary>
-  <p>Use <code>curl.exe</code> instead of <code>curl</code> if you are in Windows PowerShell.</p>
-  <pre><code># 1. Typo in the key (should return 400 Bad Request)
-curl -i -X POST http://localhost:4000/api/tasks -H "Content-Type: application/json" -d "{\"tile\":\"my new task\"}"
+<summary>Do not have Postman installed? Run the three tests straight in a new terminal</summary>
 
-# 2. Valid task (should return 201 Created)
-curl -i -X POST http://localhost:4000/api/tasks -H "Content-Type: application/json" -d "{\"title\":\"my new task\"}"
+Open a **new** terminal window (keep `npm start` running in the first one). Paste **one entire command at a time** at the prompt and press Enter (do not type `curl` by itself first).
 
-# 3. Run call number 2 one more time and fetch the list
-curl http://localhost:4000/api/tasks</code></pre>
+#### Windows PowerShell
+
+In Windows PowerShell, `curl` is an alias for a different built-in command (`Invoke-WebRequest`), so you must use `curl.exe --%` instead.
+
+**1. Typo in the key (`tile` instead of `title`) — should return `400 Bad Request`:**
+
+```powershell
+curl.exe --% -i -X POST http://localhost:4000/api/tasks -H "Content-Type: application/json" -d "{\"tile\":\"my new task\"}"
+```
+
+**2. Valid task — should return `201 Created`:**
+
+```powershell
+curl.exe --% -i -X POST http://localhost:4000/api/tasks -H "Content-Type: application/json" -d "{\"title\":\"my new task\"}"
+```
+
+**3. Run command #2 one more time, then fetch the list:**
+
+```powershell
+curl.exe http://localhost:4000/api/tasks
+```
+
+#### macOS / Linux / Git Bash
+
+**1. Typo in the key (`tile` instead of `title`) — should return `400 Bad Request`:**
+
+```bash
+curl -i -X POST http://localhost:4000/api/tasks -H "Content-Type: application/json" -d '{"tile":"my new task"}'
+```
+
+**2. Valid task — should return `201 Created`:**
+
+```bash
+curl -i -X POST http://localhost:4000/api/tasks -H "Content-Type: application/json" -d '{"title":"my new task"}'
+```
+
+**3. Run command #2 one more time, then fetch the list:**
+
+```bash
+curl http://localhost:4000/api/tasks
+```
+
 </details>
 
 1. Send a deliberate typo in the key (`tile` instead of `title`) as a `POST` request.
