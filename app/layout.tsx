@@ -32,7 +32,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const sections = getCourseTree();
+  const sectionsByLocale = {
+    no: getCourseTree("no"),
+    en: getCourseTree("en"),
+  };
 
   return (
     <html
@@ -40,7 +43,7 @@ export default function RootLayout({
       className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable}`}
     >
       <body>
-        <CourseShell sections={sections}>{children}</CourseShell>
+        <CourseShell sectionsByLocale={sectionsByLocale}>{children}</CourseShell>
       </body>
     </html>
   );

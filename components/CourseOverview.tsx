@@ -3,14 +3,18 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
 import type { CourseSection } from "@/lib/course";
+import { localizeHref, type Locale } from "@/lib/i18n";
+import { getDictionary } from "@/lib/i18n/dict";
 import { useCourseProgress } from "@/lib/progress";
 
 interface CourseOverviewProps {
   sections: CourseSection[];
+  locale?: Locale;
 }
 
-export function CourseOverview({ sections }: CourseOverviewProps) {
+export function CourseOverview({ sections, locale = "no" }: CourseOverviewProps) {
   const { hydrated, isRead } = useCourseProgress();
+  const dict = getDictionary(locale);
 
   return (
     <div className="module-list">
@@ -25,7 +29,10 @@ export function CourseOverview({ sections }: CourseOverviewProps) {
               return (
                 <li key={lesson.id}>
                   <Link
-                    href={`/lessons/${lesson.sectionSlug}/${lesson.lessonSlug}`}
+                    href={localizeHref(
+                      `/lessons/${lesson.sectionSlug}/${lesson.lessonSlug}`,
+                      locale
+                    )}
                     className="lesson-row"
                   >
                     <span className="lesson-row-left">
@@ -36,7 +43,7 @@ export function CourseOverview({ sections }: CourseOverviewProps) {
                     </span>
                     <span className="lesson-row-meta">
                       <span className="lesson-kind">
-                        {lesson.kind === "lab" ? "Praktisk" : "Fagstoff"}
+                        {lesson.kind === "lab" ? dict.home.kindLabShort : dict.home.kindTheory}
                       </span>
                       <span>{lesson.duration}</span>
                     </span>

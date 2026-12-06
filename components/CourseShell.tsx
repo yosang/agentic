@@ -3,19 +3,34 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, Check, CircleHelp, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
 import type { CourseSection } from "@/lib/course";
+import { getLocaleFromPathname, localizeHref, type Locale } from "@/lib/i18n";
+import { getDictionary } from "@/lib/i18n/dict";
 import { useCourseProgress } from "@/lib/progress";
 
 interface CourseShellProps {
-  sections: CourseSection[];
+  sectionsByLocale: Record<Locale, CourseSection[]>;
   children: React.ReactNode;
 }
 
-export function CourseShell({ sections, children }: CourseShellProps) {
+export function CourseShell({ sectionsByLocale, children }: CourseShellProps) {
   const pathname = usePathname();
+  const locale = getLocaleFromPathname(pathname);
+  const dict = getDictionary(locale);
+  const sections = sectionsByLocale[locale];
+
   const [menuOpen, setMenuOpen] = useState(false);
   const { readIds, hydrated, isRead, resetProgress } = useCourseProgress();
+
+  useEffect(() => {
+    document.documentElement.lang = locale === "en" ? "en" : "nb";
+  }, [locale]);
+
+  const homeHref = localizeHref("/", locale);
+  const glossaryHref = localizeHref("/begreper", locale);
+  const faqHref = localizeHref("/faq", locale);
 
   const totalLessons = sections.reduce((sum, section) => sum + section.lessons.length, 0);
   const completedCount = hydrated
@@ -30,19 +45,22 @@ export function CourseShell({ sections, children }: CourseShellProps) {
   return (
     <>
       <header className="mobile-bar">
-        <Link href="/" className="mobile-brand" onClick={() => setMenuOpen(false)}>
-          Agent Skills
+        <Link href={homeHref} className="mobile-brand" onClick={() => setMenuOpen(false)}>
+          {dict.site.title}
         </Link>
-        <button
-          type="button"
-          className="icon-btn"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-expanded={menuOpen}
-          aria-label="Åpne kursmeny"
-        >
-          {menuOpen ? <X size={16} /> : <Menu size={16} />}
-          <span>Meny</span>
-        </button>
+        <div className="mobile-actions">
+          <LanguageSwitch locale={locale} onSwitch={() => setMenuOpen(false)} />
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-label={dict.nav.openMenuLabel}
+          >
+            {menuOpen ? <X size={16} /> : <Menu size={16} />}
+            <span>{dict.nav.menu}</span>
+          </button>
+        </div>
       </header>
 
       <div
@@ -52,17 +70,18 @@ export function CourseShell({ sections, children }: CourseShellProps) {
       />
 
       <div className="shell">
-        <aside className={`sidebar ${menuOpen ? "open" : ""}`} aria-label="Kursoversikt">
+        <aside className={`sidebar ${menuOpen ? "open" : ""}`} aria-label={dict.nav.sidebarAria}>
           <div className="sidebar-head">
-            <Link href="/" className="brand-link" onClick={() => setMenuOpen(false)}>
-              Agent Skills
-            </Link>
+            <div className="sidebar-brand-row">
+              <Link href={homeHref} className="brand-link" onClick={() => setMenuOpen(false)}>
+                {dict.site.title}
+              </Link>
+              <LanguageSwitch locale={locale} onSwitch={() => setMenuOpen(false)} />
+            </div>
 
             <div className="progress-block">
               <div className="progress-row">
-                <span>
-                  {completedCount} av {totalLessons} lest
-                </span>
+                <span>{dict.nav.readOf(completedCount, totalLessons)}</span>
                 <span>{percent}%</span>
               </div>
               <div className="progress-track" aria-hidden="true">
@@ -87,7 +106,10 @@ export function CourseShell({ sections, children }: CourseShellProps) {
                   </div>
                   <ul className="nav-list">
                     {section.lessons.map((lesson) => {
-                      const href = `/lessons/${lesson.sectionSlug}/${lesson.lessonSlug}`;
+                      const href = localizeHref(
+                        `/lessons/${lesson.sectionSlug}/${lesson.lessonSlug}`,
+                        locale
+                      );
                       const active = pathname === href;
                       const done = hydrated && isRead(lesson.id);
 
@@ -114,40 +136,40 @@ export function CourseShell({ sections, children }: CourseShellProps) {
 
           <div className="sidebar-extra">
             <Link
-              href="/begreper"
-              className={`nav-item nav-item-aux ${pathname === "/begreper" ? "active" : ""}`}
+              href={glossaryHref}
+              className={`nav-item nav-item-aux ${pathname === glossaryHref ? "active" : ""}`}
               onClick={() => setMenuOpen(false)}
             >
               <span className="nav-icon" aria-hidden="true">
                 <BookOpen size={15} strokeWidth={1.9} />
               </span>
-              <span>Begreper</span>
+              <span>{dict.nav.glossary}</span>
             </Link>
             <Link
-              href="/faq"
-              className={`nav-item nav-item-aux ${pathname === "/faq" ? "active" : ""}`}
+              href={faqHref}
+              className={`nav-item nav-item-aux ${pathname === faqHref ? "active" : ""}`}
               onClick={() => setMenuOpen(false)}
             >
               <span className="nav-icon" aria-hidden="true">
                 <CircleHelp size={15} strokeWidth={1.9} />
               </span>
-              <span>Ofte stilte spørsmål</span>
+              <span>{dict.nav.faq}</span>
             </Link>
           </div>
 
           <div className="sidebar-foot">
-            <span>Progresjon lagres lokalt</span>
+            <span>{dict.nav.localProgress}</span>
             {completedCount > 0 ? (
               <button
                 type="button"
                 className="reset-btn"
                 onClick={() => {
-                  if (window.confirm("Nullstille alle avkryssede leksjoner?")) {
+                  if (window.confirm(dict.nav.resetConfirm)) {
                     resetProgress();
                   }
                 }}
               >
-                Nullstill
+                {dict.nav.reset}
               </button>
             ) : null}
           </div>
