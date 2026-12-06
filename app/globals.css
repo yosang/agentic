@@ -228,6 +228,9 @@ a {
 .sidebar-extra {
   padding: 10px 12px;
   border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .nav-item-aux {
@@ -725,6 +728,121 @@ a {
 
 .faq-answer p:last-child {
   margin-bottom: 0;
+}
+
+/* Glossary */
+
+.glossary-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.glossary-group-head {
+  margin-bottom: 14px;
+}
+
+.glossary-group-title {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.25rem, 1.2vw + 0.95rem, 1.5rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
+.glossary-group-summary {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+  max-width: 60ch;
+}
+
+.glossary-list {
+  border-top: 1px solid var(--line);
+}
+
+.glossary-item {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.glossary-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 8px;
+}
+
+.glossary-titles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+.glossary-term {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.075rem;
+  font-weight: 450;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.glossary-term code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.92em;
+  font-weight: 500;
+  background: var(--canvas);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.glossary-norwegian {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.glossary-ref {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-strong);
+  white-space: nowrap;
+}
+
+.glossary-ref:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+.glossary-body {
+  max-width: 64ch;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.glossary-body p {
+  margin: 0 0 0.75rem;
+  text-wrap: pretty;
+}
+
+.glossary-body p:last-child {
+  margin-bottom: 0;
+}
+
+.glossary-body code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.875em;
+  background: var(--canvas);
+  color: var(--ink);
+  padding: 2px 5px;
+  border-radius: 3px;
 }
 
 /* Lesson footer actions */

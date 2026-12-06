@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Check, CircleHelp, Menu, X } from "lucide-react";
+import { BookOpen, Check, CircleHelp, Menu, X } from "lucide-react";
 import { useState } from "react";
 import type { CourseSection } from "@/lib/course";
 import { useCourseProgress } from "@/lib/progress";
@@ -113,6 +113,16 @@ export function CourseShell({ sections, children }: CourseShellProps) {
           </nav>
 
           <div className="sidebar-extra">
+            <Link
+              href="/begreper"
+              className={`nav-item nav-item-aux ${pathname === "/begreper" ? "active" : ""}`}
+              onClick={() => setMenuOpen(false)}
+            >
+              <span className="nav-icon" aria-hidden="true">
+                <BookOpen size={15} strokeWidth={1.9} />
+              </span>
+              <span>Begreper</span>
+            </Link>
             <Link
               href="/faq"
               className={`nav-item nav-item-aux ${pathname === "/faq" ? "active" : ""}`}
