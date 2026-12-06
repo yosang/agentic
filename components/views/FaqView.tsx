@@ -205,7 +205,7 @@ const FAQ_ITEMS_EN: FaqItem[] = [
     defaultOpen: true,
     paragraphs: [
       <>
-        Aside from the auto-generated <code>AGENTS.md</code> file created by Next.js, this is
+        Aside from the generated <code>AGENTS.md</code> file created by Next.js, this is
         completely intentional.
       </>,
       <>
@@ -248,7 +248,7 @@ const FAQ_ITEMS_EN: FaqItem[] = [
     question: "Is this vibe coding, or will I actually learn software engineering?",
     paragraphs: [
       <>
-        The workshop trains you to build a clear engineering architecture around AI-assisted
+        The workshop trains you to build a clear engineering architecture around AI assisted
         development. You define explicit boundaries, demand evidence through tests and deterministic
         check scripts, and inspect and test the code yourself along the way.
       </>,
@@ -281,7 +281,7 @@ const FAQ_ITEMS_EN: FaqItem[] = [
     question: "Why is demo-app/ built without frameworks or external packages?",
     paragraphs: [
       <>
-        That is a deliberate choice to eliminate noise. When <code>demo-app/</code> runs directly on
+        That is a deliberate choice to cut noise. When <code>demo-app/</code> runs directly on
         plain Node.js without build steps or package issues, you can spend all your energy learning
         agent skills, workflows, and verification.
       </>,
@@ -307,9 +307,9 @@ const FAQ_ITEMS_EN: FaqItem[] = [
         variables slightly differently from run to run and across models.
       </>,
       <>
-        What matters in this workshop is that the guardrails hold: the agent pauses for approval in
-        Phase 1, the check scripts exit with code <code>0</code>, <code>npm test</code> passes, and
-        the independent verifier catches real rule violations.
+        What matters in this workshop is that the guardrails hold, meaning the agent pauses for
+        approval in Phase 1, the check scripts exit with code <code>0</code>, <code>npm test</code>{" "}
+        passes, and the independent verifier catches real rule violations.
       </>,
     ],
   },

@@ -389,7 +389,7 @@ const GLOSSARY_GROUPS_EN: GlossaryGroup[] = [
         lessonLabel: "Module 1",
         paragraphs: [
           <>
-            A self-contained folder under <code>.agents/skills/</code> containing a playbook (
+            A focused folder under <code>.agents/skills/</code> containing a playbook (
             <code>SKILL.md</code>) and optional helper scripts or reference files. Unlike{" "}
             <code>AGENTS.md</code>, a skill is not tied to one repository and can be copied straight
             into your next codebase unchanged.
@@ -399,7 +399,7 @@ const GLOSSARY_GROUPS_EN: GlossaryGroup[] = [
       {
         id: "progressive-disclosure",
         term: "Progressive disclosure",
-        hook: "On-demand loading",
+        hook: "On demand loading",
         lessonHref: "/lessons/01-modul-1-grunnlaget/06-hvor-bor-skills",
         lessonLabel: "Module 1",
         paragraphs: [
@@ -438,7 +438,7 @@ const GLOSSARY_GROUPS_EN: GlossaryGroup[] = [
             <em>Data Forge</em> because their team built data pipelines.
           </>,
           <>
-            In this workshop, the pattern means two concrete things: all project facts are separated
+            In this workshop, the pattern means two concrete things. All project facts are separated
             into a manifest file so skills stay reusable, and new features are built in short phases
             so the context window stays clean.
           </>,
@@ -468,7 +468,7 @@ const GLOSSARY_GROUPS_EN: GlossaryGroup[] = [
         paragraphs: [
           <>
             The technique that lets you take over code manually after agents have built over time. A
-            short three-line <strong>tripwire</strong> in <code>AGENTS.md</code> tells the agent to
+            short three line <strong>tripwire</strong> in <code>AGENTS.md</code> tells the agent to
             update the <strong>fuse box</strong> only on major architectural changes, keeping a code
             map and short <em>Architecture Decision Records</em> (<em>ADR</em>) fresh on disk
             without spending tokens on routine edits.
@@ -486,12 +486,12 @@ const GLOSSARY_GROUPS_EN: GlossaryGroup[] = [
       {
         id: "clean-ui",
         term: <code>clean-ui</code>,
-        hook: "Crisp interface & copy",
+        hook: "Clean interface",
         lessonHref: "/lessons/01-modul-1-grunnlaget/05-lab-2-din-forste-skill",
         lessonLabel: "Lab 2",
         paragraphs: [
           <>
-            Your first pure-text skill without scripts. It tightens web UI design and copy by
+            Your first plain text skill without scripts. It tightens web UI design and copy by
             removing common AI habits such as redundant eyebrow labels, heavy card shadows, em
             dashes, and filler text.
           </>,
@@ -514,7 +514,7 @@ const GLOSSARY_GROUPS_EN: GlossaryGroup[] = [
       {
         id: "proof-verify",
         term: <code>proof-verify</code>,
-        hook: "Evidence-based review",
+        hook: "Evidence based review",
         lessonHref: "/lessons/02-modul-2-proof-agent/03-lab-4-proof-verify",
         lessonLabel: "Lab 4",
         paragraphs: [
@@ -547,8 +547,8 @@ const GLOSSARY_GROUPS_EN: GlossaryGroup[] = [
         lessonLabel: "Lab 6",
         paragraphs: [
           <>
-            <em>Slice</em> comes from <em>vertical slice</em>: a scoped piece of functionality built
-            end-to-end from backend to UI. The skill splits work into three phases (plan, focused
+            <em>Slice</em> comes from <em>vertical slice</em>, a scoped piece of functionality built
+            all the way from backend to UI. The skill splits work into three phases (plan, focused
             build, and verify) with dedicated recipes in <code>references/</code>, forcing the agent
             to pause for approval after Phase 1.
           </>,
@@ -597,7 +597,7 @@ const GLOSSARY_GROUPS_EN: GlossaryGroup[] = [
             <code>prepare-diff.mjs</code> and <code>proof.json</code>
           </>
         ),
-        hook: "Review bundle builder & rule file",
+        hook: "Review bundle builder and rule file",
         lessonHref: "/lessons/02-modul-2-proof-agent/03-lab-4-proof-verify",
         lessonLabel: "Lab 4",
         paragraphs: [
@@ -605,7 +605,7 @@ const GLOSSARY_GROUPS_EN: GlossaryGroup[] = [
             <code>proof.json</code> declares which files are sensitive (such as{" "}
             <code>server.js</code>) and which security rules apply to the project.{" "}
             <code>prepare-diff.mjs</code> pulls the raw <code>git diff</code> directly from disk and
-            assembles a clean <strong>review bundle</strong> free of builder-chat noise.
+            assembles a clean <strong>review bundle</strong> free of builder chat noise.
           </>,
         ],
       },
@@ -616,7 +616,7 @@ const GLOSSARY_GROUPS_EN: GlossaryGroup[] = [
             <code>discover.mjs</code> and <code>project.manifest.json</code>
           </>
         ),
-        hook: "Discovery script & project profile",
+        hook: "Discovery script and project profile",
         lessonHref: "/lessons/03-modul-3-data-forge/02-lab-5-project-init-og-manifest",
         lessonLabel: "Lab 5",
         paragraphs: [
@@ -635,7 +635,7 @@ const GLOSSARY_GROUPS_EN: GlossaryGroup[] = [
             <code>verify-phase.mjs</code> and <code>.build-state/</code>
           </>
         ),
-        hook: "Phase gate & state folder",
+        hook: "Phase gate and state folder",
         lessonHref: "/lessons/04-modul-4-orkestrering/01-lab-7-tilstandsfil",
         lessonLabel: "Lab 7",
         paragraphs: [
@@ -654,7 +654,7 @@ const GLOSSARY_GROUPS_EN: GlossaryGroup[] = [
             <code>copy-guard-stop.mjs</code> and <code>context-budget.mjs</code>
           </>
         ),
-        hook: "Stop guard & context monitor",
+        hook: "Stop guard and context monitor",
         lessonHref: "/lessons/04-modul-4-orkestrering/02-lab-8-regler-og-hooks",
         lessonLabel: "Lab 8",
         paragraphs: [
@@ -673,7 +673,7 @@ const GLOSSARY_GROUPS_EN: GlossaryGroup[] = [
             <code>docs/README.md</code> and <code>developerlog.md</code>
           </>
         ),
-        hook: "Code map & decision log",
+        hook: "Code map and decision log",
         lessonHref: "/lessons/05-modul-5-eierskap/02-lab-10-kodekart-og-overtakelse",
         lessonLabel: "Lab 10",
         paragraphs: [

@@ -3,7 +3,7 @@ import type { UiDictionary } from "./no";
 export const en: UiDictionary = {
   site: {
     title: "Agent Skills",
-    description: "Hands-on workshop in portable agent skills, Proof Agent, and Data Forge.",
+    description: "Hands on workshop in portable agent skills, Proof Agent, and Data Forge.",
   },
   nav: {
     openMenuLabel: "Open course menu",
@@ -20,7 +20,7 @@ export const en: UiDictionary = {
   home: {
     title: "Agent Skills in Practice",
     leadBeforeLab:
-      "A hands-on workshop on building solid guardrails around AI with portable agent skills, check scripts, Proof Agent, Data Forge, and code maps for ownership. Everything is built step by step in",
+      "A hands on workshop on building solid guardrails around AI with portable agent skills, check scripts, Proof Agent, Data Forge, and code maps for ownership. Everything is built step by step in",
     leadBetween: "and tested directly against",
     leadAfterDemo: ".",
     kindLabShort: "Lab",
@@ -28,7 +28,7 @@ export const en: UiDictionary = {
   },
   lesson: {
     notFoundTitle: "Not found",
-    kindLab: "Hands-on lab",
+    kindLab: "Hands on lab",
     kindTheory: "Theory",
     markRead: "Mark as read",
     markedRead: "Read",
@@ -57,6 +57,6 @@ export const en: UiDictionary = {
       "Clear explanations and mental models for the core concepts, skills, and scripts in the workshop.",
     heading: "Glossary",
     description:
-      "A quick, plain-language overview of what the core concepts, skills, and scripts in the workshop mean, and where you encounter them.",
+      "A quick, plain overview of what the core concepts, skills, and scripts in the workshop mean, and where you meet them.",
   },
 };
