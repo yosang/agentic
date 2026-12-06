@@ -1,8 +1,8 @@
 ---
 title: "Hvorfor vi fortsatt trenger utviklere"
-description: "Hvorfor lange chatter sprekker på ekte prosjekter, forskjellen på en rask prototype og produksjonskode, og hva utviklerrollen går ut på fremover."
+description: "Hvorfor lange chatter sprekker på ekte prosjekter, forskjellen på en rask prototype og produksjonskode, og hva du aldri må sette bort til KI."
 order: 2
-duration: "5 min"
+duration: "6 min"
 kind: "fagstoff"
 ---
 
@@ -35,4 +35,12 @@ Hvem som helst kan skrive en lang superprompt på en kveld og få ut en imponere
 
 Utviklerrollen står støtt, og selve håndverket flytter seg et lag opp. Jobben handler om å sette opp arkitekturen, grensene og kontrollene som holder modellen på plass fra første linje, slik at koden faktisk tåler videre utvikling.
 
-Det er akkurat dette oppsettet du skal bygge gjennom modulene som følger. I neste leksjon forker vi prosjektet til din egen GitHub konto så du har din egen arbeidsmappe klar.
+## Hva du aldri må sette bort til KI
+
+Når rammene fungerer så godt som i denne workshopen, kan det være fristende å bruke oppsettet som en snarvei for å komme raskere i mål på innleveringer og eksamen uten å sette seg ordentlig inn i koden selv. Det er en felle som straffer seg hardt så snart du skal ut i jobb.
+
+I foredraget [7 AI Skills You Actually Need](https://www.youtube.com/watch?v=q90cWKfItQU) peker Bri Kopecki hos IBM på skillet mellom å be om alternativer og å ta reelle faglige valg. Ber du en språkmodell gjøre en vanskelig avveining, lister den høflig opp argumenter på begge sider og legger seg trygt i midten fordi den er trent til å gjøre deg fornøyd. Modellen kan hjelpe deg å kartlegge muligheter, men du må selv lukke skjermen, velge retning og stå inne for konsekvensene i arkitektur, sikkerhet og datamodell.
+
+Verktøy og ferdige oppskrifter går raskt ut på dato, mens grunnforståelsen blir med deg videre. Du klarer heller ikke å fange opp når en agent gjetter med selvsikker tone hvis du mangler det faglige grunnlaget i bunn. Setter du bort selve forståelsen og valgene for å spare tid før en frist, har du i praksis automatisert deg selv ut av rommet. Hver eneste arbeidsgiver merker raskt i et teknisk intervju om du faktisk behersker faget på egen hånd eller bare har levert noe en agent har skrevet for deg.
+
+Målet med modulene som følger er nettopp at du skal sitte i førersetet for arkitekturen og forstå hver eneste byggestein selv. I neste leksjon forker vi prosjektet til din egen GitHub konto så du har din egen arbeidsmappe klar.

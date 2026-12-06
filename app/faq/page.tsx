@@ -102,6 +102,22 @@ const FAQ_ITEMS: FaqItem[] = [
     ],
   },
   {
+    id: "skole-og-eksamen",
+    question: "Kan jeg bruke dette oppsettet på skoleoppgaver og eksamen?",
+    paragraphs: [
+      <>
+        Følg alltid retningslinjene til skolen din og oppgi bruk av KI der det kreves. Oppsettet i
+        denne workshopen er ment som en ansvarlig arbeidsmåte der du selv legger arkitekturen, tar
+        de faglige valgene og forstår hver linje du leverer fra deg.
+      </>,
+      <>
+        Unngå å la en agent skrive logikk eller struktur du ikke klarer å bygge og forklare på egen
+        hånd med lukket skjerm. Arbeidsgivere merker raskt i tekniske intervjuer om du behersker
+        grunnfaget uten KI støtte, og ekte kompetanse krever at du gjør selve tenkingen selv.
+      </>,
+    ],
+  },
+  {
     id: "demo-app-uten-rammeverk",
     question: "Hvorfor er demo-app/ bygget helt uten rammeverk og eksterne pakker?",
     paragraphs: [
