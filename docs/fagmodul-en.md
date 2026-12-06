@@ -20,7 +20,7 @@ The workshop includes a short onboarding section, five modules with ten core lab
 | Module 1. Foundations | Your first `AGENTS.md` enforcing modular CSS in `my-website/`, your first portable `SKILL.md` (`clean-ui`), and automatic discovery via `.agents/skills/` | 1 to 1.5 hours |
 | Module 2. Proof Agent | A deterministic check script (`copy-guard` with `check-copy.mjs`), an independent verifier (`proof-verify` with `prepare-diff.mjs` and `proof.json`), automatic verification in `demo-app/`, and the three control levels | 1.5 to 2 hours |
 | Module 3. Data Forge | The `project-init` scanner (`discover.mjs` and `project.manifest.json`), the phased `feature-slice` workflow with `references/`, manual API testing in Postman, Prettier in Phase 3, and autonomous execution in `demo-app/` | 2 to 2.5 hours |
-| Module 4. Orchestration | Mechanical phase gates with a state file (`.build-state/` and `verify-phase.mjs`) chained with `proof-verify`, a lean Level 2 `AGENTS.md`, a local Level 3 `Stop` hook (`copy-guard-stop.mjs`), and automated checks in GitHub Actions | 1 to 1.5 hours |
+| Module 4. Orchestration | Mechanical phase gates with a state file (`.build-state/` and `verify-phase.mjs`) chained with `proof-verify`, a lean Level 2 `AGENTS.md`, a local Level 3 `Stop` hook (`copy-guard-stop.mjs`), and automated checks in GitHub Actions | About 1 hour |
 | Module 5. Ownership | An `AGENTS.md` tripwire, the `architecture-trail` skill, a searchable `Ctrl+F` code map in `docs/README.md`, compact architecture decision records (ADR) in `developerlog.md`, a 20 second handover drill, and an optional Pull Request challenge | 30 to 45 min |
 
 ## What you walk away with
@@ -39,4 +39,4 @@ After finishing all five modules, you have a working toolkit you can drop straig
 2. Fork the repository at [github.com/yosang/agentic](https://github.com/yosang/agentic) to your own GitHub account and clone your fork locally, practicing standard open source workflows with Issues and Pull Requests along the way.
 3. Open the project in your preferred agent tool and start Module 1. You can complete the entire workshop for free without a credit card using **Google Antigravity** or **GitHub Copilot in VS Code** (Free or GitHub Student Developer Pack), or use **Cursor** or **Claude Code**.
 
-Plan for about **6.5 to 8 hours** of focused time in total. You can complete it over a quiet weekend or take one module per week alongside classes and work.
+Plan for about **6 to 7.5 hours** of focused time in total. You can complete it over a quiet weekend or take one module per week alongside classes and work.

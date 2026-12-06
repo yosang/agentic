@@ -78,35 +78,17 @@ Klikk på en oppgave i nettleseren for å markere den som ferdig, og oppdater si
 
 ### Lagre milepælen i Git før Modul 4
 
-Gå tilbake til rotmappen (`cd ..` hvis terminalen står inne i `demo-app/`) og commit endringene i `demo-app`. Da ligger både Prettier, de nye endepunktene og `.agents/skills/` trygt lagret i din egen fork når vi eksperimenterer med tilstandsfiler og ruller tilbake testforsøk i Modul 4.
+Commit endringene rett fra terminalen inne i `demo-app/`. Da ligger både Prettier, de nye endepunktene og `.agents/skills/` trygt lagret i din egen fork før Modul 4.
 
 ```bash
-git add demo-app
+git add .
 git commit -m "Fullfør Modul 3 oppsett og funksjoner i demo-app"
 ```
 
-## Oppsummering av Modul 3
+## Hva som fortsatt kan glippe før Modul 4
 
-Det har vært mange steg gjennom Modul 3, så det er lurt å stoppe opp og se hvordan alle brikkene faktisk henger sammen før du går videre.
+Du så hele verdien i Steg 3. En kort setning i en ny chat satte i gang manifestoppdatering (`project-init`), kort plan med stoppunkt (`feature-slice`), bygging, Prettier, tester og uavhengig kontroll (`proof-verify`) uten at du måtte skrive en lang prompt.
 
-- **`project-init` (`discover.mjs` og `project.manifest.json`)** skiller prosjektfakta ut fra selve arbeidsflyten. Skriptet kartlegger rammeverk, filstruktur og kommandoer (`format` og `test`) automatisk, slik at byggeferdighetene dine kan flyttes til et nytt prosjekt uten at du endrer en eneste instruks.
-- **`feature-slice` og `references/`** deler byggingen i plan, fokusert kode og verifisering, og laster bare inn filen for den fasen agenten står i. Det holder kontekstvinduet ryddig og stopper agenten for godkjenning før den rører en eneste kodefil.
-- **Prettier og manuell verifisering** tetter hver sin blindsone. Prettier rydder innrykk og stil mekanisk i Fase 3, mens en rask sjekk i Postman eller nettleser fanger edge cases som automatiske tester ofte går glipp av.
+Så langt hviler likevel både rekkefølgen på fasene og kjøringen av sjekkene på at agenten følger instruksjonene frivillig. Når kontekstvinduet koker eller arbeidet går over flere økter, kan modellen hoppe over trinn selv om teksten sier stopp. I Modul 4 låser vi derfor hele kjeden mekanisk med tilstandsfil, lokale hooks og GitHub Actions.
 
-### Hvor verdien ligger
-
-Du så hele poenget i Steg 3. En kort setning i en ny chat satte i gang manifestoppdatering, kort plan med stoppunkt, bygging, formatering, tester og uavhengig kontroll uten at du måtte skrive en lang prompt eller minne agenten på reglene.
-
-Når et prosjekt vokser til mange filer, er det kostbart å la en KI agent gjette seg frem og rydde opp etterpå. Med denne flyten oppdager du feil kurs allerede i Fase 1, før koden er skrevet, og får lik kvalitet fra gang til gang.
-
-### Hvordan alt henger sammen
-
-Ser du Modul 1, 2 og 3 under ett, dekker hvert lag sin del av utviklingsarbeidet inne i `demo-app/.agents/skills/`.
-
-- **Modul 1 (`AGENTS.md` og `clean-ui`)** styrer struktur, UI og språk mens koden skrives.
-- **Modul 2 (`copy-guard` og `proof-verify`)** sjekker resultatet mekanisk og lar en uavhengig kontrollagent vurdere rå `git diff` mot reglene i `proof.json`.
-- **Modul 3 (`project-init`, `feature-slice` og Prettier)** styrer selve byggeflyten fra en kort bestilling til ferdig formatert og testet kode.
-
-Så langt hviler fortsatt rekkefølgen på fasene og kjøringen av kontrollene på at agenten følger instruksjonene frivillig. Hvis kontekstvinduet fyller seg opp og agenten glipper underveis, kan den finne på å hoppe over viktige steg i kjeden selv om reglene sier tydelig at den ikke får lov. Vi kan altså ikke stole blindt på agenten når kontekstvinduet begynner å koke. I Modul 4 låser vi derfor hele kjeden mekanisk med tilstandsfil, GitHub Actions og automatiske hooks.
-
-> **Før du går til Modul 4.** Åpne hovedmappen **`agentic` som aktivt workspace** igjen i editoren før du starter på Lab 7.
+> **Før du går til Modul 4.** Behold **`demo-app/` åpent som aktivt workspace** i editoren. Vi bygger videre direkte i `demo-app/` gjennom både Lab 7 og Lab 8.

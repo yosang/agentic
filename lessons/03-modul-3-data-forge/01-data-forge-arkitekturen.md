@@ -29,26 +29,24 @@ En god tommelfingerregel avgjør om du har trukket grensen riktig. Kan du gi fer
 
 Erfaringen fra større agentprosjekter går igjen på tvers av modeller. Mellom 0 og 30 prosent fylt kontekstvindu gjør modellen gode arkitekturvalg og ser sammenhenger klart. Mellom 30 og 50 prosent skriver den stabil kode. Når samtalen bikker 50 prosent, begynner den å glemme tidligere krav og ta snarveier.
 
-### Slik sjekker du hvor fullt kontekstvinduet faktisk er
+Tre vaner holder deg i den grønne sonen uten gjetting.
 
-Kontekstvinduet er ikke en abstrakt teori, men et konkret tall som vokser for hver melding, fil og terminalutskrift agenten leser. De fleste agentverktøy lar deg følge med på fyllingsgraden underveis, og gir deg måter å komprimere eller tømme historikken før kvaliteten faller.
+1. **Lagre planen på disk og start ny chat.** Når arkitekturvalg er skrevet ned i en fil, leser neste chat bare den korte planen fremfor hundrevis av linjer med gammel diskusjon.
+2. **Komprimer før det kniper.** Kjør `/compact` når en delfase er ferdig, ikke først når agenten allerede har begynt å surre.
+3. **Deleger tung leting til subagenter.** Når en subagent leser ti filer, skjer lesingen i subagentens eget kontekstvindu og bare sammendraget kommer tilbake.
+
+<details>
+<summary>Slik sjekker du fyllingsgraden i ditt agentverktøy</summary>
+
+Kontekstvinduet er et konkret tall som vokser for hver melding, fil og terminalutskrift agenten leser. Slik ser du nåværende bruk i de vanligste verktøyene.
 
 | Agentverktøy | Slik ser du fyllingsgraden | Slik frigjør du plass |
 | :--- | :--- | :--- |
-| **Google Antigravity** | Hver samtale logger nøyaktige tokentall i `transcript.jsonl` (`input_tokens + cache_read_tokens` på siste `PLANNER_RESPONSE`). Du kan også bruke en `PreInvocation` hook til å varsle eller stoppe automatisk når grensen nås. | Kjør `/compact` for å komprimere samtalen, eller start en ny chat etter at planen er lagret på disk. |
-| **VS Code med GitHub Copilot** | En liten indikator (måler eller ring) ved chatfeltet viser prosentvis bruk. Hold musepekeren over eller klikk på den for detaljert tokenfordeling. | Skriv `/compact` i chatfeltet (gjerne med fokus, som `/compact behold API kravene`), eller åpne en ny chatøkt. |
-| **Claude Code** | Skriv `/context` for å se nøyaktig fordeling av tokens på systemregler, filer og historikk, eller slå på en fast måler i bunnlinjen med `/statusline`. | Kjør `/compact` for å oppsummere historikken mens `CLAUDE.md` og aktive planer beholdes, eller `/clear` for helt blanke ark. |
-| **Cursor** | Et kompakt ikon eller statusfelt øverst i chatpanelet viser bruken. Hold musepekeren over ikonet eller samtaletittelen for å se eksakt prosentandel. | Start en ny Agent chat når en deloppgave er ferdig, før verktøyet må oppsummere automatisk i bakgrunnen. |
+| **Google Antigravity** | Samtaleloggen i `transcript.jsonl` viser tokentall (`input_tokens + cache_read_tokens` på siste `PLANNER_RESPONSE`), og kan overvåkes med en `PreInvocation` hook (vises i Lab 8). | Kjør `/compact` eller start en ny chat etter at planen er lagret på disk. |
+| **VS Code med GitHub Copilot** | En liten måler eller ring ved chatfeltet viser prosentvis bruk når du holder pekeren over eller klikker på den. | Skriv `/compact` i chatfeltet (gjerne med fokus, som `/compact behold API kravene`), eller åpne en ny chatøkt. |
+| **Claude Code** | Skriv `/context` for fordeling av tokens, eller slå på en fast måler i bunnlinjen med `/statusline`. | Kjør `/compact` eller `/clear`. |
+| **Cursor** | Et statusfelt øverst i chatpanelet viser prosentandelen når du holder pekeren over ikonet eller samtaletittelen. | Start en ny Agent chat når en deloppgave er ferdig. |
 
-> **Prøv det selv på 10 sekunder.** Åpne en samtale du allerede har jobbet en stund i og sjekk tokenbruken i ditt verktøy. Legg merke til hvor raskt tallet hopper når agenten leser store filer eller lange feillogger.
-
-### Tiltak for å holde deg under 50 prosent
-
-Du trenger ikke gjette deg frem til et rent kontekstvindu. Fire enkle vaner holder deg i den grønne sonen.
-
-1. **Lagre planen på disk og start ny chat.** Når arkitekturvalg og sjekkliste er skrevet ned i en fil, kan du starte en fersk samtale for neste fase. Den nye chatten leser bare den korte planen fremfor hundrevis av linjer med gammel diskusjon.
-2. **Komprimer før det kniper.** Bruk `/compact` når en delfase er ferdig, ikke først når agenten allerede har begynt å surre.
-3. **Deleger tung leting til subagenter.** Når en subagent leser ti filer for å finne et svar, skjer lesingen i subagentens eget kontekstvindu. Bare det korte sammendraget havner tilbake i hovedsamtalen din.
-4. **Håndhev grensen mekanisk (valgfritt).** I verktøy som støtter hooks (som Antigravity og Claude Code, som du får et ferdig oppsett for i Lab 8 i Modul 4) kan et lite skript lese tokenbruken før hvert modellkall og gi deg et varsel når du passerer 30 eller 50 prosent.
+</details>
 
 Ved å dele arbeidet i tre korte faser (planlegging, fokusert bygging og verifisering) slipper agenten å drukne i sin egen chathistorikk. I de neste to labbene bygger du både prosjektskanneren `project-init` og den faseinndelte byggeferdigheten `feature-slice` fra bunnen av.

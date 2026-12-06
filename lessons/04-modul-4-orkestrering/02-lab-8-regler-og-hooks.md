@@ -12,7 +12,7 @@ På slutten av Modul 2 så du hvordan de tre kontrollnivåene henger sammen i et
 
 Selv når en agent har fått tydelig beskjed i både `AGENTS.md` og `SKILL.md`, er det fortsatt en språkmodell som prioriterer underveis. I en lang økt med mange filer kan den glemme å kjøre et sjekkskript før den sier seg ferdig. I denne labben legger du inn både **Nivå 2** (`demo-app/AGENTS.md`) og **Nivå 3** (en lokal `Stop` hook) og tester forskjellen med egne øyne.
 
-> **Aktivt workspace.** Behold **`demo-app/` åpent som eget workspace** fra utfordringen i Lab 7 (åpne `demo-app/` med `File` og `Open Folder` hvis du ikke allerede står der). Agentverktøy laster kun hooks og `.agents/` fra det åpne workspacet og oppover, aldri nedover i undermapper.
+> **Aktivt workspace.** Behold **`demo-app/` åpent som eget workspace** fra Lab 7 (åpne `demo-app/` med `File` og `Open Folder` hvis du ikke allerede står der). Agentverktøy laster kun hooks og `.agents/` fra det åpne workspacet og oppover, aldri nedover i undermapper.
 
 ## Steg 1. Skriv en slank AGENTS.md på Nivå 2
 
@@ -45,9 +45,10 @@ En ferdighet aktiveres når modellen synes det passer, mens en **hook** fyres av
 
 Derfor bør hooks være lynraske og forbeholdt de få reglene som aldri får lov til å glippe, som å blokkere destruktive kommandoer (`git push --force`), beskytte `.env`, eller kjøre et raskt sjekkskript før agenten leverer svaret. Vil du lese mer om mønsteret på tvers av editorer, har Corridor en god gjennomgang i sin [guide til hooks](https://www.corridor.dev/learn/hooks).
 
-I motsetning til `AGENTS.md` og `SKILL.md` er JSON oppsettet for hooks litt ulikt mellom verktøyene. Velg oppsettet som passer editoren du bruker (sjekk først at `demo-app/.agents/skills/copy-guard/scripts/check-copy.mjs` ligger på plass fra Modul 2).
+JSON oppsettet for hooks er litt ulikt mellom verktøyene. Åpne kun seksjonen for editoren du bruker og gjør de to stegene inni den.
 
-### Valg A. Google Antigravity
+<details>
+<summary>Valg A. Google Antigravity</summary>
 
 **1. Opprett `.agents/hooks.json` inne i `demo-app/`.**
 
@@ -100,7 +101,10 @@ try {
 }
 ```
 
-### Valg B. VS Code med GitHub Copilot
+</details>
+
+<details>
+<summary>Valg B. VS Code med GitHub Copilot</summary>
 
 I VS Code Agent modus legges hook konfigurasjonen i `.github/hooks/copy-guard.json` (eller under `"hooks"` i `.claude/settings.json` for Claude Code). Her kjører kommandoen med selve `demo-app/` som arbeidsmappe, og JSON svaret bruker `"decision": "block"` når agenten må fortsette og rette feil.
 
@@ -148,6 +152,8 @@ try {
 }
 ```
 
+</details>
+
 ## Steg 3. Test både Nivå 2 og Nivå 3 i praksis
 
 Sørg for at **`demo-app/` er det åpne workspacet** i editoren din før du kjører de to testene under.
@@ -180,9 +186,10 @@ git checkout -- public/index.html
 
 La gjerne `Stop` hooken bli stående aktiv videre inn i Lab 10 (vil du senere slå av en hook midlertidig i egne prosjekter, kan du sette `"enabled": false` i Antigravity eller fjerne oppføringen fra hook filen).
 
-## Valgfritt steg 4. Kontekstvokter med PreInvocation hook
+<details>
+<summary>Valgfritt dypdykk. Bygg en automatisk kontekstvokter med PreInvocation hook</summary>
 
-I Modul 3 snakket vi om at kodekvaliteten faller når kontekstvinduet passerer 50 prosent, og at det er lett å glemme `/compact` eller ny chat midt i en økt. Med en `PreInvocation` hook kan du la et lite skript lese siste tokentall fra samtaleloggen før hvert modellkall og varsle deg automatisk når du nærmer deg grensen.
+I Modul 3 snakket vi om at kodekvaliteten faller når kontekstvinduet passerer 50 prosent, og at det er lett å glemme `/compact` eller ny chat midt i en økt. Med en `PreInvocation` hook kan et lite skript lese siste tokentall fra samtaleloggen før hvert modellkall og varsle deg automatisk når du nærmer deg grensen.
 
 I Antigravity kan hooken vise varselet kun til deg i chatten via `metadata.user_markdown`, mens meldingen til modellen står tom (`""`). Da får du påminnelsen uten å bruke ekstra tokens på å advare deg selv.
 
@@ -281,12 +288,6 @@ Start en ny chat i `demo-app/` og send to korte meldinger. Med `CONTEXT_LIMIT = 
 
 Vil du ha kontekstvokteren aktiv i **alle** prosjektene dine uten å kopiere den inn på nytt, flytter du bare oppsettet til `~/.gemini/config/hooks.json` og skriptet til `~/.gemini/config/hooks/context-budget.mjs`. Ønsker du en hard brems ved 50 prosent fremfor et mykt varsel, kan du returnere `errorMessage` sammen med `"terminationBehavior": "terminate"` i rød sone.
 
-## Når du bør velge hvert av de tre nivåene
-
-| Behov i prosjektet | Anbefalt nivå | Eksempel |
-| :--- | :--- | :--- |
-| Arbeidsflyter og sjekklister som kun trengs ved bestemte jobber | **Nivå 1 (`SKILL.md`)** | `feature-slice`, `project-init`, `clean-ui` |
-| Faste rammer som gjelder på hver eneste oppgave i prosjektet | **Nivå 2 (`AGENTS.md`)** | Sikkerhetskrav, arkitektur og testkommandoer |
-| Kritiske grenser som aldri får lov til å glippe | **Nivå 3 (Hooks og GitHub Actions)** | `check-copy.mjs`, `npm test`, `tsc --noEmit` |
+</details>
 
 > **Før du går til Lab 9.** Åpne hovedmappen **`agentic` som aktivt workspace** i editoren, slik at vi kan legge på plass GitHub Actions i roten av repoet ditt og committe hele oppsettet fra Modul 4.

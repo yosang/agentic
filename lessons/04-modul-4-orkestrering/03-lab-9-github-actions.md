@@ -68,18 +68,11 @@ git push
 
 Jobber du kun lokalt uten egen fork på GitHub, holder selve `git commit` kommandoen over slik at `demo-app/` har et rent utgangspunkt før Modul 5.
 
-## Steg 3. Ta ferdighetene med deg videre til egne prosjekter
+## Sjekkliste før du gjenbruker en ferdighet i egne prosjekter
 
-Når du er ferdig med kurset og vil bruke ferdighetene fra `lab/skills/` i skoleprosjekter eller på jobb, velger du plassering etter behov.
+Mappene du nå har liggende i `demo-app/.agents/skills/` og `lab/skills/clean-ui` bruker allerede lokale `.agents/skills/` stier og kan kopieres rett inn i nye prosjekter. Se gjerne tilbake til [Hvor skal skills ligge](/lessons/01-modul-1-grunnlaget/06-hvor-bor-skills) når du velger mellom prosjektmappe og global mappe.
 
-| Metode | Hvor du legger mappen | Når det passer best |
-| :--- | :--- | :--- |
-| **Per prosjekt** | `.agents/skills/<ferdighet>/` i prosjektroten | Når du samarbeider med andre eller vil at ferdigheten skal følge repoet i Git |
-| **Globalt på din maskin** | `~/.gemini/config/skills/<ferdighet>/` (Antigravity) eller `~/.copilot/skills/` (Copilot) | For 2 til 4 helt generelle personlige favoritter du alltid vil ha tilgjengelig |
-
-## Sjekkliste før du flytter en ferdighet ut av lab
-
-Gå raskt gjennom disse fire spørsmålene før du kopierer en ferdighet over i ditt eget skills bibliotek eller deler den med medstudenter.
+Gå raskt gjennom disse fire spørsmålene før du deler eller flytter en ferdighet videre.
 
 1. Inneholder `SKILL.md` null prosjektnavn, null hardkodede stier til `lab/` og null hemmeligheter?
 2. Er hovedfilen `SKILL.md` kort (under 100 til 150 linjer) med detaljerte faser lagt i `references/`?

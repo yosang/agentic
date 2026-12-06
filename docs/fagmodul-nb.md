@@ -20,7 +20,7 @@ Workshopen består av en kort oppstartsdel, fem fagmoduler med ti hovedlabber, p
 | Modul 1. Grunnlaget | Din første `AGENTS.md` med modulær pensum CSS i `my-website/`, den flyttbare ferdigheten `clean-ui` (`SKILL.md`) og automatisk oppdagelse i `.agents/skills/` | 1 til 1,5 timer |
 | Modul 2. Proof Agent | Et deterministisk sjekkskript (`copy-guard` med `check-copy.mjs`), en uavhengig kontrollagent (`proof-verify` med `prepare-diff.mjs` og `proof.json`), selvgående kontroll i `demo-app/` og de tre kontrollnivåene | 1,5 til 2 timer |
 | Modul 3. Data Forge | Prosjektskanneren `project-init` (`discover.mjs` og `project.manifest.json`), faseinndelt bygging med `feature-slice` og `references/`, manuell API testing i Postman, Prettier i Fase 3 og selvgående byggeflyt i `demo-app/` | 2 til 2,5 timer |
-| Modul 4. Orkestrering | Mekanisk fasesjekk med tilstandsfil (`.build-state/` og `verify-phase.mjs`) kjedet med `proof-verify`, slank `AGENTS.md` på Nivå 2, lokal `Stop` hook (`copy-guard-stop.mjs`) og automatisk sjekk i GitHub Actions på Nivå 3 | 1 til 1,5 timer |
+| Modul 4. Orkestrering | Mekanisk fasesjekk med tilstandsfil (`.build-state/` og `verify-phase.mjs`) kjedet med `proof-verify`, slank `AGENTS.md` på Nivå 2, lokal `Stop` hook (`copy-guard-stop.mjs`) og automatisk sjekk i GitHub Actions på Nivå 3 | Ca. 1 time |
 | Modul 5. Eierskap | Snubletråd i `AGENTS.md`, ferdigheten `architecture-trail`, søkbart `Ctrl+F` kodekart i `docs/README.md`, kompakte arkitekturbeslutninger (ADR) i `developerlog.md`, teknisk overtakelse på 20 sekunder og valgfri Pull Request utfordring | 30 til 45 min |
 
 ## Hva du sitter igjen med
@@ -39,4 +39,4 @@ Når du er ferdig med alle fem modulene, har du bygget et komplett lite økosyst
 2. Fork kildekoden på [github.com/yosang/agentic](https://github.com/yosang/agentic) til din egen GitHub konto og klon din egen kopi lokalt, slik at du samtidig øver på vanlig arbeidsflyt i åpen kildekode med Issues og Pull Requests.
 3. Åpne prosjektet i et agentverktøy og start på Modul 1. Du kan gjennomføre hele workshopen gratis uten betalingskort med **Google Antigravity** eller **GitHub Copilot i VS Code** (Free eller GitHub Student Developer Pack), eller bruke **Cursor** eller **Claude Code**.
 
-Regn med rundt **6,5 til 8 timer** effektiv tid totalt. Du kan ta alt på en rolig helg, eller fordele en modul i uka ved siden av studier og jobb.
+Regn med rundt **6 til 7,5 timer** effektiv tid totalt. Du kan ta alt på en rolig helg, eller fordele en modul i uka ved siden av studier og jobb.

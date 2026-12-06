@@ -8,16 +8,16 @@ kind: "lab"
 
 ## Fra myke tekstregler til harde fakta
 
-Før vi bygger selve **Proof Agent** i neste leksjon, trenger du grunnmuren den står på, nemlig et lite Node skript som leser fakta rett fra disken. I Lab 2 la vi reglene mot tankestreker, midtpunkt og kolon i overskrifter inn som ren tekst i `clean-ui/SKILL.md`. Det hjelper godt på små sider, men så snart et prosjekt vokser kan en språkmodell fortsatt glippe og overse en linje.
+I Modul 1 så du hvor langt du kommer med korte tekstregler i `AGENTS.md` og `SKILL.md`. Et godt prinsipp videre er å skille mellom oppgaver som krever **skjønn** (strukturere CSS, skrive lesbar tekst eller planlegge en ny rute) og oppgaver som krever **mekanisk presisjon** (finne forbudte tegn med linjenummer, hente rå `git diff` eller kjøre tester).
 
-Et lite Node skript bruker derimot null tokens, kjører på et tidels sekund, og gir nøyaktig samme svar hver eneste gang (på fagspråket kalles dette *deterministisk*). Finner skriptet et brudd avslutter det med exit kode `1`, og er alt rent får du `0`, helt uten rom for gjetting eller at agenten sier *"min feil, her overså jeg visst en linje."*
+I Lab 2 la vi reglene mot tankestreker, midtpunkt og kolon i overskrifter inn som ren tekst i `clean-ui/SKILL.md`. Så snart et prosjekt vokser kan en språkmodell likevel glippe og overse en linje. Et lite Node skript bruker derimot null tokens, kjører på et tidels sekund, og gir nøyaktig samme svar hver eneste gang (*deterministisk*). Finner skriptet et brudd avslutter det med exit kode `1`, og er alt rent får du `0`.
 
 I denne øvelsen lager du ferdigheten `copy-guard` inne i `lab/` med to filer, helt uten eksterne npm pakker.
 
 1. `lab/skills/copy-guard/SKILL.md` som forteller agenten når og hvordan skriptet skal kjøres.
 2. `lab/skills/copy-guard/scripts/check-copy.mjs` som skanner tekstfiler og stopper med exit kode `1` ved tankestreker (`—` eller `–`), midtpunkt (`·`) eller kolon i en overskrift.
 
-> **Aktivt workspace.** Jobb fra rotmappen `agentic` gjennom hele denne labben.
+> **Aktivt workspace og rask sjekk av øvingsappen.** Jobb fra rotmappen `agentic` gjennom hele denne labben. Fra og med Modul 2 tester vi skriptene våre mot `demo-app/`, som krever Node 20 eller nyere. Kjør gjerne `node -v` og `npm --prefix demo-app test` i terminalen først så du ser at testene svarer `Alle tester i demo-app bestod.` Vil du titte på selve appen i nettleseren, kjører du `npm --prefix demo-app start` og åpner `http://localhost:4000`.
 
 ## Steg 1. Opprett mappene
 

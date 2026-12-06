@@ -215,27 +215,4 @@ git checkout -- demo-app/server.js
 
 Prøv gjerne ett lite eksperiment på 30 sekunder for å se terskelen i aksjon. Legg inn et helt uskyldig mellomrom eller et ord i `demo-app/README.md`, og kjør `prepare-diff.mjs` på nytt. Da ser du at skriptet svarer `Kritiske treff: Ingen` og `Anbefalt kontroll: VALGFRI` fordi kun en ufarlig fil ble rørt. Rull tilbake med `git checkout -- demo-app/README.md`.
 
-Slik unngår du at sikkerhetssjekken bremser deg på små pirk, samtidig som den slår full alarm så snart noen rører `server.js` eller endrer mange filer på en gang.
-
-## Oppsummering under panseret
-
-Det er mange brikker å holde styr på første gang du setter opp Proof Agent. Hele oppsettet bygger på tre adskilte roller som spiller sammen.
-
-- **Manifestet (`demo-app.proof.json`)** holder alt som er spesifikt for prosjektet. Det definerer både *når* kontroll er påkrevd gjennom `thresholds` (`minFilesChanged` og `alwaysVerify`), og *hva* som skal sjekkes gjennom `rules`. Fordi dette ligger i en egen JSON fil, kan selve ferdigheten gjenbrukes på nye prosjekter uten å endre en linje kode.
-- **Skriptet (`prepare-diff.mjs`)** bygger den uavhengige kontrollpakken. Det henter faktiske bevis rett fra Git (`git diff` og nyopprettede filer), regner ut om kontrollen er `PÅKREVD` eller `VALGFRI` ut fra manifestet, og pakker dette sammen med prosjektreglene uten et eneste ord fra byggechatten. Merk at skriptet bruker en **ELLER** betingelse (`minFilesChanged` eller `alwaysVerify`) når det avgjør nivået.
-  - Tre eller flere endrede filer gir alltid `PÅKREVD`, selv om ingen følsomme filer er rørt.
-  - En eller to endrede filer der minst en matcher `alwaysVerify` (som `server.js`) gir også `PÅKREVD`.
-  - Kun når færre enn tre filer er endret *og* ingen følsomme filer er rørt, merkes kontrollpakken som `VALGFRI`.
-- **Ferdigheten (`SKILL.md`)** er arbeidsflyten og kontrakten. Den slår fast at arbeideragenten aldri får godkjenne eget arbeid, at kontrollen skal kjøres i en fersk subagent (eller ny chat) som kun får den opprinnelige bestillingen og kontrollpakken, og at svaret må starte med en av tre dommer (`### PASS`, `### FAIL` med filnavn, linje og konsekvens, eller `### PARTIAL` dersom tester ikke ble kjørt).
-
-### Forskjellen fra de tidligere labbene
-
-Ser du tilbake på de fire labbene så langt, dekker hver løsning sitt eget lag av feil.
-
-- **Lab 1 og Lab 2 (`AGENTS.md` og `clean-ui`)** former filstruktur, design og språk underveis mens agenten skriver koden.
-- **Lab 3 (`copy-guard`)** luker ut faste tegnsettingsfeil som tankestreker, midtpunkt og kolon i overskrifter. Slike glipper gir ujevnt språk, uten at selve appen tar skade.
-- **Lab 4 (`proof-verify`)** fanger endringer som faktisk kan ødelegge en kodebase i drift, som logiske feil, glemte tilgangssjekker, brutte forretningsregler og uventede bieffekter mellom filer.
-
-En logisk feil som en utkommentert `return` etter `401` gir gyldig JavaScript, passerer enkle tekstsjekker og lar serveren starte uten feilmeldinger. Derfor kan ingen fast tegnsjekk alene beskytte selve forretningslogikken, og nettopp derfor kombinerer Proof Agent et skript som henter rå `git diff` med en fersk kontrollagent som vurderer hva koden faktisk gjør.
-
-I siste leksjon i Modul 2 flytter vi både `copy-guard` og `proof-verify` inn i `demo-app/.agents/skills/` så agenten kjører hele sjekken selv.
+Slik unngår du at sikkerhetssjekken bremser deg på små pirk, samtidig som den slår full alarm så snart noen rører `server.js` eller endrer mange filer på en gang. I siste leksjon i Modul 2 flytter vi både `copy-guard` og `proof-verify` inn i `demo-app/.agents/skills/` så agenten kjører hele sjekken selv.

@@ -86,4 +86,4 @@ Globale ferdigheter har likevel en tydelig ulempe. Hver globale ferdighet laster
 
 For å slippe å lete etter ferdighetene dine senere, er det smart å samle dem i ett eget lite GitHub prosjekt (for eksempel `ditt-brukernavn/skills`). Når du starter et nytt skoleprosjekt eller kundeprosjekt, kopierer du bare inn de 1 til 2 mappene du faktisk trenger ned i `.agents/skills/`.
 
-> **Før du går videre.** Åpne hovedmappen **`agentic` som aktivt workspace** igjen i editoren før du går til siste leksjon i Modul 1.
+> **Før du går til Modul 2.** Åpne hovedmappen **`agentic` som aktivt workspace** igjen i editoren før du starter på Lab 3.
