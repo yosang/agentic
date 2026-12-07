@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
-import type { Locale } from "@/lib/i18n";
+import { cache } from "react";
+import { localizeHref, type Locale } from "@/lib/i18n";
 
 export type LessonKind = "fagstoff" | "lab";
 
@@ -108,19 +109,16 @@ function localizeHtml(rawHtml: string, locale: Locale): string {
 
     // Keep internal markdown links inside /en/
     html = html.replace(
-      /(<a\b[^>]*\bhref=["'])(\/(?:lessons\/[^"']*|faq|begreper)?)(["'])/g,
-      (_match, prefix: string, href: string, suffix: string) => {
-        if (href.startsWith("/en")) return `${prefix}${href}${suffix}`;
-        const localized = href === "/" ? "/en" : `/en${href}`;
-        return `${prefix}${localized}${suffix}`;
-      }
+      /(<a\b[^>]*\bhref=["'])(\/(?:lessons\/[^"']*|faq(?:[#?][^"']*)?|begreper(?:[#?][^"']*)?)?)(["'])/g,
+      (_match, prefix: string, href: string, suffix: string) =>
+        `${prefix}${localizeHref(href, "en")}${suffix}`
     );
   }
 
   return html;
 }
 
-export function getCourseTree(locale: Locale = "no"): CourseSection[] {
+const loadCourseTree = cache((locale: Locale): CourseSection[] => {
   if (!fs.existsSync(LESSONS_ROOT_NO)) {
     return [];
   }
@@ -188,6 +186,10 @@ export function getCourseTree(locale: Locale = "no"): CourseSection[] {
   });
 
   return sections.sort((a, b) => a.order - b.order);
+});
+
+export function getCourseTree(locale: Locale = "no"): CourseSection[] {
+  return loadCourseTree(locale);
 }
 
 export function getAllLessons(locale: Locale = "no"): LessonSummary[] {

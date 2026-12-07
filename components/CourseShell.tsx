@@ -28,6 +28,21 @@ export function CourseShell({ sectionsByLocale, children }: CourseShellProps) {
     document.documentElement.lang = locale === "en" ? "en" : "nb";
   }, [locale]);
 
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
   const homeHref = localizeHref("/", locale);
   const glossaryHref = localizeHref("/begreper", locale);
   const faqHref = localizeHref("/faq", locale);
@@ -118,6 +133,7 @@ export function CourseShell({ sectionsByLocale, children }: CourseShellProps) {
                           <Link
                             href={href}
                             className={`nav-item ${active ? "active" : ""}`}
+                            aria-current={active ? "page" : undefined}
                             onClick={() => setMenuOpen(false)}
                           >
                             <span className={`nav-status ${done ? "done" : ""}`} aria-hidden="true">
@@ -138,6 +154,7 @@ export function CourseShell({ sectionsByLocale, children }: CourseShellProps) {
             <Link
               href={glossaryHref}
               className={`nav-item nav-item-aux ${pathname === glossaryHref ? "active" : ""}`}
+              aria-current={pathname === glossaryHref ? "page" : undefined}
               onClick={() => setMenuOpen(false)}
             >
               <span className="nav-icon" aria-hidden="true">
@@ -148,6 +165,7 @@ export function CourseShell({ sectionsByLocale, children }: CourseShellProps) {
             <Link
               href={faqHref}
               className={`nav-item nav-item-aux ${pathname === faqHref ? "active" : ""}`}
+              aria-current={pathname === faqHref ? "page" : undefined}
               onClick={() => setMenuOpen(false)}
             >
               <span className="nav-icon" aria-hidden="true">

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { detectPreferredLocale, LOCALE_COOKIE } from "@/lib/i18n";
+import { detectPreferredLocale, getLocaleFromPathname, LOCALE_COOKIE } from "@/lib/i18n";
 
 const PUBLIC_FILE = /\.[^/]+$/;
 
@@ -18,7 +18,7 @@ export function proxy(request: NextRequest) {
   }
 
   // Direct /en visits always render English
-  if (pathname === "/en" || pathname.startsWith("/en/")) {
+  if (getLocaleFromPathname(pathname) === "en") {
     return NextResponse.next();
   }
 

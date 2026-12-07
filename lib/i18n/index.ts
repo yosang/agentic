@@ -50,8 +50,12 @@ export function detectPreferredLocale(acceptLanguage: string | null): Locale {
       }
       return { tag, q, index };
     })
-    .filter((entry) => entry.tag && entry.q > 0)
+    .filter((entry) => entry.tag && entry.tag !== "*" && entry.q > 0)
     .sort((a, b) => b.q - a.q || a.index - b.index);
+
+  if (weighted.length === 0) {
+    return "no";
+  }
 
   for (const entry of weighted) {
     const primary = entry.tag.split("-")[0];

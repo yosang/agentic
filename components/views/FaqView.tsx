@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { localizeHref, type Locale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/i18n/dict";
 
@@ -367,10 +368,15 @@ export function FaqView({ locale }: FaqViewProps) {
       </div>
 
       <footer className="lesson-footer">
-        <Link href={localizeHref("/", locale)} className="pager-link">
-          <span className="pager-label">{dict.pager.back}</span>
-          <span className="pager-title">{dict.pager.courseOverview}</span>
-        </Link>
+        <div className="pager">
+          <Link href={localizeHref("/", locale)} className="pager-link">
+            <span className="pager-label">
+              <ArrowLeft size={13} />
+              {dict.pager.back}
+            </span>
+            <span className="pager-title">{dict.pager.courseOverview}</span>
+          </Link>
+        </div>
       </footer>
     </article>
   );

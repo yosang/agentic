@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { localizeHref, type Locale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/i18n/dict";
 
@@ -740,11 +741,17 @@ export function GlossaryView({ locale }: GlossaryViewProps) {
       <footer className="lesson-footer">
         <div className="pager">
           <Link href={localizeHref("/", locale)} className="pager-link">
-            <span className="pager-label">{dict.pager.back}</span>
+            <span className="pager-label">
+              <ArrowLeft size={13} />
+              {dict.pager.back}
+            </span>
             <span className="pager-title">{dict.pager.courseOverview}</span>
           </Link>
           <Link href={localizeHref("/faq", locale)} className="pager-link next">
-            <span className="pager-label">{dict.pager.next}</span>
+            <span className="pager-label">
+              {dict.pager.next}
+              <ArrowRight size={13} />
+            </span>
             <span className="pager-title">{dict.pager.faqTitle}</span>
           </Link>
         </div>
