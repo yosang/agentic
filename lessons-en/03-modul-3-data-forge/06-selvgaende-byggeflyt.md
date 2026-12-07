@@ -62,8 +62,6 @@ Watch how the skills you built kick in one after another.
 
 ![The agent builds the feature, runs tests and launches an independent Proof Agent automatically all the way to PASS](/images/feature-slice-auto-proof.jpg)
 
-Notice one neat detail in the screenshot above. When this screenshot was taken, an old bug from Module 2 was still sitting in `server.js` (the commented out `// return;` line after `401` in `/api/admin/export`). Without anyone asking, the tests and security rules in `proof.json` caught the bug and got it fixed before the reviewer agent gave the green light. That is what it feels like when your safety net actually works for you.
-
 ## Step 4. Test the finished feature in the browser and commit the milestone
 
 Start the server in a terminal inside `demo-app/` and open `http://localhost:4000` in your browser.
