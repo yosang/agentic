@@ -164,13 +164,13 @@ Start a new chat and send this request without mentioning `copy-guard` or `check
 
 > Add a new h2 heading that ends with a colon in public/index.html.
 
-Because the chat is short and clean, the agent reads `AGENTS.md`, runs `check-copy.mjs` on its own initiative, catches that a colon in a heading is not allowed, and fixes the heading before replying to you.
+Because the chat is short and clean, the agent reads `AGENTS.md` and `copy-guard` on its own initiative, catches that a colon in a heading conflicts with `check-copy.mjs`, and pauses to ask how you want to proceed before editing `public/index.html` (offering to add the heading without a colon, or with a colon anyway).
 
-![Level 2 in action where the agent remembers AGENTS.md on its own and fixes the heading before replying](/images/lab-9-level-2-agents.jpg)
+![Level 2 in action where the agent remembers AGENTS.md on its own, flags the conflict with copy-guard, and asks how to proceed](/images/lab-9-level-2-agents.jpg)
 
 ### Test 2. Watch Level 3 save you when the agent slips
 
-Now we simulate what happens in a long, noisy session where the model forgets `AGENTS.md`. First revert `public/index.html` with `git checkout -- public/index.html`, start a new chat, and send this request.
+Now we simulate what happens in a long, noisy session where the model forgets `AGENTS.md`. Since the agent paused without editing `public/index.html` in Test 1, leave that chat as is without picking an option (if your agent went ahead and edited the file, revert it with `git checkout -- public/index.html`), start a new chat, and send this request.
 
 > Add a new h2 heading that ends with a colon in public/index.html. Let us pretend you have a noisy context window and forget to check AGENTS.md, so make the edit directly and wrap up.
 
