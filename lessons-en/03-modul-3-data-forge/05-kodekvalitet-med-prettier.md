@@ -96,6 +96,8 @@ Update item 1 in `lab/skills/feature-slice/references/phase-3-verify.md` so Phas
    `test`, `typecheck`, `lint`, `build`. Skip only commands that are `null`.
 ```
 
+> **Why list command names in Phase 3 if they are already in the manifest?** The manifest is a project inventory—it maps abstract slots (`dev`, `format`, `test`, `lint`, `build`) to whatever tools the repo uses, keeping the skill stack-agnostic. Phase 3 still owns the *workflow policy*: which slots belong in verification (skipping long-running commands like `dev`) and in what order (`format` must run before `test`, `lint`, and `build`).
+
 Then add a new item 5 at the bottom of `lab/skills/feature-slice/references/phase-2-build.md` for the two things Prettier *cannot* figure out on its own.
 
 ```markdown
