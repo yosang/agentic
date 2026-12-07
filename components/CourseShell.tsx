@@ -193,7 +193,40 @@ export function CourseShell({ sectionsByLocale, children }: CourseShellProps) {
           </div>
         </aside>
 
-        <main className="main">{children}</main>
+        <main className="main">
+          {children}
+          <footer className="site-footer" aria-label={dict.footer.ariaLabel}>
+            <p className="site-footer-credit">
+              {dict.footer.createdBy} <strong>Yosmel Chiang</strong>
+            </p>
+            <nav className="site-footer-links" aria-label={dict.footer.linksAriaLabel}>
+              <a
+                href="https://www.linkedin.com/in/yosmel-chiang/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                LinkedIn
+              </a>
+              <a href="https://yosmel.no" target="_blank" rel="noreferrer">
+                yosmel.no
+              </a>
+              <a
+                href="https://github.com/yosang/agentic"
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub
+              </a>
+              <a
+                href="https://github.com/yosang/agentic/blob/main/LICENSE"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {dict.footer.license}
+              </a>
+            </nav>
+          </footer>
+        </main>
       </div>
     </>
   );

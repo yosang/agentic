@@ -2,6 +2,16 @@
   "name": "agentic-skills-course",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
+  "author": {
+    "name": "Yosmel Chiang",
+    "url": "https://www.linkedin.com/in/yosmel-chiang/"
+  },
+  "homepage": "https://agentic.yosmel.no",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yosang/agentic.git"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",

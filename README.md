@@ -63,3 +63,9 @@ Finner du feil i fagstoffet eller øvelsene, opprett gjerne en Issue. Har du for
 | `npm run dev` | Starter kursportalen lokalt |
 | `npm run build` | Bygger alle norske og engelske Markdown leksjoner som statiske sider |
 | `npm run typecheck` | Kjører `tsc --noEmit` |
+
+## Forfatter og lisens
+
+Laget av **Yosmel Chiang** ([LinkedIn](https://www.linkedin.com/in/yosmel-chiang/), [yosmel.no](https://yosmel.no)).
+
+Prosjektet og kursinnholdet er publisert under [MIT-lisensen](LICENSE).

@@ -25,6 +25,8 @@ const defaultSite = getDictionary("no").site;
 export const metadata: Metadata = {
   title: defaultSite.title,
   description: defaultSite.description,
+  authors: [{ name: "Yosmel Chiang", url: "https://www.linkedin.com/in/yosmel-chiang/" }],
+  creator: "Yosmel Chiang",
 };
 
 const LANG_INIT_SCRIPT =

@@ -40,3 +40,7 @@ Når du er ferdig med alle fem modulene, har du bygget et komplett lite økosyst
 3. Åpne prosjektet i et agentverktøy og start på Modul 1. Du kan gjennomføre hele workshopen gratis uten betalingskort med **Google Antigravity** eller **GitHub Copilot i VS Code** (Free eller GitHub Student Developer Pack), eller bruke **Cursor** eller **Claude Code**.
 
 Regn med rundt **6 til 7,5 timer** effektiv tid totalt. Du kan ta alt på en rolig helg, eller fordele en modul i uka ved siden av studier og jobb.
+
+---
+
+Laget av **Yosmel Chiang** ([LinkedIn](https://www.linkedin.com/in/yosmel-chiang/) · [yosmel.no](https://yosmel.no) · [MIT-lisens](../LICENSE)).

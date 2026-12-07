@@ -59,4 +59,10 @@ export const en: UiDictionary = {
     description:
       "A quick, plain overview of what the core concepts, skills, and scripts in the workshop mean, and where you meet them.",
   },
+  footer: {
+    ariaLabel: "Author and license",
+    linksAriaLabel: "Author links",
+    createdBy: "Created by",
+    license: "MIT License",
+  },
 };

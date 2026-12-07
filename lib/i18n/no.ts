@@ -56,6 +56,12 @@ export const no = {
     description:
       "En rask oversikt på rett frem norsk over hva de engelske navnene, ferdighetene og skriptene i workshopen egentlig betyr, og hvor i kurset du møter dem.",
   },
+  footer: {
+    ariaLabel: "Forfatter og lisens",
+    linksAriaLabel: "Forfatterlenker",
+    createdBy: "Laget av",
+    license: "MIT-lisens",
+  },
 };
 
 export type UiDictionary = typeof no;

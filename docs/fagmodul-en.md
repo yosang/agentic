@@ -40,3 +40,7 @@ After finishing all five modules, you have a working toolkit you can drop straig
 3. Open the project in your preferred agent tool and start Module 1. You can complete the entire workshop for free without a credit card using **Google Antigravity** or **GitHub Copilot in VS Code** (Free or GitHub Student Developer Pack), or use **Cursor** or **Claude Code**.
 
 Plan for about **6 to 7.5 hours** of focused time in total. You can complete it over a quiet weekend or take one module per week alongside classes and work.
+
+---
+
+Created by **Yosmel Chiang** ([LinkedIn](https://www.linkedin.com/in/yosmel-chiang/) · [yosmel.no](https://yosmel.no) · [MIT License](../LICENSE)).
