@@ -97,7 +97,7 @@ Oppdater punkt 1 i `lab/skills/feature-slice/references/phase-3-verify.md` slik 
    som er `null`.
 ```
 
-> **Hvorfor nevne kommandonavn i Fase 3 når de allerede ligger i manifestet?** Manifestet er en oversikt over hva prosjektet tilbyr – det kobler faste roller (`dev`, `format`, `test`, `lint`, `build`) til verktøyene repoet faktisk bruker, slik at skillen forblir teknologiuavhengig. Fase 3 eier fortsatt *arbeidsflyten*: hvilke roller som hører hjemme i verifisering (uten å starte evigvarende kommandoer som `dev`) og i hvilken rekkefølge (`format` må kjøre før `test`, `lint` og `build`).
+> **Hvorfor nevne kommandonavn i Fase 3 når de allerede ligger i manifestet?** Manifestet er en oversikt over hva prosjektet tilbyr, og kobler faste roller (`dev`, `format`, `test`, `lint`, `build`) til verktøyene repoet faktisk bruker slik at ferdigheten forblir uavhengig av teknologi. Fase 3 styrer fortsatt *arbeidsflyten*, altså hvilke roller som hører hjemme i verifisering (uten å starte langvarige kommandoer som `dev`) og i hvilken rekkefølge (`format` må kjøre før `test`, `lint` og `build`).
 
 Legg deretter til ett nytt punkt 5 nederst i `lab/skills/feature-slice/references/phase-2-build.md` for de to tingene Prettier *ikke* kan tenke ut selv.
 

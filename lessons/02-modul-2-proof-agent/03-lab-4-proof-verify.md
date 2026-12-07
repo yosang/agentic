@@ -76,13 +76,19 @@ function runGit(args) {
 }
 
 // Del 1: Spør Git hvilke filer i målmappen som er endret eller nyopprettet, og hent selve kodeendringene
-const trackedRaw = runGit(["diff", "--name-only", "."]);
+const trackedRaw = runGit(["diff", "HEAD", "--name-only", "--", "."]);
 const untrackedRaw = runGit(["ls-files", "--others", "--exclude-standard", "."]);
+const untrackedFiles = untrackedRaw ? untrackedRaw.split(/\r?\n/) : [];
 const changedFiles = [
     ...(trackedRaw ? trackedRaw.split(/\r?\n/) : []),
-    ...(untrackedRaw ? untrackedRaw.split(/\r?\n/) : []),
+    ...untrackedFiles,
 ];
-const diffText = runGit(["diff", "."]);
+const untrackedDiffs = untrackedFiles.map((file) => {
+    const content = fs.readFileSync(path.resolve(targetRepo, file), "utf8");
+    const addedLines = content.split(/\r?\n/).map((line) => `+${line}`).join("\n");
+    return `diff --git a/${file} b/${file}\nnew file\n--- /dev/null\n+++ b/${file}\n${addedLines}`;
+});
+const diffText = [runGit(["diff", "HEAD", "--", "."]), ...untrackedDiffs].filter(Boolean).join("\n\n");
 
 if (changedFiles.length === 0) {
     console.log("Ingen ucommitede endringer funnet i arbeidsmappen.");
@@ -140,7 +146,7 @@ console.log("```");
 
 ### Hva dette skriptet løser
 
-- `execFileSync("git", ["diff", "."])` og `ls-files --others` henter både endrede og nyopprettede filer kun innenfor valgt mappe, helt uavhengig av hva en agent påstår at den har gjort.
+- `execFileSync("git", ["diff", "HEAD", "--", "."])` og `ls-files --others` henter både ucommitede endringer (også etter `git add`) og nyopprettede filer kun innenfor valgt mappe, helt uavhengig av hva en agent påstår at den har gjort.
 - `shouldVerify` slår fast om kontrollen er `PÅKREVD` eller `VALGFRI` ut fra tersklene i `demo-app.proof.json`.
 - Utskriften er klar til å sendes rett til en fersk kontrollagent uten å ta med seg et eneste ord fra byggechatten.
 

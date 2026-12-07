@@ -32,9 +32,9 @@ cp -r lab/skills/feature-slice demo-app/.agents/skills/
 
 Du trenger ikke kopiere over `lab/manifests/demo-app.manifest.json`. Siden `feature-slice/SKILL.md` sjekker om manifestet finnes før den starter, vil agenten selv kjøre `project-init` første gang og opprette `demo-app/project.manifest.json` med lokale stier.
 
-## Steg 2. Oppdater skriptstien i demo-app/.agents/skills/project-init/SKILL.md
+## Steg 2. Oppdater lokale stier i kopiene under demo-app
 
-Åpne kopien i `demo-app/.agents/skills/project-init/SKILL.md` og oppdater punkt 1 slik at den peker til skriptet og manifestet inne i `demo-app/`.
+1. Åpne kopien i `demo-app/.agents/skills/project-init/SKILL.md` og oppdater punkt 1 slik at den peker til skriptet og manifestet inne i `demo-app/`.
 
 ````markdown
 1. Kjør skriptet mot prosjektmappen.
@@ -43,6 +43,8 @@ Du trenger ikke kopiere over `lab/manifests/demo-app.manifest.json`. Siden `feat
 node .agents/skills/project-init/scripts/discover.mjs . project.manifest.json
 ```
 ````
+
+2. Fjern referansen til `lab/manifests/` i `demo-app/.agents/skills/feature-slice/SKILL.md` og `demo-app/.agents/skills/feature-slice/references/phase-1-plan.md` så de kun peker til `project.manifest.json` i prosjektroten. Da er kopiene helt uavhengige av `lab/` og klare til å flyttes til egne prosjekter senere.
 
 ## Steg 3. Send en enkel brukerbestilling i en ny chat
 

@@ -17,7 +17,7 @@ I denne øvelsen lager du ferdigheten `copy-guard` inne i `lab/` med to filer, h
 1. `lab/skills/copy-guard/SKILL.md` som forteller agenten når og hvordan skriptet skal kjøres.
 2. `lab/skills/copy-guard/scripts/check-copy.mjs` som skanner tekstfiler og stopper med exit kode `1` ved tankestreker (`—` eller `–`), midtpunkt (`·`) eller kolon i en overskrift.
 
-> **Aktivt workspace og rask sjekk av øvingsappen.** Jobb fra rotmappen `agentic` gjennom hele denne labben. Fra og med Modul 2 tester vi skriptene våre mot `demo-app/`, som krever Node 20 eller nyere. Kjør gjerne `node -v` og `npm --prefix demo-app test` i terminalen først så du ser at testene svarer `Alle tester i demo-app bestod.` Vil du titte på selve appen i nettleseren, kjører du `npm --prefix demo-app start` og åpner `http://localhost:4000`.
+> **Aktivt workspace og rask sjekk av øvingsappen.** Jobb fra rotmappen `agentic` gjennom hele denne labben. Fra og med Modul 2 tester vi skriptene våre mot `demo-app/`, som krever Node 20 eller nyere. Kjør gjerne `node -v` og `npm --prefix demo-app test` i terminalen først så du ser at testene svarer `Alle tester i demo-app bestod.` (Hvis Windows PowerShell stopper `npm.ps1` med en melding om at kjøring av skript er deaktivert, kjør `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` en gang i PowerShell eller bruk `npm.cmd`.) Vil du titte på selve appen i nettleseren, kjører du `npm --prefix demo-app start` og åpner `http://localhost:4000`.
 
 ## Steg 1. Opprett mappene
 

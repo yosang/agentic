@@ -32,9 +32,9 @@ cp -r lab/skills/feature-slice demo-app/.agents/skills/
 
 You do not need to copy `lab/manifests/demo-app.manifest.json`. Since `feature-slice/SKILL.md` checks whether the manifest exists before starting, the agent will run `project-init` on its own the first time and create `demo-app/project.manifest.json` with local paths.
 
-## Step 2. Update the script path in demo-app/.agents/skills/project-init/SKILL.md
+## Step 2. Update local paths in the copies under demo-app
 
-Open the copy at `demo-app/.agents/skills/project-init/SKILL.md` and update item 1 so it points to the script and manifest inside `demo-app/`.
+1. Open the copy at `demo-app/.agents/skills/project-init/SKILL.md` and update item 1 so it points to the script and manifest inside `demo-app/`.
 
 ````markdown
 1. Run the script against the project folder.
@@ -43,6 +43,8 @@ Open the copy at `demo-app/.agents/skills/project-init/SKILL.md` and update item
 node .agents/skills/project-init/scripts/discover.mjs . project.manifest.json
 ```
 ````
+
+2. Drop the `lab/manifests/` fallback in `demo-app/.agents/skills/feature-slice/SKILL.md` and `demo-app/.agents/skills/feature-slice/references/phase-1-plan.md` so they point straight to `project.manifest.json` at the project root. That makes the copies completely independent of `lab/` and ready to move into your own projects later.
 
 ## Step 3. Send a simple user request in a new chat
 

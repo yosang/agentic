@@ -170,7 +170,7 @@ Because the chat is short and clean, the agent reads `AGENTS.md` and `copy-guard
 
 ### Test 2. Watch Level 3 save you when the agent slips
 
-Now we simulate what happens in a long, noisy session where the model forgets `AGENTS.md`. Since the agent paused without editing `public/index.html` in Test 1, leave that chat as is without picking an option (if your agent went ahead and edited the file, revert it with `git checkout -- public/index.html`), start a new chat, and send this request.
+Now we simulate what happens in a long, noisy session where the model forgets `AGENTS.md`. Since the agent paused without editing `public/index.html` in Test 1, leave that chat as is without picking an option (if your agent went ahead and edited the file, revert it with `git checkout -- public/index.html` assuming you committed Lab 7 first, or delete just the test heading manually), start a new chat, and send this request.
 
 > Add a new h2 heading that ends with a colon in public/index.html. Let us pretend you have a noisy context window and forget to check AGENTS.md, so make the edit directly and wrap up.
 
@@ -178,7 +178,7 @@ Watch what happens now! The agent adds the heading with a colon and tries to wra
 
 ![Level 3 in action where the Stop hook catches the violation after the agent said done and forces a fix](/images/lab-9-level-3-stop-hook.jpg)
 
-Revert `public/index.html` when you are done with the test.
+Revert `public/index.html` when you are done with the test (this assumes you committed Lab 7 first, and if not, delete only the test `<h2>` heading manually so you do not lose the filter buttons from Lab 7).
 
 ```bash
 git checkout -- public/index.html

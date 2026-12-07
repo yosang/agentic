@@ -30,41 +30,41 @@ Open a **new** terminal window (keep `npm start` running in the first one). Past
 
 #### Windows PowerShell
 
-In Windows PowerShell, `curl` is an alias for a different built-in command (`Invoke-WebRequest`), so you must use `curl.exe --%` instead.
+In Windows PowerShell, `curl` is an alias for a different built in command (`Invoke-WebRequest`), so you must use `curl.exe --%` instead.
 
-**1. Typo in the key (`tile` instead of `title`) — should return `400 Bad Request`:**
+**1. Typo in the key (`tile` instead of `title`), which should return `400 Bad Request`.**
 
 ```powershell
 curl.exe --% -i -X POST http://localhost:4000/api/tasks -H "Content-Type: application/json" -d "{\"tile\":\"my new task\"}"
 ```
 
-**2. Valid task — should return `201 Created`:**
+**2. Valid task, which should return `201 Created`.**
 
 ```powershell
 curl.exe --% -i -X POST http://localhost:4000/api/tasks -H "Content-Type: application/json" -d "{\"title\":\"my new task\"}"
 ```
 
-**3. Run command #2 one more time, then fetch the list:**
+**3. Run command 2 one more time, then fetch the list.**
 
 ```powershell
 curl.exe http://localhost:4000/api/tasks
 ```
 
-#### macOS / Linux / Git Bash
+#### Mac, Linux, and Git Bash
 
-**1. Typo in the key (`tile` instead of `title`) — should return `400 Bad Request`:**
+**1. Typo in the key (`tile` instead of `title`), which should return `400 Bad Request`.**
 
 ```bash
 curl -i -X POST http://localhost:4000/api/tasks -H "Content-Type: application/json" -d '{"tile":"my new task"}'
 ```
 
-**2. Valid task — should return `201 Created`:**
+**2. Valid task, which should return `201 Created`.**
 
 ```bash
 curl -i -X POST http://localhost:4000/api/tasks -H "Content-Type: application/json" -d '{"title":"my new task"}'
 ```
 
-**3. Run command #2 one more time, then fetch the list:**
+**3. Run command 2 one more time, then fetch the list.**
 
 ```bash
 curl http://localhost:4000/api/tasks

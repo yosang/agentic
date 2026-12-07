@@ -26,45 +26,45 @@ npm start
 <details>
 <summary>Har du ikke Postman installert? Kjør de tre testene rett i en ny terminal</summary>
 
-Åpne et **nytt** terminalvindu (la `npm start` fortsette å kjøre i det første). Lim inn **én hel kommando av gangen** og trykk Enter (ikke skriv bare `curl` og trykk Enter først).
+Åpne et **nytt** terminalvindu (la `npm start` fortsette å kjøre i det første). Lim inn **en hel kommando av gangen** og trykk Enter (ikke skriv bare `curl` og trykk Enter først).
 
 #### Windows PowerShell
 
 I Windows PowerShell er `curl` et alias for en annen innebygd kommando (`Invoke-WebRequest`), så du må bruke `curl.exe --%` i stedet.
 
-**1. Skrivefeil i nøkkelen (`tile` i stedet for `title`) — skal gi `400 Bad Request`:**
+**1. Skrivefeil i nøkkelen (`tile` i stedet for `title`), som skal gi `400 Bad Request`.**
 
 ```powershell
 curl.exe --% -i -X POST http://localhost:4000/api/tasks -H "Content-Type: application/json" -d "{\"tile\":\"min nye oppgave\"}"
 ```
 
-**2. Gyldig oppgave — skal gi `201 Created`:**
+**2. Gyldig oppgave, som skal gi `201 Created`.**
 
 ```powershell
 curl.exe --% -i -X POST http://localhost:4000/api/tasks -H "Content-Type: application/json" -d "{\"title\":\"min nye oppgave\"}"
 ```
 
-**3. Kjør kommando #2 én gang til, og hent deretter listen:**
+**3. Kjør kommando 2 en gang til, og hent deretter listen.**
 
 ```powershell
 curl.exe http://localhost:4000/api/tasks
 ```
 
-#### macOS / Linux / Git Bash
+#### Mac, Linux og Git Bash
 
-**1. Skrivefeil i nøkkelen (`tile` i stedet for `title`) — skal gi `400 Bad Request`:**
+**1. Skrivefeil i nøkkelen (`tile` i stedet for `title`), som skal gi `400 Bad Request`.**
 
 ```bash
 curl -i -X POST http://localhost:4000/api/tasks -H "Content-Type: application/json" -d '{"tile":"min nye oppgave"}'
 ```
 
-**2. Gyldig oppgave — skal gi `201 Created`:**
+**2. Gyldig oppgave, som skal gi `201 Created`.**
 
 ```bash
 curl -i -X POST http://localhost:4000/api/tasks -H "Content-Type: application/json" -d '{"title":"min nye oppgave"}'
 ```
 
-**3. Kjør kommando #2 én gang til, og hent deretter listen:**
+**3. Kjør kommando 2 en gang til, og hent deretter listen.**
 
 ```bash
 curl http://localhost:4000/api/tasks

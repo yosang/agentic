@@ -56,7 +56,7 @@ Because both the server code in `demo-app` and `check-copy.mjs` only use built i
 
 ## Step 2. Commit, push, and check Actions on GitHub
 
-Now save the skills you built in `lab/`, the filter feature, `AGENTS.md`, and hooks from Lab 7 and Lab 8 in `demo-app/`, and the new workflow in `.github/`, and push everything up to your own fork on GitHub. (The `.build-state/` folder is already in `.gitignore`, so temporary state files are automatically left out.)
+Now save the skills you built in `lab/`, `AGENTS.md` and hooks from Lab 8 in `demo-app/` (along with the filter feature from Lab 7 if you have not committed it yet), and the new workflow in `.github/`, and push everything up to your own fork on GitHub. (The `.build-state/` folder is already in `.gitignore`, so temporary state files are automatically left out.)
 
 ```bash
 git add lab demo-app .github

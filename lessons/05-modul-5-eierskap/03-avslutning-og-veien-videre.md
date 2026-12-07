@@ -46,7 +46,7 @@ Når du skal **lage helt nye ferdigheter selv**, trenger du ikke starte med en t
 
 Før du leverer en skoleoppgave, en eksamen eller en Pull Request på jobb, ta en enkel sjekk med lukket editor. Kan du forklare med egne ord hvorfor datamodellen, rammene og sikkerhetssjekken er bygget som de er, og skrive videre i filene uten hjelp? Hvis svaret er nei, har agenten tatt faglige valg du selv skulle tatt.
 
-Vil du øve mer med en gang, kan du kopiere ut `demo-app/`, kjøre `git init` og bygge videre på den som ditt eget repo med nye funksjoner. Da får du kjent hele kjeden i fingrene på et ekte lite prosjekt.
+Vil du øve mer med en gang, kan du kopiere ut `demo-app/`, legge inn en egen `.gitignore` (med `node_modules/`, `.build-state/` og `data/`), kjøre `git init` og bygge videre på den som ditt eget repo med nye funksjoner. Da får du kjent hele kjeden i fingrene på et ekte lite prosjekt.
 
 ## Spørsmål, tilbakemeldinger og bidrag
 

@@ -170,7 +170,7 @@ Fordi chatten er kort og oversiktlig, leser agenten `AGENTS.md`, kjører `check-
 
 ### Test 2. Se Nivå 3 redde deg når agenten glipper
 
-Nå simulerer vi det som skjer i en lang, støyete økt der modellen glemmer `AGENTS.md`. Rull først tilbake `public/index.html` med `git checkout -- public/index.html`, start en ny chat, og send denne bestillingen.
+Nå simulerer vi det som skjer i en lang, støyete økt der modellen glemmer `AGENTS.md`. Rull først tilbake `public/index.html` med `git checkout -- public/index.html` (forutsatt at du committet Lab 7 først, ellers sletter du bare testoverskriften manuelt så filterknappene fra Lab 7 blir stående), start en ny chat, og send denne bestillingen.
 
 > Lag en ny h2 overskrift som slutter på kolon i public/index.html. La oss late som du har et støyete kontekstvindu og glemmer å sjekke AGENTS.md, så du gjennomfører endringen direkte og avslutter.
 
@@ -178,7 +178,7 @@ Se hva som skjer nå! Agenten legger inn overskriften med kolon og prøver å si
 
 ![Nivå 3 i aksjon der Stop hooken fanger regelbruddet etter at agenten sa ferdig og tvinger en rettelse](/images/lab-9-level-3-stop-hook.jpg)
 
-Rull tilbake `public/index.html` når du er ferdig med testen.
+Rull tilbake `public/index.html` når du er ferdig med testen (dette forutsetter at du committet Lab 7 først, og hvis ikke sletter du bare testoverskriften `<h2>` manuelt slik at du ikke mister filterknappene fra Lab 7).
 
 ```bash
 git checkout -- public/index.html

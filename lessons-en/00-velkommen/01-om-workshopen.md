@@ -9,7 +9,7 @@ kind: "fagstoff"
 <div class="author-intro">
   <img src="/images/portrait.jpg" alt="Portrait of Yosmel Chiang" loading="eager" />
   <p>
-    My name is <strong>Yosmel</strong>, and I am a full stack developer and student at Noroff. You can find my projects at <a href="https://yosmel.no" target="_blank" rel="noreferrer">yosmel.no</a>, and at <a href="https://yosmel.no/ai" target="_blank" rel="noreferrer">yosmel.no/ai</a> you can read more about how I use AI in my day to day work.
+    My name is <strong>Yosmel</strong>, and I am a fullstack developer who studied at Noroff. You can find my projects at <a href="https://yosmel.no" target="_blank" rel="noreferrer">yosmel.no</a>, and at <a href="https://yosmel.no/ai" target="_blank" rel="noreferrer">yosmel.no/ai</a> you can read more about how I use AI in my day to day work.
   </p>
 </div>
 

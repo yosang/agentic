@@ -17,7 +17,7 @@ In this lab you will build the `copy-guard` skill inside `lab/` with two files a
 1. `lab/skills/copy-guard/SKILL.md` which tells the agent when and how to run the script.
 2. `lab/skills/copy-guard/scripts/check-copy.mjs` which scans text files and exits with code `1` on em or en dashes (`—` or `–`), middots (`·`) or colons in a heading.
 
-> **Active workspace and quick check of the practice app.** Work from the root folder `agentic` throughout this lab. Starting in Module 2 we test our scripts against `demo-app/`, which requires Node 20 or newer. Run `node -v` and `npm --prefix demo-app test` in your terminal first so you see the tests reply `Alle tester i demo-app bestod.` If you want to look at the app in your browser, run `npm --prefix demo-app start` and open `http://localhost:4000`.
+> **Active workspace and quick check of the practice app.** Work from the root folder `agentic` throughout this lab. Starting in Module 2 we test our scripts against `demo-app/`, which requires Node 20 or newer. Run `node -v` and `npm --prefix demo-app test` in your terminal first so you see the tests reply `Alle tester i demo-app bestod.` (If Windows PowerShell blocks `npm.ps1` because running scripts is disabled, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once in PowerShell or use `npm.cmd`.) If you want to look at the app in your browser, run `npm --prefix demo-app start` and open `http://localhost:4000`.
 
 ## Step 1. Create the folders
 

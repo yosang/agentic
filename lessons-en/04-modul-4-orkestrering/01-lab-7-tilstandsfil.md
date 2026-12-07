@@ -144,7 +144,8 @@ Add these short items to the three phase files under `.agents/skills/feature-sli
 
 ```markdown
 5. Once all tests in the manifest have passed, run `.agents/skills/proof-verify/SKILL.md`
-   (`prepare-diff.mjs`) and complete an independent review before suggesting a commit.
+   (`prepare-diff.mjs`), complete an independent review, and update `.build-state/<build-id>.json`
+   to `"completedPhases": [1, 2, 3]` before suggesting a commit.
 ```
 
 With those lines in place, you have linked planning, mechanical phase gating, focused building, formatting, automated tests, and independent review into one continuous chain.
@@ -164,6 +165,13 @@ Approve the plan, and watch every step kick in one after another through the sta
 ![The full chain completed with state file, tests, UI update, and independent review](/images/lab-7-challenge-done.jpg)
 
 Take a look inside `.build-state/`. You will find the JSON trail the agent created and updated to `"completedPhases": [1, 2, 3]` on its own. On a busy study day, you can approve Phase 1 before lunch, close the editor, and pick it up in a fresh chat in the evening without explaining the background all over again. The `.build-state/` folder is already in `.gitignore` so temporary state stays out of Git.
+
+Commit the Lab 7 changes from `demo-app/` before moving on, so your filter feature in `public/index.html` is saved in Git before we test hooks on that same file in Lab 8.
+
+```bash
+git add .
+git commit -m "Add state file and task filter from Lab 7"
+```
 
 ## What is the point of all this setup
 

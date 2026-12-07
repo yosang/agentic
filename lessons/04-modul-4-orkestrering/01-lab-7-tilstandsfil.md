@@ -144,7 +144,8 @@ Legg inn disse korte punktene i de tre fasefilene under `.agents/skills/feature-
 
 ```markdown
 5. Når alle tester i manifestet har bestått, kjør `.agents/skills/proof-verify/SKILL.md`
-   (`prepare-diff.mjs`) og gjennomfør uavhengig kontroll før du foreslår commit.
+   (`prepare-diff.mjs`), gjennomfør uavhengig kontroll og oppdater `.build-state/<build-id>.json`
+   til `"completedPhases": [1, 2, 3]` før du foreslår commit.
 ```
 
 Med disse linjene har du bundet sammen planlegging, mekanisk fasesjekk, fokusert bygging, formatering, automatiske tester og uavhengig kontroll i en sammenhengende kjede.
@@ -164,6 +165,13 @@ Godkjenn planen, og følg med på at alle leddene slår inn etter tur gjennom ti
 ![Hele kjeden fullført med tilstandsfil, tester, UI oppdatering og uavhengig kontroll](/images/lab-7-challenge-done.jpg)
 
 Ta en titt inne i `.build-state/`. Der ligger JSON sporet agenten selv opprettet og oppdaterte til `"completedPhases": [1, 2, 3]`. På en travel studiedag kan du godkjenne Fase 1 før lunsj, lukke editoren og fortsette i en helt fersk chat på kvelden uten å forklare bakgrunnen på nytt. Mappen `.build-state/` ligger allerede i `.gitignore` slik at midlertidig tilstand holdes utenfor Git.
+
+Commit endringene fra Lab 7 i `demo-app/` før du går videre, slik at filterfunksjonen i `public/index.html` er lagret i Git før vi tester hooks på den samme filen i Lab 8.
+
+```bash
+git add .
+git commit -m "Legg til tilstandsfil og oppgavefilter fra Lab 7"
+```
 
 ## Hva er egentlig vitsen med alt dette oppsettet
 

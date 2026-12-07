@@ -6,7 +6,6 @@ Her bygger du dine egne `AGENTS.md` regler, `SKILL.md` mapper, Node sjekkskript 
 lab/
 ├── my-website/    # Modulær HTML og CSS øvelse i Modul 1
 ├── manifests/     # Prosjektspesifikke JSON filer som holder prosjektdata ute av ferdighetene
-├── .build-state/  # Tilstandsfiler mellom byggefaser i Modul 4
 └── skills/        # Dine egne ferdigheter (clean-ui, copy-guard, proof-verify, project-init, feature-slice)
 ```
 

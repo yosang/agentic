@@ -56,7 +56,7 @@ Fordi både serverkoden i `demo-app` og `check-copy.mjs` kun bruker innebygde mo
 
 ## Steg 2. Commit, push og sjekk Actions på GitHub
 
-Lagre nå ferdighetene du har bygget i `lab/`, filterfunksjonen, `AGENTS.md` og hooks fra Lab 7 og Lab 8 i `demo-app/`, og den nye arbeidsflyten i `.github/`, og send alt opp til din egen fork på GitHub. (Mappen `.build-state/` ligger allerede i `.gitignore`, så midlertidige tilstandsfiler holdes automatisk utenfor.)
+Lagre nå ferdighetene du har bygget i `lab/`, `AGENTS.md` og hooks fra Lab 8 i `demo-app/` (samt filterfunksjonen fra Lab 7 hvis du ikke allerede har committet den), og den nye arbeidsflyten i `.github/`, og send alt opp til din egen fork på GitHub. (Mappen `.build-state/` ligger allerede i `.gitignore`, så midlertidige tilstandsfiler holdes automatisk utenfor.)
 
 ```bash
 git add lab demo-app .github

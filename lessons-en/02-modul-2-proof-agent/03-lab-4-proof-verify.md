@@ -76,13 +76,19 @@ function runGit(args) {
 }
 
 // Part 1: Ask Git which files in the target folder were changed or created, and grab the code diff
-const trackedRaw = runGit(["diff", "--name-only", "."]);
+const trackedRaw = runGit(["diff", "HEAD", "--name-only", "--", "."]);
 const untrackedRaw = runGit(["ls-files", "--others", "--exclude-standard", "."]);
+const untrackedFiles = untrackedRaw ? untrackedRaw.split(/\r?\n/) : [];
 const changedFiles = [
     ...(trackedRaw ? trackedRaw.split(/\r?\n/) : []),
-    ...(untrackedRaw ? untrackedRaw.split(/\r?\n/) : []),
+    ...untrackedFiles,
 ];
-const diffText = runGit(["diff", "."]);
+const untrackedDiffs = untrackedFiles.map((file) => {
+    const content = fs.readFileSync(path.resolve(targetRepo, file), "utf8");
+    const addedLines = content.split(/\r?\n/).map((line) => `+${line}`).join("\n");
+    return `diff --git a/${file} b/${file}\nnew file\n--- /dev/null\n+++ b/${file}\n${addedLines}`;
+});
+const diffText = [runGit(["diff", "HEAD", "--", "."]), ...untrackedDiffs].filter(Boolean).join("\n\n");
 
 if (changedFiles.length === 0) {
     console.log("No uncommitted changes found in the working folder.");
@@ -140,7 +146,7 @@ console.log("```");
 
 ### What this script solves
 
-- `execFileSync("git", ["diff", "."])` and `ls-files --others` pick up both edited and newly created files inside the chosen folder, completely independent of what an agent claims it did.
+- `execFileSync("git", ["diff", "HEAD", "--", "."])` and `ls-files --others` pick up both uncommitted edits (even after `git add`) and newly created files inside the chosen folder, completely independent of what an agent claims it did.
 - `shouldVerify` decides whether review is `REQUIRED` or `OPTIONAL` based on the thresholds in `demo-app.proof.json`.
 - The output is ready to send straight to a fresh reviewer agent without bringing over a single word from the build chat.
 

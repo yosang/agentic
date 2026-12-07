@@ -46,7 +46,7 @@ When you want to **build brand new skills yourself**, you do not have to start w
 
 Before you hand in a school assignment, an exam, or a Pull Request at work, do a quick check with your editor closed. Can you explain in your own words why the data model, guardrails, and security checks are built the way they are, and keep writing in those files without help? If the answer is no, the agent made engineering calls you were supposed to make yourself.
 
-If you want to practice more right away, copy `demo-app/` out on its own, run `git init`, and keep building new features on it as your own repo. That is the fastest way to get the whole chain into muscle memory on a real little project.
+If you want to practice more right away, copy `demo-app/` out on its own, add a `.gitignore` (with `node_modules/`, `.build-state/`, and `data/`), run `git init`, and keep building new features on it as your own repo. That is the fastest way to get the whole chain into muscle memory on a real little project.
 
 ## Questions, feedback, and contributions
 
