@@ -42,4 +42,4 @@ First, the file is short. Next.js did *not* paste a hundred pages of documentati
 
 Second, you can have separate `AGENTS.md` files in subfolders. The file in the root applies to the Next.js course site itself. When you work in a subfolder (like `lab/` or `demo-app/`), that subfolder can have its own local `AGENTS.md` with rules just for that part.
 
-Third, you set the boundaries. Just like Next.js stops the agent from writing outdated framework code, in the next lesson you will write your very first `AGENTS.md` to get the agent writing clean, modular HTML and CSS the way you learn it in frontend studies.
+Third, you set the boundaries. Just like Next.js stops the agent from writing outdated framework code, in the next lesson you will write your very first `AGENTS.md` to get the agent writing clean, modular HTML and CSS from the start.

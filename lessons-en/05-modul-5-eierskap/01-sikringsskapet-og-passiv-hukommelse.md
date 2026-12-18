@@ -1,6 +1,6 @@
 ---
-title: "The fuse box"
-description: "How to solve the handover problem after weeks with AI agents by separating active context from passive storage on disk."
+title: "The breaker box"
+description: "How to solve the handover problem after weeks of AI assisted development by separating active context from passive documentation with ARCHITECTURE.md and ADRs."
 order: 1
 duration: "7 min"
 kind: "fagstoff"
@@ -8,28 +8,25 @@ kind: "fagstoff"
 
 ## The handover problem
 
-When you let agents build features for weeks, a new problem shows up the day you want to take back the keyboard yourself to change authentication or the data model. The code works, but you cannot remember which files own the logic or why a particular solution was chosen.
+When you let agents build features for weeks, a new problem shows up the day you or a teammate want to take over the keyboard to change authentication or the data model. The code works, yet nobody remembers which modules own the logic or why a particular solution was chosen.
 
-Think of a contractor renovating your house while you are at work. You do not need a written report every time they drive a screw or swap a light bulb. That is what `git log` is for. If the contractor moves the main water shutoff valve or wires a new main circuit, however, the circuit directory inside the **fuse box** has to be updated before the workday is over.
+Think of a contractor renovating your house while you are at work. You do not need a written report every time they drive a screw or swap a light bulb. That is what `git log` is for. If the contractor moves the main shutoff valve or wires a new main circuit, however, the label chart inside the **breaker box** must be updated before the day ends.
 
-## Active context versus passive storage
+Two common mistakes in AI driven projects are either generating lengthy reports on every single commit, or stuffing `AGENTS.md` with pages of documentation.
 
-The whole trick is to never mix what the agent needs to keep in its head at all times with the reference guide that sits quietly in a drawer. This pattern comes straight from real projects in production, where the codebase has grown to dozens of modules without the agent or the developer losing their bearings.
+## Active context versus passive documentation
+
+The entire trick is to never mix what the agent must hold in its head on every single message with the reference sheet sitting quietly on disk. Instead of inventing something custom, we use two established engineering patterns:
 
 | Part | File in the project | Role and context cost |
 | :--- | :--- | :--- |
-| The tripwire | `AGENTS.md` (3 to 4 lines) | **Active context.** Costs almost nothing day to day because the agent ignores it on 90 percent of tasks, and only reacts when security, data models, or core structure change. |
-| The code map | `docs/README.md` | **Passive storage (0 tokens normally).** A compact table called *Where in the code do I change X* with area, file path, and exact function names you can look up with `Ctrl+F`. |
-| The decision log | `developerlog.md` | **Passive storage (0 tokens normally).** A tight ADR table ([Architecture Decision Record](https://martinfowler.com/bliki/ArchitectureDecisionRecord.html)) with one row per architecture choice explaining *why* that approach was picked and what traps to watch out for. |
+| The tripwire | `AGENTS.md` (3 to 4 lines) | **Active context.** Costs almost nothing day to day because the agent ignores it on routine tasks and only reacts when security, data model, storage, or module structure changes. |
+| The module overview | `ARCHITECTURE.md` | **Passive documentation (0 tokens normally).** A concise bird's eye view under 45 lines covering coarse grained modules, data flow, and fixed architectural boundaries. |
+| The decision log | `docs/adr.md` | **Passive documentation (0 tokens normally).** Short **Architecture Decision Records (ADRs)** explaining *why* key choices were made and what trade offs they carry. |
 
-## What a real Ctrl+F code map looks like
+## The two established patterns
 
-Instead of long walls of prose that nobody bothers reading, `docs/README.md` links each feature area straight to its file and exact search terms.
+1. **`ARCHITECTURE.md` (Alex Kladov / `matklad`, 2021).** In the classic essay [ARCHITECTURE.md](https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html), the creator of `rust-analyzer` explains that a great architecture file stays short and describes what *rarely* changes: coarse modules, primary data flow, and invariants. Avoid exact line numbers and small helper functions, because they go stale the moment code shifts.
+2. **Architecture Decision Records in `docs/adr.md` (Michael Nygard, 2011).** In [Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions), Nygard introduced short, version controlled notes living right inside the repo. Each decision answers four concise bullets: **Status**, **Context**, **Decision**, and **Consequences**.
 
-| Area | File | Key functions and search terms (`Ctrl+F`) |
-| :--- | :--- | :--- |
-| Database connection and migrations | `src/db/schema.js` | `runInTransaction`, `runSafeMigration` |
-| Access control and HTTP routes | `server.js`, `src/middleware/auth.js` | `requireAuth`, `assertStaffAccess` |
-| Real time updates and Web Push | `src/realtime/socket-push.js` | `broadcastStateRefresh`, `sendPushToUser` |
-
-When you open the project again a month later to write code yourself, you spend 20 seconds in `docs/README.md`, press `Ctrl+F` on the function name, and land right on the exact line. In the next lesson, you will build this entire loop in `demo-app`.
+When you or a new teammate open the repository a month later, you spend 30 seconds reading `ARCHITECTURE.md` and `docs/adr.md` and immediately know the modules, boundaries, and reasoning. In the next lesson, you will build this entire loop in `demo-app`.

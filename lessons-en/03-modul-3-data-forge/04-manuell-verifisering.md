@@ -108,7 +108,7 @@ There are two concrete reasons why the agent skipped Phase 1 here.
 
 First, you were in the same conversation where Phase 1 had already been approved for `POST /api/tasks`. The model treated a 20 line duplicate check as a small tweak to the task you were already working on, not a brand new feature.
 
-Second, the line `STOP and wait for the user to approve the plan` inside `phase-1-plan.md` is still just soft text. The model almost always obeys it when you start a new task and point to the skill, but often takes shortcuts on follow up prompts later in the same chat. That is exactly why **Module 4 (Lab 7)** introduces a mechanical phase check backed by a state file on disk.
+Second, the line `STOP and wait for the user to approve the plan` inside `phase-1-plan.md` is still just soft text. The model almost always obeys it when you start a new task and point to the skill, but often takes shortcuts on follow up prompts later in the same chat. In **Module 4**, we see how a fresh chat per task, a lean `AGENTS.md`, and mechanical hooks (`PreToolUse` and `Stop`) enforce fixed guardrails without relying on a long conversation's memory.
 
 ## The rule of thumb experienced developers use
 

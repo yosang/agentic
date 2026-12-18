@@ -19,7 +19,7 @@ You do not need to pay anything or enter a bank card to finish this entire works
 | Tool | Free without a card | What you get | Best fit for |
 | :--- | :--- | :--- | :--- |
 | **Google Antigravity** | Yes (regular Google account) | Dedicated editor with built in agent, file access, terminal, and a weekly free quota | Getting started in two minutes with support for subagents and `.agents/skills/` |
-| **GitHub Copilot in VS Code** | Yes (GitHub Free or **GitHub Student Pack**) | Built in chat and agent mode right inside VS Code, with an extended free quota for students | Anyone already using VS Code at school who wants to use their student email |
+| **GitHub Copilot in VS Code** | Yes (**GitHub Copilot Free**) | Built in chat and agent mode right inside VS Code with a monthly free quota | Anyone already using VS Code day to day |
 | **Cursor** | Yes (Hobby tier) | VS Code based editor with agent mode and a limited free quota | Anyone who wants to try Cursor before deciding whether to pay later |
 | **Claude Code** | No (requires a paid plan or a card for API billing) | Terminal based agent with strong reasoning | Only relevant if you already have a paid subscription |
 
@@ -33,10 +33,9 @@ If you want to experiment later with fully open VS Code extensions (like **Cline
 2. Choose **Open Folder** and open the folder for your own fork of `agentic`.
 3. You now have the editor, terminal, and agent panel ready to go.
 
-### Option B. VS Code with GitHub Copilot Student
+### Option B. VS Code with GitHub Copilot
 
-1. Go to [education.github.com](https://education.github.com) and apply for the **GitHub Student Developer Pack** with your student ID or school email (completely free, no card). While you wait for approval, regular **GitHub Copilot Free** also works.
-2. Open **VS Code**, go to Extensions (`Ctrl + Shift + X` on Windows or `Cmd + Shift + X` on Mac), and install **GitHub Copilot** and **GitHub Copilot Chat**.
-3. Sign in with your GitHub account in the bottom left corner of VS Code, open the `agentic` folder, and switch the chat panel to **Agent** mode.
+1. Open **VS Code**, go to Extensions (`Ctrl + Shift + X` on Windows or `Cmd + Shift + X` on Mac), and install **GitHub Copilot** and **GitHub Copilot Chat**.
+2. Sign in with your GitHub account in the bottom left corner of VS Code (free with **GitHub Copilot Free**), open the `agentic` folder, and switch the chat panel to **Agent** mode.
 
 Once you have either tool open with your own fork of `agentic` as the active workspace, you are ready for Module 1.

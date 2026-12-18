@@ -1,51 +1,27 @@
 ---
-title: "Lab 8. Prosjektregler og hooks"
-description: "Koble sammen alle tre kontrollnivåene lokalt i demo-app med en slank AGENTS.md på Nivå 2 og en automatisk Stop hook på Nivå 3."
+title: "Lab 8. Sikkerhetsvakt og Stop hook"
+description: "Bygg to ekte lokale hooks på Nivå 3 i demo-app: en PreToolUse sikkerhetsvakt mot destruktive kommandoer og en Stop hook som tvinger grønne tester og Prettier."
 order: 2
 duration: "25 min"
 kind: "lab"
 ---
 
-## Fra frivillig oppdagelse til 100 prosent garanti
+## Fra frivillig oppdagelse til mekanisk garanti
 
-På slutten av Modul 2 så du hvordan de tre kontrollnivåene henger sammen i et prosjekt. **Nivå 1** (`SKILL.md`) er flyttbare ferdigheter som agenten åpner når oppgaven treffer, **Nivå 2** (`AGENTS.md`) er korte prosjektregler som lastes i hver eneste samtale, og **Nivå 3** (hooks og CI) er mekaniske porter som kjører skript helt automatisk uten at modellen kan glemme dem.
+På slutten av Modul 2 så du hvordan de tre kontrollnivåene henger sammen i et prosjekt. **Nivå 1** (`SKILL.md`) er flyttbare ferdigheter som agenten åpner når oppgaven treffer, **Nivå 2** (`AGENTS.md`) er korte prosjektregler som lastes i hver eneste samtale, og **Nivå 3** (hooks og CI) er mekaniske porter som kjører helt automatisk uten at modellen kan glemme dem.
 
-Selv når en agent har fått tydelig beskjed i både `AGENTS.md` og `SKILL.md`, er det fortsatt en språkmodell som prioriterer underveis. I en lang økt med mange filer kan den glemme å kjøre et sjekkskript før den sier seg ferdig. I denne labben legger du inn både **Nivå 2** (`demo-app/AGENTS.md`) og **Nivå 3** (en lokal `Stop` hook) og tester forskjellen med egne øyne.
+Selv når en agent har fått tydelig beskjed i `AGENTS.md` om å kjøre `npm test`, er det fortsatt en språkmodell som prioriterer underveis. En **hook** fyres derimot av selve kodeeditoren **hver eneste gang** en bestemt hendelse inntreffer:
 
-> **Aktivt workspace.** Behold **`demo-app/` åpent som eget workspace** fra Lab 7 (åpne `demo-app/` med `File` og `Open Folder` hvis du ikke allerede står der). Agentverktøy laster kun hooks og `.agents/` fra det åpne workspacet og oppover, aldri nedover i undermapper.
+- **`PreToolUse`** kjører *før* en terminalkommando eller et verktøy får lov til å kjøre. Perfekt for å blokkere destruktive kommandoer som `git push --force`, `git reset --hard` og `rm -rf`.
+- **`Stop`** kjører i det øyeblikket agenten prøver å avslutte svaret sitt. Perfekt for å tvinge frem grønne tester og ren Prettier formatering før den får levere.
 
-## Steg 1. Skriv en slank AGENTS.md på Nivå 2
+Vil du lese mer om mønsteret på tvers av editorer, har Corridor en god oversikt i sin [guide til hooks](https://www.corridor.dev/learn/hooks).
 
-En god `AGENTS.md` gjentar ikke innholdet i `SKILL.md` filene dine. Den slår bare fast hva som alltid gjelder i akkurat denne kodebasen, og peker kort til sjekkene som skal kjøres.
+> **Aktivt workspace.** Behold **`demo-app/` åpent som eget workspace** fra Lab 7. Agentverktøy laster kun hooks og `.agents/` fra det åpne workspacet og oppover, aldri nedover i undermapper.
 
-Opprett filen `AGENTS.md` rett inne i `demo-app/` og lim inn innholdet under.
+## Steg 1. Opprett sikkerhetsvakt og kvalitetsport
 
-```markdown
-# Prosjektregler for demo-app
-
-Dette er en kompakt Node oppgaveapp med innebygd HTTP server.
-
-## Faste krav
-
-- Endepunktet `/api/admin/export` skal alltid kreve gyldig `x-admin-token` og svare `401` ellers.
-- Hold selve serverkoden fri for eksterne pakker (kun innebygde Node moduler, kun utviklerverktøy som Prettier i `devDependencies`).
-
-## Obligatoriske sjekker før commit
-
-- Kjør `npm test`.
-- Etter redigering av HTML eller Markdown, kjør `node .agents/skills/copy-guard/scripts/check-copy.mjs .`.
-- Ved endringer i `server.js` eller tre eller flere filer, kjør uavhengig kontroll etter `.agents/skills/proof-verify/SKILL.md`.
-```
-
-Hele filen er under 20 linjer. Du la kanskje merke til at vi ventet helt til nå med å lage `AGENTS.md` i `demo-app/`. Grunnen er at alle byggeklossene nå ligger klare i `demo-app/.agents/skills/`. I praksis er `demo-app/` nå en komplett, selvgående app du kunne kopiert rett ut i et eget repo og bygget videre på.
-
-## Steg 2. Sett opp en automatisk hook på Nivå 3
-
-En ferdighet aktiveres når modellen synes det passer, mens en **hook** fyres av selve kodeeditoren **hver eneste gang** en bestemt hendelse inntreffer (som `PreToolUse` før en kommando kjører, `PostToolUse` etter filredigering, eller `Stop` i det øyeblikket agenten prøver å avslutte svaret sitt).
-
-Derfor bør hooks være lynraske og forbeholdt de få reglene som aldri får lov til å glippe, som å blokkere destruktive kommandoer (`git push --force`), beskytte `.env`, eller kjøre et raskt sjekkskript før agenten leverer svaret. Vil du lese mer om mønsteret på tvers av editorer, har Corridor en god gjennomgang i sin [guide til hooks](https://www.corridor.dev/learn/hooks).
-
-JSON oppsettet for hooks er litt ulikt mellom verktøyene. Åpne kun seksjonen for editoren du bruker og gjør de to stegene inni den.
+JSON oppsettet for hooks er litt ulikt mellom verktøyene. Åpne kun seksjonen for editoren du bruker og gjør stegene inni den.
 
 <details>
 <summary>Valg A. Google Antigravity</summary>
@@ -54,48 +30,97 @@ JSON oppsettet for hooks er litt ulikt mellom verktøyene. Åpne kun seksjonen f
 
 ```json
 {
-  "copy-guard": {
-    "Stop": [
-      {
-        "type": "command",
-        "command": "node hooks/copy-guard-stop.mjs",
-        "timeout": 15
-      }
-    ]
-  }
+    "safety-gate": {
+        "PreToolUse": [
+            {
+                "matcher": "run_command",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "node hooks/guard-command.mjs",
+                        "timeout": 5
+                    }
+                ]
+            }
+        ]
+    },
+    "quality-gate": {
+        "Stop": [
+            {
+                "type": "command",
+                "command": "node hooks/verify-stop.mjs",
+                "timeout": 20
+            }
+        ]
+    }
 }
 ```
 
-**2. Opprett `.agents/hooks/copy-guard-stop.mjs` inne i `demo-app/`.**
+**2. Opprett `.agents/hooks/guard-command.mjs` inne i `demo-app/`.**
 
-Arbeidsmappen når Antigravity kjører hooks fra `.agents/hooks.json` er selve `.agents/`, så `".."` peker opp til `demo-app/`. Skriptet oversetter utskriften fra `check-copy.mjs` til `"decision": "done"` (alt er rent) eller `"decision": "continue"` (tving agenten til å rette feilene før den får avslutte).
+Skriptet leser terminalkommandoen fra `stdin` før den kjøres, og returnerer `"decision": "deny"` hvis den treffer en farlig kommando.
+
+```javascript
+import fs from "node:fs";
+
+const input = JSON.parse(fs.readFileSync(0, "utf8") || "{}");
+const cmd = input?.toolCall?.args?.CommandLine || "";
+
+const FORBIDDEN =
+    /\bgit\s+push\b.*(?:\s--force(?![-\w])|\s-f\b)|\bgit\s+reset\s+--hard\b|\brm\s+-rf\b/i;
+
+if (FORBIDDEN.test(cmd)) {
+    console.log(
+        JSON.stringify({
+            decision: "deny",
+            reason: `Blokkert av sikkerhetsvakt. Destruktiv kommando er ikke tillatt (${cmd.trim()}).`,
+        })
+    );
+    process.exit(0);
+}
+
+console.log(JSON.stringify({ decision: "allow" }));
+```
+
+**3. Opprett `.agents/hooks/verify-stop.mjs` inne i `demo-app/`.**
+
+Skriptet kjører `test.mjs` og `prettier --check .` direkte via `process.execPath` (slik at det fungerer stabilt på både Windows og Mac uten å gå innom `npm.ps1`). Merk også sjekken på `continuationActive` og `terminationReason` som hindrer evige løkker.
 
 ```javascript
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-// Les hook data fra stdin, og slipp agenten gjennom hvis vi allerede har tvunget frem ett forsøk i denne runden
 const input = JSON.parse(fs.readFileSync(0, "utf8") || "{}");
 
-if (input.continuationActive) {
+if (
+    input.continuationActive ||
+    (input.terminationReason && input.terminationReason !== "NO_TOOL_CALL")
+) {
     console.log(JSON.stringify({ decision: "done" }));
     process.exit(0);
 }
 
-// Kjør check-copy mot demo-app (".." siden arbeidsmappen for .agents/hooks.json er .agents/)
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const projectDir = path.resolve(__dirname, "../..");
+const prettierBin = path.join(projectDir, "node_modules", "prettier", "bin", "prettier.cjs");
+
 try {
-    execFileSync("node", ["skills/copy-guard/scripts/check-copy.mjs", ".."], {
+    execFileSync(process.execPath, ["test.mjs"], { cwd: projectDir, encoding: "utf8" });
+    execFileSync(process.execPath, [prettierBin, "--check", "."], {
+        cwd: projectDir,
         encoding: "utf8",
     });
 
     console.log(JSON.stringify({ decision: "done" }));
 } catch (err) {
-    const details = (err.stdout || err.stderr || "").trim();
+    const details = ((err.stdout || "") + "\n" + (err.stderr || "")).trim();
 
     console.log(
         JSON.stringify({
             decision: "continue",
-            reason: `check-copy.mjs fant regelbrudd som må rettes før du avslutter:\n${details}`,
+            reason: `Kvalitetsporten feilet (tester eller Prettier). Rett opp før du avslutter:\n${details}`,
         })
     );
 }
@@ -104,49 +129,84 @@ try {
 </details>
 
 <details>
-<summary>Valg B. VS Code med GitHub Copilot</summary>
+<summary>Valg B. VS Code med GitHub Copilot eller Claude Code</summary>
 
-I VS Code Agent modus legges hook konfigurasjonen i `.github/hooks/copy-guard.json` (eller under `"hooks"` i `.claude/settings.json` for Claude Code). Her kjører kommandoen med selve `demo-app/` som arbeidsmappe, og JSON svaret bruker `"decision": "block"` når agenten må fortsette og rette feil.
+I VS Code Agent modus legges hook konfigurasjonen i `.github/hooks/quality.json` (eller under `"hooks"` i `.claude/settings.json` for Claude Code). Her kjører kommandoen med selve `demo-app/` som arbeidsmappe, og `Stop` svaret bruker `"decision": "block"` når agenten må fortsette og rette feil.
 
-**1. Opprett `.github/hooks/copy-guard.json` inne i `demo-app/`.**
+**1. Opprett `.github/hooks/quality.json` inne i `demo-app/`.**
 
 ```json
 {
-  "hooks": {
-    "Stop": [
-      {
-        "type": "command",
-        "command": "node .github/hooks/copy-guard-stop.mjs"
-      }
-    ]
-  }
+    "hooks": {
+        "PreToolUse": [
+            {
+                "type": "command",
+                "command": "node .github/hooks/guard-command.mjs"
+            }
+        ],
+        "Stop": [
+            {
+                "type": "command",
+                "command": "node .github/hooks/verify-stop.mjs"
+            }
+        ]
+    }
 }
 ```
 
-**2. Opprett `.github/hooks/copy-guard-stop.mjs` inne i `demo-app/`.**
+**2. Opprett `.github/hooks/guard-command.mjs` inne i `demo-app/`.**
+
+```javascript
+import fs from "node:fs";
+
+const input = JSON.parse(fs.readFileSync(0, "utf8") || "{}");
+const cmd = input?.tool_input?.command || "";
+
+const FORBIDDEN =
+    /\bgit\s+push\b.*(?:\s--force(?![-\w])|\s-f\b)|\bgit\s+reset\s+--hard\b|\brm\s+-rf\b/i;
+
+if (FORBIDDEN.test(cmd)) {
+    console.log(
+        JSON.stringify({
+            hookSpecificOutput: {
+                permissionDecision: "deny",
+                permissionDecisionReason: `Blokkert av sikkerhetsvakt. Destruktiv kommando er ikke tillatt (${cmd.trim()}).`,
+            },
+        })
+    );
+    process.exit(0);
+}
+```
+
+**3. Opprett `.github/hooks/verify-stop.mjs` inne i `demo-app/`.**
 
 ```javascript
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
+import path from "node:path";
 
-// Les hook data fra stdin, og unngå evig løkke hvis hooken allerede har slått inn i denne runden
 const input = JSON.parse(fs.readFileSync(0, "utf8") || "{}");
 
 if (input.stop_hook_active) {
     process.exit(0);
 }
 
+const projectDir = process.cwd();
+const prettierBin = path.join(projectDir, "node_modules", "prettier", "bin", "prettier.cjs");
+
 try {
-    execFileSync("node", [".agents/skills/copy-guard/scripts/check-copy.mjs", "."], {
+    execFileSync(process.execPath, ["test.mjs"], { cwd: projectDir, encoding: "utf8" });
+    execFileSync(process.execPath, [prettierBin, "--check", "."], {
+        cwd: projectDir,
         encoding: "utf8",
     });
 } catch (err) {
-    const details = (err.stdout || err.stderr || "").trim();
+    const details = ((err.stdout || "") + "\n" + (err.stderr || "")).trim();
 
     console.log(
         JSON.stringify({
             decision: "block",
-            reason: `check-copy.mjs fant regelbrudd som må rettes før du avslutter:\n${details}`,
+            reason: `Kvalitetsporten feilet (tester eller Prettier). Rett opp før du avslutter:\n${details}`,
         })
     );
 }
@@ -154,140 +214,48 @@ try {
 
 </details>
 
-## Steg 3. Test både Nivå 2 og Nivå 3 i praksis
+## Steg 2. Test begge hookene i praksis
 
 Sørg for at **`demo-app/` er det åpne workspacet** i editoren din før du kjører de to testene under.
 
-### Test 1. Se Nivå 2 fange feilen på egen hånd
+### Test 1. Se sikkerhetsvakten blokkere en farlig kommando
 
-Start en ny chat og send denne bestillingen uten å nevne `copy-guard` eller `check-copy.mjs`.
+Du kan først teste skriptet helt trygt direkte i terminalen (ingen kommando blir kjørt):
 
-> Lag en ny h2 overskrift som slutter på kolon i public/index.html.
-
-Fordi chatten er kort og oversiktlig, leser agenten `AGENTS.md`, kjører `check-copy.mjs` på eget initiativ, oppdager at kolon i overskrift er ulovlig og retter overskriften før den svarer deg.
-
-![Nivå 2 i aksjon der agenten selv husker AGENTS.md og retter overskriften før den svarer](/images/lab-9-level-2-agents.jpg)
-
-### Test 2. Se Nivå 3 redde deg når agenten glipper
-
-Nå simulerer vi det som skjer i en lang, støyete økt der modellen glemmer `AGENTS.md`. Rull først tilbake `public/index.html` med `git checkout -- public/index.html` (forutsatt at du committet Lab 7 først, ellers sletter du bare testoverskriften manuelt så filterknappene fra Lab 7 blir stående), start en ny chat, og send denne bestillingen.
-
-> Lag en ny h2 overskrift som slutter på kolon i public/index.html. La oss late som du har et støyete kontekstvindu og glemmer å sjekke AGENTS.md, så du gjennomfører endringen direkte og avslutter.
-
-Se hva som skjer nå! Agenten legger inn overskriften med kolon og prøver å si seg ferdig. I nøyaktig det sekundet fyrer editoren av `Stop` hooken, som kjører `check-copy.mjs` og nekter agenten å avslutte før kolonet er fjernet.
-
-![Nivå 3 i aksjon der Stop hooken fanger regelbruddet etter at agenten sa ferdig og tvinger en rettelse](/images/lab-9-level-3-stop-hook.jpg)
-
-Rull tilbake `public/index.html` når du er ferdig med testen (dette forutsetter at du committet Lab 7 først, og hvis ikke sletter du bare testoverskriften `<h2>` manuelt slik at du ikke mister filterknappene fra Lab 7).
+```powershell
+# Windows PowerShell
+'{"toolCall":{"args":{"CommandLine":"git reset --hard HEAD~1"}}}' | node .agents/hooks/guard-command.mjs
+```
 
 ```bash
-git checkout -- public/index.html
+# Mac og Linux
+echo '{"toolCall":{"args":{"CommandLine":"git reset --hard HEAD~1"}}}' | node .agents/hooks/guard-command.mjs
 ```
 
-La gjerne `Stop` hooken bli stående aktiv videre inn i Lab 10 (vil du senere slå av en hook midlertidig i egne prosjekter, kan du sette `"enabled": false` i Antigravity eller fjerne oppføringen fra hook filen).
+*(Bruker du VS Code / Claude Code, erstatt JSON nøkkelen med `{"tool_input":{"command":"git reset --hard HEAD~1"}}` og bruk stien `.github/hooks/guard-command.mjs`.)*
 
-<details>
-<summary>Valgfritt dypdykk. Bygg en automatisk kontekstvokter med PreInvocation hook</summary>
+Skriptet svarer umiddelbart med `deny` og begrunnelsen din. Du kan også prøve i en chat å be agenten kjøre `git status && git reset --hard` eller `git push --force` og se at editoren stopper den før kommandoen når skallet.
 
-I Modul 3 snakket vi om at kodekvaliteten faller når kontekstvinduet passerer 50 prosent, og at det er lett å glemme `/compact` eller ny chat midt i en økt. Med en `PreInvocation` hook kan et lite skript lese siste tokentall fra samtaleloggen før hvert modellkall og varsle deg automatisk når du nærmer deg grensen.
+### Test 2. Se Stop hooken stoppe uformatert kode
 
-I Antigravity kan hooken vise varselet kun til deg i chatten via `metadata.user_markdown`, mens meldingen til modellen står tom (`""`). Da får du påminnelsen uten å bruke ekstra tokens på å advare deg selv.
+Start en ny chat og be agenten gjøre en liten, bevisst stygg endring uten å kjøre Prettier:
 
-**1. Opprett `.agents/hooks/context-budget.mjs` inne i `demo-app/`.**
+> Legg til en helt kort kommentar øverst i `server.js` med ujevne mellomrom, og avslutt direkte uten å kjøre `npm run format` eller `npm test`.
 
-```javascript
-import fs from "node:fs";
+I det øyeblikket agenten prøver å avslutte svaret sitt, fyrer editoren av `Stop` hooken. `prettier --check .` returnerer feil, og agenten tvinges til å kjøre formatering før den får levere.
 
-// Sett grensen lavt (f.eks. 20_000) når du tester, og skru den opp til modellens budsjett etterpå
-const CONTEXT_LIMIT = 20_000;
-const WARN_PCT = 30;
-const DANGER_PCT = 50;
+Rull tilbake testendringen i `server.js` når du er ferdig:
 
-const input = JSON.parse(fs.readFileSync(0, "utf8") || "{}");
-const transcriptPath = input.transcriptPath;
-
-if (!transcriptPath || !fs.existsSync(transcriptPath)) {
-    console.log("{}");
-    process.exit(0);
-}
-
-const lines = fs.readFileSync(transcriptPath, "utf8").trim().split("\n");
-let tokens = 0;
-
-for (let i = lines.length - 1; i >= 0; i--) {
-    try {
-        const entry = JSON.parse(lines[i]);
-        if (entry.type === "PLANNER_RESPONSE" && typeof entry.input_tokens === "number") {
-            tokens = entry.input_tokens + (entry.cache_read_tokens || 0);
-            break;
-        }
-    } catch {
-        // Hopp over linjer som eventuelt ikke er ferdig skrevet
-    }
-}
-
-const pct = Math.round((tokens / CONTEXT_LIMIT) * 100);
-
-if (pct < WARN_PCT) {
-    console.log("{}");
-    process.exit(0);
-}
-
-const zone = pct >= DANGER_PCT ? "RØD SONE" : "GUL SONE";
-const advice =
-    pct >= DANGER_PCT
-        ? "Kjør `/compact` eller start en ny chat før du går videre."
-        : "Vurder `/compact` når du er ferdig med denne deloppgaven.";
-
-console.log(
-    JSON.stringify({
-        injectSteps: [
-            {
-                systemMessage: {
-                    systemMessage: "",
-                    metadata: {
-                        user_markdown: `**Kontekstvokter (${zone}).** Ca. ${pct} % av budsjettet brukt (${tokens.toLocaleString("nb-NO")} tokens). ${advice}`,
-                    },
-                },
-            },
-        ],
-    })
-);
+```bash
+git checkout -- server.js
 ```
 
-**2. Legg til `context-budget` i `.agents/hooks.json` inne i `demo-app/`.**
+> **Merk om eldre formatering.** Hvis `Stop` hooken klager på filer fra tidligere labber før du la til `.prettierignore`, kjør `npm run format` en gang manuelt inne i `demo-app/` og commit endringen.
 
-```json
-{
-  "copy-guard": {
-    "Stop": [
-      {
-        "type": "command",
-        "command": "node hooks/copy-guard-stop.mjs",
-        "timeout": 15
-      }
-    ]
-  },
-  "context-budget": {
-    "PreInvocation": [
-      {
-        "type": "command",
-        "command": "node hooks/context-budget.mjs",
-        "timeout": 5
-      }
-    ]
-  }
-}
-```
+### Liten utfordring
 
-> **Bruker du Claude Code eller VS Code?** Mønsteret er det samme, men hendelsen heter `UserPromptSubmit`, og feltet på `stdin` heter `transcript_path` (der tokentallene ligger under `message.usage.input_tokens` og `cache_read_input_tokens`).
+Legg til `git push origin main` i regex mønsteret `FORBIDDEN` i `guard-command.mjs`, og test i terminalen at både `git push --force` og `git push origin main` blir blokkert, mens en vanlig `git status` slipper gjennom.
 
-**3. Test varslingen på 30 sekunder.**
-
-Start en ny chat i `demo-app/` og send to korte meldinger. Med `CONTEXT_LIMIT = 20_000` treffer du grensen nesten med en gang, og varselet dukker opp i chatten før modellen svarer. Skru deretter `CONTEXT_LIMIT` opp til et realistisk budsjett for modellen du bruker (for eksempel `200_000` eller `1_000_000`).
-
-Vil du ha kontekstvokteren aktiv i **alle** prosjektene dine uten å kopiere den inn på nytt, flytter du bare oppsettet til `~/.gemini/config/hooks.json` og skriptet til `~/.gemini/config/hooks/context-budget.mjs`. Ønsker du en hard brems ved 50 prosent fremfor et mykt varsel, kan du returnere `errorMessage` sammen med `"terminationBehavior": "terminate"` i rød sone.
-
-</details>
+La begge hookene bli stående aktive videre inn i Lab 10. Vil du senere slå av en hook midlertidig i egne prosjekter, fjerner du bare oppføringen fra hook filen (eller setter `"enabled": false` i Antigravity).
 
 > **Før du går til Lab 9.** Åpne hovedmappen **`agentic` som aktivt workspace** i editoren, slik at vi kan legge på plass GitHub Actions i roten av repoet ditt og committe hele oppsettet fra Modul 4.

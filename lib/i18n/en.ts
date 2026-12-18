@@ -3,7 +3,7 @@ import type { UiDictionary } from "./no";
 export const en: UiDictionary = {
   site: {
     title: "Agent Skills",
-    description: "Hands on workshop in portable agent skills, Proof Agent, and Data Forge.",
+    description: "Hands on workshop in portable agent skills, Proof Agent, Data Forge, hooks, CI, and technical ownership.",
   },
   nav: {
     openMenuLabel: "Open course menu",
@@ -20,7 +20,7 @@ export const en: UiDictionary = {
   home: {
     title: "Agent Skills in Practice",
     leadBeforeLab:
-      "A hands on workshop on building solid guardrails around AI with portable agent skills, check scripts, Proof Agent, Data Forge, and code maps for ownership. Everything is built step by step in",
+      "A hands on workshop on building solid guardrails around AI with portable agent skills, check scripts, Proof Agent, Data Forge, hooks, CI, and ARCHITECTURE.md. Everything is built step by step in",
     leadBetween: "and tested directly against",
     leadAfterDemo: ".",
     kindLabShort: "Lab",

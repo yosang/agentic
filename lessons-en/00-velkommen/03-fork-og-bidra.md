@@ -22,6 +22,8 @@ cd agentic
 
 3. If you are reading the course at [agentic.yosmel.no](https://agentic.yosmel.no), you do not need to install anything in the root folder and can go straight to the next lesson. If you want to run the course site locally at `http://localhost:3000`, run `npm install` and `npm run dev`.
 
+> **Tip for Windows PowerShell.** If you later see an error saying `npm.ps1` is blocked, use `npm.cmd` (for example `npm.cmd test`) or run `node test.mjs` directly inside `demo-app/`.
+
 <details>
 <summary>Optional setup for updates, Issues, and Pull Requests</summary>
 

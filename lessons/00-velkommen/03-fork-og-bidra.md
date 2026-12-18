@@ -22,6 +22,8 @@ cd agentic
 
 3. Leser du kurset på [agentic.yosmel.no](https://agentic.yosmel.no), trenger du ikke installere noe i rotmappen og kan gå rett til neste leksjon. Vil du kjøre selve kursportalen lokalt på `http://localhost:3000`, kjører du `npm install` og `npm run dev`.
 
+> **Tips for Windows PowerShell.** Får du en feilmelding senere om at `npm.ps1` er sperret, bruk `npm.cmd` (for eksempel `npm.cmd test`) eller kjør `node test.mjs` direkte inne i `demo-app/`.
+
 <details>
 <summary>Valgfritt oppsett for oppdateringer, Issues og Pull Requests</summary>
 

@@ -84,6 +84,6 @@ Global skills still come with a clear trade off. Every global skill loads its `d
 | **Per project (`.agents/skills/`)** | Zero noise in other projects, and travels in Git so teammates get the same setup | Must be copied into projects that need it | **Default choice.** Use for design rules, frontend, API workflows, and project specific checks |
 | **Global (`~/.gemini/config/skills/`)** | Works everywhere without per project setup | Uses a bit of context in every project and can trigger where it does not belong | Stick to at most 2 to 4 truly general personal skills you always want |
 
-To avoid hunting for your skills later, keep them together in one small GitHub repo of your own (for example `your-username/skills`). When you start a new school or client project, just copy the 1 or 2 folders you actually need into `.agents/skills/`.
+To avoid hunting for your skills later, keep them together in one small GitHub repo of your own (for example `your-username/skills`). When you start a new internal or client project, just copy the 1 or 2 folders you actually need into `.agents/skills/`.
 
 > **Before moving to Module 2.** Open the main **`agentic` folder as your active workspace** again in your editor before starting Lab 3.

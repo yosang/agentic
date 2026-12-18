@@ -108,7 +108,7 @@ Det er to konkrete grunner til at agenten hoppet over Fase 1 her.
 
 For det første befant du deg i den samme samtalen der Fase 1 allerede var godkjent for `POST /api/tasks`. Modellen tolket en 20 linjers duplikatsjekk som en liten justering på oppgaven dere allerede holdt på med, ikke en ny funksjon.
 
-For det andre er setningen `STOPP og vent på at brukeren godkjenner planen` inne i `phase-1-plan.md` fortsatt bare myk tekst. Modellen følger den nesten alltid når du starter en ny oppgave og peker på ferdigheten, men tar ofte snarveier på oppfølgingsspørsmål senere i samme chat. Det er nettopp derfor **Modul 4 (Lab 7)** innfører en mekanisk fasesjekk med tilstandsfil på disk.
+For det andre er setningen `STOPP og vent på at brukeren godkjenner planen` inne i `phase-1-plan.md` fortsatt bare myk tekst. Modellen følger den nesten alltid når du starter en ny oppgave og peker på ferdigheten, men tar ofte snarveier på oppfølgingsspørsmål senere i samme chat. I **Modul 4** ser vi hvordan ny chat per oppgave, en slank `AGENTS.md` og mekaniske hooks (`PreToolUse` og `Stop`) gir faste rammer uten å måtte stole på hukommelsen til en lang samtale.
 
 ## Tommelfingerregelen erfarne utviklere bruker
 

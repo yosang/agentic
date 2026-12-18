@@ -1,5 +1,5 @@
 {
   "title": "Module 4. Orchestration",
-  "summary": "Learn how to save state between sessions, chain building and independent verification together, set up rules and hooks, and run your checks in GitHub Actions.",
+  "summary": "Learn how to keep context clean with fresh chats and a lean AGENTS.md, wire proof-verify into Phase 3, and protect your repo with local hooks and GitHub Actions.",
   "order": 4
 }

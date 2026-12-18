@@ -81,7 +81,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ALLOWED_EXTENSIONS = new Set([".md", ".html", ".txt"]);
-const IGNORED_DIRS = new Set(["node_modules", ".git", ".next", ".agents", ".build-state"]);
+const IGNORED_DIRS = new Set(["node_modules", ".git", ".next", ".agents"]);
 
 /**
  * Finds all relevant text files from a single file or a full folder tree,

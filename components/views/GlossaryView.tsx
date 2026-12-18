@@ -117,7 +117,7 @@ const GLOSSARY_GROUPS_NO: GlossaryGroup[] = [
         paragraphs: [
           <>
             Små kommandoer som selve kodeeditoren fyrer av mekanisk ved bestemte hendelser, som før
-            en melding sendes (<code>PreInvocation</code>) eller idet agenten prøver å avslutte
+            en terminalkommando kjører (<code>PreToolUse</code>) eller idet agenten prøver å avslutte
             svaret sitt (<code>Stop</code>). Fordi editoren styrer dem, kan ikke språkmodellen
             glemme eller hoppe over en hook i lange samtaler.
           </>,
@@ -134,7 +134,7 @@ const GLOSSARY_GROUPS_NO: GlossaryGroup[] = [
             Grepet som gjør at du raskt kan ta over koden manuelt etter at agenter har bygget over
             tid. En kort <strong>snubletråd</strong> på tre linjer i <code>AGENTS.md</code> ber
             agenten oppdatere <strong>sikringsskapet</strong> kun ved viktige arkitekturendringer,
-            slik at kodekartet og korte arkitekturbeslutninger (<em>ADR</em>,{" "}
+            slik at moduloversikten i <code>ARCHITECTURE.md</code> og korte arkitekturbeslutninger (<em>ADR</em>,{" "}
             <em>Architecture Decision Record</em>) ligger oppdatert på disk uten å bruke tokens til
             vanlig.
           </>,
@@ -222,16 +222,17 @@ const GLOSSARY_GROUPS_NO: GlossaryGroup[] = [
         ],
       },
       {
-        id: "architecture-trail",
-        term: <code>architecture-trail</code>,
-        hook: "Arkitekturspor",
-        lessonHref: "/lessons/05-modul-5-eierskap/02-lab-10-kodekart-og-overtakelse",
+        id: "architecture-docs",
+        term: <code>architecture-docs</code>,
+        hook: "Arkitekturdokumentasjon",
+        lessonHref: "/lessons/05-modul-5-eierskap/02-lab-10-architecture-docs",
         lessonLabel: "Lab 10",
         paragraphs: [
           <>
             Ferdigheten som holder sikringsskapet ajour. Den tier helt stille ved vanlige
-            småendringer, og oppdaterer kun kodekartet og beslutningsloggen når sikkerhet,
-            autentisering, lagring eller datamodell legges om.
+            småendringer, og oppdaterer kun <code>ARCHITECTURE.md</code> og{" "}
+            <code>docs/adr.md</code> når sikkerhet, autentisering, lagring, datamodell eller
+            modulstruktur legges om.
           </>,
         ],
       },
@@ -296,60 +297,42 @@ const GLOSSARY_GROUPS_NO: GlossaryGroup[] = [
         ],
       },
       {
-        id: "verify-phase",
-        term: (
-          <>
-            <code>verify-phase.mjs</code> og <code>.build-state/</code>
-          </>
-        ),
-        hook: "Faseport og tilstandsmappe",
-        lessonHref: "/lessons/04-modul-4-orkestrering/01-lab-7-tilstandsfil",
-        lessonLabel: "Lab 7",
-        paragraphs: [
-          <>
-            Når en plan i <code>feature-slice</code> godkjennes, lagres fremdriften som en liten
-            JSON fil i <code>.build-state/</code>. Skriptet <code>verify-phase.mjs</code> fungerer
-            som en mekanisk portvakt som nekter Fase 2 eller Fase 3 å starte før forrige fase står
-            registrert som fullført på disk.
-          </>,
-        ],
-      },
-      {
         id: "hook-scripts",
         term: (
           <>
-            <code>copy-guard-stop.mjs</code> og <code>context-budget.mjs</code>
+            <code>guard-command.mjs</code> og <code>verify-stop.mjs</code>
           </>
         ),
-        hook: "Stoppvakt og kontekstvokter",
+        hook: "Sikkerhetsvakt og kvalitetsport",
         lessonHref: "/lessons/04-modul-4-orkestrering/02-lab-8-regler-og-hooks",
         lessonLabel: "Lab 8",
         paragraphs: [
           <>
-            To lokale hook skript i Modul 4. <code>copy-guard-stop.mjs</code> tvinger agenten til å
-            rette språkfeil før den får lov til å avslutte svaret sitt, mens{" "}
-            <code>context-budget.mjs</code> leser tokenbruken og varsler deg ved 30 og 50 prosent
-            fylt kontekstvindu.
+            To lokale hook skript i Modul 4. <code>guard-command.mjs</code> (<code>PreToolUse</code>
+            ) blokkerer destruktive kommandoer som <code>git reset --hard</code> og{" "}
+            <code>git push --force</code> før de kjører, mens <code>verify-stop.mjs</code> (
+            <code>Stop</code>) tvinger frem grønne tester og Prettier formatering før agenten får
+            avslutte svaret sitt.
           </>,
         ],
       },
       {
-        id: "kodekart-filer",
+        id: "arkitektur-filer",
         term: (
           <>
-            <code>docs/README.md</code> og <code>developerlog.md</code>
+            <code>ARCHITECTURE.md</code> og <code>docs/adr.md</code>
           </>
         ),
-        hook: "Kodekart og beslutningslogg",
-        lessonHref: "/lessons/05-modul-5-eierskap/02-lab-10-kodekart-og-overtakelse",
+        hook: "Moduloversikt og beslutningslogg",
+        lessonHref: "/lessons/05-modul-5-eierskap/02-lab-10-architecture-docs",
         lessonLabel: "Lab 10",
         paragraphs: [
           <>
-            De to passive filene som <code>architecture-trail</code> holder ved like.{" "}
-            <code>docs/README.md</code> er en kompakt <em>Hvor i koden endrer jeg X</em> tabell med
-            funksjonsnavn du kan søke opp med <code>Ctrl+F</code>, mens{" "}
-            <code>developerlog.md</code> forklarer kort hvorfor viktige arkitekturvalg ble tatt og
-            hvilke fallgruver du må passe på.
+            De to passive filene som <code>architecture-docs</code> holder ved like.{" "}
+            <code>ARCHITECTURE.md</code> gir et kort fugleperspektiv over moduler, dataflyt og
+            faste arkitekturgrenser (under 45 linjer, uten linjenumre), mens{" "}
+            <code>docs/adr.md</code> lagrer korte ADR er med Status, Kontekst, Beslutning og
+            Konsekvenser.
           </>,
         ],
       },
@@ -454,9 +437,9 @@ const GLOSSARY_GROUPS_EN: GlossaryGroup[] = [
         paragraphs: [
           <>
             Small commands fired mechanically by the editor on specific events, such as before a
-            message is sent (<code>PreInvocation</code>) or when the agent tries to finish its reply
-            (<code>Stop</code>). Because the editor runs them, the model cannot forget or skip a
-            hook in long conversations.
+            terminal command runs (<code>PreToolUse</code>) or when the agent tries to finish its
+            reply (<code>Stop</code>). Because the editor runs them, the model cannot forget or skip
+            a hook in long conversations.
           </>,
         ],
       },
@@ -470,9 +453,10 @@ const GLOSSARY_GROUPS_EN: GlossaryGroup[] = [
           <>
             The technique that lets you take over code manually after agents have built over time. A
             short three line <strong>tripwire</strong> in <code>AGENTS.md</code> tells the agent to
-            update the <strong>fuse box</strong> only on major architectural changes, keeping a code
-            map and short <em>Architecture Decision Records</em> (<em>ADR</em>) fresh on disk
-            without spending tokens on routine edits.
+            update the <strong>fuse box</strong> only on major architectural changes, keeping a
+            module overview in <code>ARCHITECTURE.md</code> and short{" "}
+            <em>Architecture Decision Records</em> (<em>ADR</em>) fresh on disk without spending
+            tokens on routine edits.
           </>,
         ],
       },
@@ -556,16 +540,16 @@ const GLOSSARY_GROUPS_EN: GlossaryGroup[] = [
         ],
       },
       {
-        id: "architecture-trail",
-        term: <code>architecture-trail</code>,
-        hook: "Architecture log",
-        lessonHref: "/lessons/05-modul-5-eierskap/02-lab-10-kodekart-og-overtakelse",
+        id: "architecture-docs",
+        term: <code>architecture-docs</code>,
+        hook: "Architecture docs",
+        lessonHref: "/lessons/05-modul-5-eierskap/02-lab-10-architecture-docs",
         lessonLabel: "Lab 10",
         paragraphs: [
           <>
             The skill that keeps the fuse box up to date. It stays silent on ordinary edits and only
-            updates the code map and decision log when security, authentication, storage, or the
-            data model changes.
+            updates <code>ARCHITECTURE.md</code> and <code>docs/adr.md</code> when security,
+            authentication, storage, the data model, or module structure changes.
           </>,
         ],
       },
@@ -630,60 +614,42 @@ const GLOSSARY_GROUPS_EN: GlossaryGroup[] = [
         ],
       },
       {
-        id: "verify-phase",
-        term: (
-          <>
-            <code>verify-phase.mjs</code> and <code>.build-state/</code>
-          </>
-        ),
-        hook: "Phase gate and state folder",
-        lessonHref: "/lessons/04-modul-4-orkestrering/01-lab-7-tilstandsfil",
-        lessonLabel: "Lab 7",
-        paragraphs: [
-          <>
-            When a <code>feature-slice</code> plan is approved, progress is written to a small JSON
-            file in <code>.build-state/</code>. The <code>verify-phase.mjs</code> script acts as a
-            mechanical gatekeeper that refuses to start Phase 2 or Phase 3 until the previous phase
-            is recorded as complete on disk.
-          </>,
-        ],
-      },
-      {
         id: "hook-scripts",
         term: (
           <>
-            <code>copy-guard-stop.mjs</code> and <code>context-budget.mjs</code>
+            <code>guard-command.mjs</code> and <code>verify-stop.mjs</code>
           </>
         ),
-        hook: "Stop guard and context monitor",
+        hook: "Safety guard and quality gate",
         lessonHref: "/lessons/04-modul-4-orkestrering/02-lab-8-regler-og-hooks",
         lessonLabel: "Lab 8",
         paragraphs: [
           <>
-            Two local hook scripts in Module 4. <code>copy-guard-stop.mjs</code> forces the agent to
-            fix copy violations before it is allowed to finish its reply, while{" "}
-            <code>context-budget.mjs</code> reads token usage and warns you at 30 and 50 percent
-            context fill.
+            Two local hook scripts in Module 4. <code>guard-command.mjs</code> (
+            <code>PreToolUse</code>) blocks destructive commands like <code>git reset --hard</code>{" "}
+            and <code>git push --force</code> before they run, while <code>verify-stop.mjs</code> (
+            <code>Stop</code>) enforces passing tests and Prettier formatting before the agent can
+            finish its reply.
           </>,
         ],
       },
       {
-        id: "kodekart-filer",
+        id: "arkitektur-filer",
         term: (
           <>
-            <code>docs/README.md</code> and <code>developerlog.md</code>
+            <code>ARCHITECTURE.md</code> and <code>docs/adr.md</code>
           </>
         ),
-        hook: "Code map and decision log",
-        lessonHref: "/lessons/05-modul-5-eierskap/02-lab-10-kodekart-og-overtakelse",
+        hook: "Module overview and decision log",
+        lessonHref: "/lessons/05-modul-5-eierskap/02-lab-10-architecture-docs",
         lessonLabel: "Lab 10",
         paragraphs: [
           <>
-            The two passive files maintained by <code>architecture-trail</code>.{" "}
-            <code>docs/README.md</code> is a compact <em>Where in the code do I change X</em> table
-            with function names you can search with <code>Ctrl+F</code>, while{" "}
-            <code>developerlog.md</code> briefly explains why key architectural decisions were made
-            and which pitfalls to watch out for.
+            The two passive files maintained by <code>architecture-docs</code>.{" "}
+            <code>ARCHITECTURE.md</code> gives a concise bird&apos;s eye view of modules, data flow,
+            and fixed architectural boundaries (under 45 lines, zero line numbers), while{" "}
+            <code>docs/adr.md</code> records short ADRs with Status, Context, Decision, and
+            Consequences.
           </>,
         ],
       },

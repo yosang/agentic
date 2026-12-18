@@ -25,7 +25,9 @@ export const LEGACY_LESSON_MAP: Record<string, string> = {
   "03-modul-3-data-forge/06-fra-lab-til-automatikk":
     "03-modul-3-data-forge/06-selvgaende-byggeflyt",
   "04-modul-4-samspill/01-lab-5-tilstandsfil-og-samspill":
-    "04-modul-4-orkestrering/01-lab-7-tilstandsfil",
+    "04-modul-4-orkestrering/01-lab-7-slank-agents-md",
+  "04-modul-4-orkestrering/01-lab-7-tilstandsfil":
+    "04-modul-4-orkestrering/01-lab-7-slank-agents-md",
   "04-modul-4-samspill/02-lab-6-ci-og-flytte-til-egne-prosjekter":
     "04-modul-4-orkestrering/03-lab-9-github-actions",
   "04-modul-4-orkestrering/02-lab-8-github-actions":
@@ -35,5 +37,9 @@ export const LEGACY_LESSON_MAP: Record<string, string> = {
   "04-modul-4-orkestrering/03-lab-9-regler-og-hooks":
     "04-modul-4-orkestrering/02-lab-8-regler-og-hooks",
   "05-modul-5-eierskap/02-lab-8-kodekart-og-overtakelse":
-    "05-modul-5-eierskap/02-lab-10-kodekart-og-overtakelse",
+    "05-modul-5-eierskap/02-lab-10-architecture-docs",
+  "05-modul-5-eierskap/02-lab-10-kodekart-og-overtakelse":
+    "05-modul-5-eierskap/02-lab-10-architecture-docs",
+  "05-modul-5-eierskap/03-avslutning-og-veien-videre":
+    "06-modul-6-produksjon/03-avslutning-og-veien-videre",
 };

@@ -9,4 +9,4 @@ lab/
 └── skills/        # Dine egne ferdigheter (clean-ui, copy-guard, proof-verify, project-init, feature-slice)
 ```
 
-Når du er ferdig med kurset (inkludert `architecture-trail` i Modul 5), kan du kopiere ferdighetene du liker rett over i ditt eget skills bibliotek eller inn i `.agents/skills/` i et hvilket som helst prosjekt.
+Når du er ferdig med workshopen (inkludert `architecture-docs` i Modul 5), kan du kopiere ferdighetene du liker rett over i ditt eget skills bibliotek eller inn i `.agents/skills/` i et hvilket som helst prosjekt.

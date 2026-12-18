@@ -81,9 +81,9 @@ Globale ferdigheter har likevel en tydelig ulempe. Hver globale ferdighet laster
 
 | Plassering | Fordel | Ulempe | Anbefalt bruk |
 | :--- | :--- | :--- | :--- |
-| **Per prosjekt (`.agents/skills/`)** | Null støy i andre prosjekter, og følger med i Git så medelever får samme oppsett | Må kopieres inn i prosjekter som trenger den | **Standardvalg.** Bruk for designregler, frontend, API arbeidsflyter og prosjektspesifikke sjekker |
+| **Per prosjekt (`.agents/skills/`)** | Null støy i andre prosjekter, og følger med i Git så kolleger får samme oppsett | Må kopieres inn i prosjekter som trenger den | **Standardvalg.** Bruk for designregler, frontend, API arbeidsflyter og prosjektspesifikke sjekker |
 | **Globalt (`~/.gemini/config/skills/`)** | Virker overalt uten oppsett per prosjekt | Spiser litt kontekst i alle prosjekter og kan aktiveres der den ikke hører hjemme | Hold deg til maks 2 til 4 helt generelle personlige ferdigheter du alltid vil ha |
 
-For å slippe å lete etter ferdighetene dine senere, er det smart å samle dem i ett eget lite GitHub prosjekt (for eksempel `ditt-brukernavn/skills`). Når du starter et nytt skoleprosjekt eller kundeprosjekt, kopierer du bare inn de 1 til 2 mappene du faktisk trenger ned i `.agents/skills/`.
+For å slippe å lete etter ferdighetene dine senere, er det smart å samle dem i ett eget lite GitHub prosjekt (for eksempel `ditt-brukernavn/skills`). Når du starter et nytt internt prosjekt eller kundeprosjekt, kopierer du bare inn de 1 til 2 mappene du faktisk trenger ned i `.agents/skills/`.
 
 > **Før du går til Modul 2.** Åpne hovedmappen **`agentic` som aktivt workspace** igjen i editoren før du starter på Lab 3.

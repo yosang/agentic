@@ -1,31 +1,29 @@
 ---
 title: "Lab 9. GitHub Actions and reuse"
-description: "Run your check scripts automatically at Level 3 in GitHub Actions, and use a short checklist when moving skills into your own projects."
+description: "Set up a real CI pipeline in GitHub Actions with npm ci, Prettier, and npm test, plus a short checklist for reusing skills in your own projects."
 order: 3
 duration: "20 min"
 kind: "lab"
 ---
 
-## Why the checks also belong in GitHub Actions
+## Why checks also belong in GitHub Actions
 
-A local skill helps you while you are sitting in your editor. When you also put your fast Node scripts at **Level 3** in **GitHub Actions**, you catch mistakes even if someone on your team pushes quickly from another machine without having the agent skills set up locally.
+Local hooks protect you while working inside your own editor. When you also add the same deterministic checks at **Level 3** in **GitHub Actions**, you catch issues even if someone on the team pushes quickly from another machine without local hooks configured.
 
-You might wonder why you still need regular CI when you can hook AI agents straight onto pull requests in GitHub. The difference comes down to predictability.
+You might wonder why you need traditional CI when you can wire AI agents straight into GitHub pull requests. The difference is predictability.
 
-A GitHub Action is 100 percent deterministic because it runs `npm test` and `check-copy.mjs` mechanically with exit code `0` or `1`. It does not hallucinate, costs zero tokens, and can be set as a hard requirement before a branch is allowed to merge into `main`.
+A GitHub Action is 100 percent deterministic because it runs `npm ci`, `npx prettier --check .`, and `npm test` mechanically with exit code `0` or `1`. It does not hallucinate, costs zero tokens, and can be enforced as a required check before any branch merges into `main`.
 
-At the same time, the check is identical for the whole team. The workflow lives in `.github/workflows/` and runs the same way for everyone who pushes, no matter what editor or model they use (or even if they write every line by hand).
+It is also identical for the entire team. The workflow lives in `.github/workflows/` and runs the same way for everyone who pushes, regardless of editor or model, or whether they wrote the code entirely by hand.
 
-Here `check-copy.mjs` only checks copy and headings, but using the exact same recipe, small Node scripts in CI can stop leaked API keys, broken links, oversized image files, or forbidden imports before code ever reaches `main`.
+> **Active workspace.** Work from the root folder `agentic` so `.github/workflows/` lands at the very root of your Git repository.
 
-> **Active workspace.** Work from the root `agentic` folder so `.github/workflows/` ends up right at the root of your Git repo.
+## Step 1. Add a real CI pipeline in GitHub Actions
 
-## Step 1. Add a fast workflow in GitHub Actions
-
-Create `.github/workflows/skills-check.yml` at the root of the project and paste the setup below.
+Create `.github/workflows/ci.yml` at the root of the project and paste the configuration below.
 
 ```yaml
-name: Skills and quality check
+name: CI quality check
 
 on:
   push:
@@ -35,48 +33,56 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: demo-app
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Set up Node
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
-      - name: Run tests in demo-app
-        working-directory: demo-app
-        run: npm test
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Run copy check on demo-app
-        run: node lab/skills/copy-guard/scripts/check-copy.mjs demo-app
+      - name: Check formatting with Prettier
+        run: npx prettier --check .
+
+      - name: Run integration tests
+        run: npm test
 ```
 
-Because both the server code in `demo-app` and `check-copy.mjs` only use built in Node modules at runtime, the CI job does not even need to spend time on `npm install`.
+Note two practical details here:
 
-## Step 2. Commit, push, and check Actions on GitHub
+1. We use `npm ci` instead of `npm install` so CI installs the exact versions locked in `demo-app/package-lock.json` (therefore do not add `package-lock.json` to `.gitignore`).
+2. We wire CI to **real project tools** (Prettier and tests) instead of `copy-guard`. In Module 2 you built `copy-guard` to learn how deterministic scripts and exit codes work under the hood. In production you connect hooks and CI straight to your actual tests, formatter, linter, and typechecker (optionally adding small custom scripts for leaked API keys or broken links).
 
-Now save the skills you built in `lab/`, `AGENTS.md` and hooks from Lab 8 in `demo-app/` (along with the filter feature from Lab 7 if you have not committed it yet), and the new workflow in `.github/`, and push everything up to your own fork on GitHub. (The `.build-state/` folder is already in `.gitignore`, so temporary state files are automatically left out.)
+## Step 2. Commit, push, and inspect Actions on GitHub
+
+Run a quick local check inside `demo-app/` first (`npm run format` and `npm test`) so you know everything passes. Then stage `lab/`, `demo-app/`, and `.github/` and push to your fork on GitHub.
 
 ```bash
 git add lab demo-app .github
-git commit -m "Add skills, hooks, and GitHub Actions check"
+git commit -m "Add hooks and GitHub Actions CI pipeline"
 git push
 ```
 
-Open your fork on GitHub in the browser and click the **Actions** tab at the top (click the green confirmation button if GitHub asks to enable workflows for the first time in a fork). There you will see **Skills and quality check** finish with a green checkmark in just a few seconds!
+Open your fork on GitHub in your browser and click the **Actions** tab at the top (click the green confirmation button if GitHub asks you to enable workflows the first time in a fork). You will see **CI quality check** finish with a green checkmark in seconds.
 
-If you are only working locally without your own fork on GitHub, the `git commit` command above is enough so `demo-app/` has a clean starting point before Module 5.
+If you are working locally only without a GitHub fork, the `git commit` above is enough to leave `demo-app/` clean before Module 5.
 
 ## Checklist before reusing a skill in your own projects
 
-The folders you now have sitting in `demo-app/.agents/skills/` and `lab/skills/clean-ui` already use local `.agents/skills/` paths and can be copied straight into new projects. Feel free to look back at [Where skills live](/lessons/01-modul-1-grunnlaget/06-hvor-bor-skills) when choosing between a project folder and a global folder.
+The folders now sitting in `demo-app/.agents/skills/` and `lab/skills/clean-ui` already use local `.agents/skills/` paths and can be copied straight into new projects. See [Where should skills live](/lessons/01-modul-1-grunnlaget/06-hvor-bor-skills) when choosing between project level and global placement.
 
-Run quickly through these four questions before sharing or moving a skill elsewhere.
+Run through these four quick questions before sharing or copying a skill:
 
 1. Does `SKILL.md` contain zero project names, zero hardcoded paths to `lab/`, and zero secrets?
-2. Is the main `SKILL.md` file short (under 100 to 150 lines) with detailed phases tucked into `references/`?
-3. Does `description` at the top clearly state both *what* the skill does and *when* it should trigger?
-4. Do all scripts in `scripts/` return exit code `0` on a pass and `1` on a rule violation?
+2. Is the main `SKILL.md` short (under 100 to 150 lines) with detailed phases kept in `references/`?
+3. Does the `description` at the top clearly state both *what* the skill does and *when* it should activate?
+4. Do all scripts in `scripts/` return exit code `0` on pass and `1` on violation?
 
-If you can answer yes to all four, you have built a clean, portable Agent Skill. With that, your entire orchestration chain is in place both locally and in CI. In the fifth and final module, we solve what happens when an agent has been building code for weeks and you want to take back the keyboard without losing track of the codebase.
+If you can answer yes to all four, you have built a clean, portable Agent Skill. Your orchestration chain is now in place both locally and in CI. In the next module, we solve what happens when an agent has been shipping code for weeks and you need to take back the keyboard without losing your bearings.

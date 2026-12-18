@@ -30,7 +30,7 @@ const FAQ_ITEMS_NO: FaqItem[] = [
         under utviklingen.
       </>,
       <>
-        Ingenting i pensumet er funnet på eller gjettet seg frem til. Jeg har selv gått gjennom hele
+        Ingenting i innholdet er funnet på eller gjettet seg frem til. Jeg har selv gått gjennom hele
         workshopen leksjon for leksjon, testet all kode i mitt eget private VS Code oppsett og
         dobbeltsjekket at alt fungerer som beskrevet før publisering.
       </>,
@@ -98,18 +98,18 @@ const FAQ_ITEMS_NO: FaqItem[] = [
     ],
   },
   {
-    id: "skole-og-eksamen",
-    question: "Kan jeg bruke dette oppsettet på skoleoppgaver og eksamen?",
+    id: "ansvarlig-bruk",
+    question: "Kan jeg bruke dette oppsettet i produksjonskode og team?",
     paragraphs: [
       <>
-        Følg alltid retningslinjene til skolen din og oppgi bruk av KI der det kreves. Oppsettet i
+        Følg alltid retningslinjene på arbeidsplassen din for bruk av KI og sikkerhet. Oppsettet i
         denne workshopen er ment som en ansvarlig arbeidsmåte der du selv legger arkitekturen, tar
         de faglige valgene og forstår hver linje du leverer fra deg.
       </>,
       <>
         Unngå å la en agent skrive logikk eller struktur du ikke klarer å bygge og forklare på egen
-        hånd med lukket skjerm. Arbeidsgivere merker raskt i tekniske intervjuer om du behersker
-        grunnfaget uten KI støtte, og ekte kompetanse krever at du gjør selve tenkingen selv.
+        hånd med lukket skjerm. Både kolleger i code review og arbeidsgivere i tekniske intervjuer
+        merker raskt om du behersker grunnfaget uten KI støtte.
       </>,
     ],
   },
@@ -261,19 +261,18 @@ const FAQ_ITEMS_EN: FaqItem[] = [
     ],
   },
   {
-    id: "skole-og-eksamen",
-    question: "Can I use this setup for school assignments and exams?",
+    id: "ansvarlig-bruk",
+    question: "Can I use this setup in production code and teams?",
     paragraphs: [
       <>
-        Always follow your school&apos;s guidelines and disclose AI usage where required. The setup
-        in this workshop is meant as a responsible workflow where you design the architecture, make
-        the engineering decisions, and understand every line you submit.
+        Always follow your workplace&apos;s guidelines for AI usage and security. The setup in this
+        workshop is meant as a responsible workflow where you design the architecture, make the
+        engineering decisions, and understand every line you ship.
       </>,
       <>
         Avoid letting an agent write logic or structure you cannot build and explain on your own
-        with the screen closed. Employers quickly notice in technical interviews whether you master
-        the fundamentals without AI assistance, and real competence requires doing the thinking
-        yourself.
+        with the screen closed. Both teammates in code review and employers in technical interviews
+        quickly notice whether you master the fundamentals without AI assistance.
       </>,
     ],
   },

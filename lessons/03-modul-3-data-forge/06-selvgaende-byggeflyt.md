@@ -91,6 +91,6 @@ git commit -m "Fullfør Modul 3 oppsett og funksjoner i demo-app"
 
 Du så hele verdien i Steg 3. En kort setning i en ny chat satte i gang manifestoppdatering (`project-init`), kort plan med stoppunkt (`feature-slice`), bygging, Prettier, tester og uavhengig kontroll (`proof-verify`) uten at du måtte skrive en lang prompt.
 
-Så langt hviler likevel både rekkefølgen på fasene og kjøringen av sjekkene på at agenten følger instruksjonene frivillig. Når kontekstvinduet koker eller arbeidet går over flere økter, kan modellen hoppe over trinn selv om teksten sier stopp. I Modul 4 låser vi derfor hele kjeden mekanisk med tilstandsfil, lokale hooks og GitHub Actions.
+Så langt hviler likevel både rekkefølgen på fasene og kjøringen av sjekkene på at agenten følger instruksjonene frivillig. Når kontekstvinduet koker eller arbeidet trekker ut, kan modellen hoppe over trinn selv om teksten sier stopp. I Modul 4 låser vi derfor de faste kravene med en slank `AGENTS.md` (Nivå 2), lokale hooks (`PreToolUse` og `Stop`) og GitHub Actions (Nivå 3).
 
 > **Før du går til Modul 4.** Behold **`demo-app/` åpent som aktivt workspace** i editoren. Vi bygger videre direkte i `demo-app/` gjennom både Lab 7 og Lab 8.

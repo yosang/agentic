@@ -42,4 +42,4 @@ For det første er filen kort. Next.js limte *ikke* inn hundre sider dokumentasj
 
 For det andre kan du ha egne `AGENTS.md` filer i undermapper. Filen i roten gjelder for selve Next.js kursportalen. Når du jobber i en undermappe (som `lab/` eller `demo-app/`), kan den undermappen ha sin egen lokale `AGENTS.md` med regler kun for den delen.
 
-For det tredje bestemmer du rammene. Akkurat slik Next.js hindrer agenten i å skrive gammel rammeverkskode, skal du i neste leksjon skrive din aller første `AGENTS.md` for å tvinge agenten til å skrive ren, modulær HTML og CSS slik du lærer på studiet.
+For det tredje bestemmer du rammene. Akkurat slik Next.js hindrer agenten i å skrive gammel rammeverkskode, skal du i neste leksjon skrive din aller første `AGENTS.md` for å tvinge agenten til å skrive ren, modulær HTML og CSS fra start.

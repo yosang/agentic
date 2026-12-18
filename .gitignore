@@ -6,5 +6,4 @@ out/
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts
-.build-state/
 demo-app/data/

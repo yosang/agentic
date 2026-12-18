@@ -14,7 +14,7 @@ I GitHub guiden deler ingeniøren Shishir Tewari hvordan teamet hans hos Procore
 
 Hele oppsettet hviler på en fast regel. Ingen av ferdighetene inneholder prosjektnavn, mappenavn eller domeneord fra akkurat din app. Alt som er spesifikt for prosjektet ligger i en egen manifestfil på disk som ferdighetene slår opp i når de kjører.
 
-En god tommelfingerregel avgjør om du har trukket grensen riktig. Kan du gi ferdighetsmappen din til en medelev på et helt annet prosjekt uten å endre en eneste linje i `SKILL.md`, har du truffet blink.
+En god tommelfingerregel avgjør om du har trukket grensen riktig. Kan du gi ferdighetsmappen din til en kollega på et helt annet prosjekt uten å endre en eneste linje i `SKILL.md`, har du truffet blink.
 
 ## Fire grep som gjør byggeflyten forutsigbar
 
@@ -42,11 +42,11 @@ Kontekstvinduet er et konkret tall som vokser for hver melding, fil og terminalu
 
 | Agentverktøy | Slik ser du fyllingsgraden | Slik frigjør du plass |
 | :--- | :--- | :--- |
-| **Google Antigravity** | Samtaleloggen i `transcript.jsonl` viser tokentall (`input_tokens + cache_read_tokens` på siste `PLANNER_RESPONSE`), og kan overvåkes med en `PreInvocation` hook (vises i Lab 8). | Kjør `/compact` eller start en ny chat etter at planen er lagret på disk. |
+| **Google Antigravity** | Samtaleloggen i `transcript.jsonl` viser tokentall (`input_tokens + cache_read_tokens` på siste `PLANNER_RESPONSE`). | Kjør `/compact` eller start en ny chat etter at planen er lagret på disk. |
 | **VS Code med GitHub Copilot** | En liten måler eller ring ved chatfeltet viser prosentvis bruk når du holder pekeren over eller klikker på den. | Skriv `/compact` i chatfeltet (gjerne med fokus, som `/compact behold API kravene`), eller åpne en ny chatøkt. |
 | **Claude Code** | Skriv `/context` for fordeling av tokens, eller slå på en fast måler i bunnlinjen med `/statusline`. | Kjør `/compact` eller `/clear`. |
 | **Cursor** | Et statusfelt øverst i chatpanelet viser prosentandelen når du holder pekeren over ikonet eller samtaletittelen. | Start en ny Agent chat når en deloppgave er ferdig. |
 
 </details>
 
-Ved å dele arbeidet i tre korte faser (planlegging, fokusert bygging og verifisering) slipper agenten å drukne i sin egen chathistorikk. I de neste to labbene bygger du både prosjektskanneren `project-init` og den faseinndelte byggeferdigheten `feature-slice` fra bunnen av.
+Ved å dele arbeidet i tre korte faser (planlegging, fokusert bygging og verifisering) slipper agenten å drukne i sin egen chathistorikk. I de neste to labbene bygger du både prosjektskanneren `project-init` og den faseinndelte byggeferdigheten `feature-slice` fra bunnen av. *(I Modul 6 ser vi også på når et eget manifest faktisk lønner seg, som i store monorepoer eller mot eksterne skjemaer, og når du trygt kan sløyfe det i mindre enkeltrepoer.)*

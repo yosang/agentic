@@ -22,7 +22,7 @@ The model is built to respond fast and keep you happy, but working inside one lo
 
 ## From quick prototype to production code
 
-Many students worry about being replaced by AI before they even land their first developer job. The limits above are the exact reason the industry still needs developers.
+Many developers worry about being replaced by AI. The limits above are the exact reason the industry still needs experienced, thoughtful developers.
 
 Anyone can write a long superprompt in an evening and get an impressive prototype to show friends. If you only need a quick demo for yourself, you can put up with twenty rounds in chat to get there. But a prototype like that never survives contact with a real codebase at work. As soon as the code has to grow over six months, meet real security requirements, and be maintained by a team, it breaks on the next change unless solid guardrails were there from the start.
 
@@ -31,16 +31,16 @@ Anyone can write a long superprompt in an evening and get an impressive prototyp
 | Rules are scattered across a long chat history | Fixed rules live on disk inside the project |
 | You test everything by hand and hope the model remembers | Scripts, tests, independent review, and CI catch mistakes mechanically |
 | The whole app is built in one long, noisy thread | Features are built in short phases with clean context between steps |
-| The code gets hard to read and risky to change later | Code maps and clear module boundaries give the team full ownership |
+| The code gets hard to read and risky to change later | `ARCHITECTURE.md` and clear module boundaries give the team full ownership |
 
 The developer role is not going away, the craft is just moving one layer up. The job is setting up the architecture, boundaries, and checks that keep the model on track from line one, so the code actually holds up over time.
 
 ## What you should never hand over to AI
 
-When guardrails work as well as they do in this workshop, it can be tempting to use the setup as a shortcut to get through assignments and exams faster without really learning the code yourself. That is a trap that hits hard the moment you start applying for jobs.
+When guardrails work as well as they do in this workshop, it can be tempting to use the setup as a shortcut to rush past a deadline or release without really learning the code yourself. That is a trap that hits hard the moment something breaks in production.
 
 In the talk [7 AI Skills You Actually Need](https://www.youtube.com/watch?v=q90cWKfItQU), Bri Kopecki at IBM points to the line between asking for options and making real technical decisions. If you ask a language model to make a tough trade off, it politely lists pros and cons on both sides and lands safely in the middle because it is trained to please you. The model can help you map out the options, but you still have to close the screen, pick a direction, and own the consequences for architecture, security, and the data model.
 
-Tools and ready made recipes go out of date quickly, while core understanding stays with you. You also cannot catch an agent guessing with a confident tone if you lack the fundamentals underneath. If you hand over the understanding and the decisions just to save time before a deadline, you have basically automated yourself out of the room. Every employer spots right away in a technical interview whether you actually know the craft yourself or just handed in something an agent wrote for you.
+Tools and ready made recipes go out of date quickly, while core understanding stays with you. You also cannot catch an agent guessing with a confident tone if you lack the fundamentals underneath. If you hand over the understanding and the decisions just to save time before a deadline, you have basically automated yourself out of the room. Both teammates in code review and employers in technical interviews spot right away whether you actually know the craft yourself or just handed in something an agent wrote for you.
 
 The goal of the modules ahead is to put you in the driver's seat of the architecture so you understand every single building block yourself. In the next lesson, we fork the project to your own GitHub account so you have your own workspace ready.

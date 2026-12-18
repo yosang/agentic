@@ -14,7 +14,7 @@ In the GitHub guide, engineer Shishir Tewari shares how his team at Procore solv
 
 The whole setup rests on one fixed rule. None of the skills contain project names, folder names or domain words from your specific app. Everything specific to the project lives in its own manifest file on disk that the skills look up when they run.
 
-One simple rule of thumb tells you if you drew the line in the right place. If you can hand your skill folder to a classmate working on a completely different project without editing a single line in `SKILL.md`, you nailed it.
+One simple rule of thumb tells you if you drew the line in the right place. If you can hand your skill folder to a teammate working on a completely different project without editing a single line in `SKILL.md`, you nailed it.
 
 ## Four ideas that make the build flow predictable
 
@@ -42,11 +42,11 @@ The context window is a concrete number that grows with every message, file and 
 
 | Agent tool | How to check usage | How to free up space |
 | :--- | :--- | :--- |
-| **Google Antigravity** | The conversation log in `transcript.jsonl` shows token counts (`input_tokens + cache_read_tokens` on the last `PLANNER_RESPONSE`), and can be watched with a `PreInvocation` hook (shown in Lab 8). | Run `/compact` or start a new chat after the plan is saved on disk. |
+| **Google Antigravity** | The conversation log in `transcript.jsonl` shows token counts (`input_tokens + cache_read_tokens` on the last `PLANNER_RESPONSE`). | Run `/compact` or start a new chat after the plan is saved on disk. |
 | **VS Code with GitHub Copilot** | A small meter or ring next to the chat box shows percentage usage when you hover or click it. | Type `/compact` in the chat box (optionally with a focus, like `/compact keep the API requirements`), or open a new chat session. |
 | **Claude Code** | Type `/context` for a token breakdown, or turn on a persistent meter in the bottom bar with `/statusline`. | Run `/compact` or `/clear`. |
 | **Cursor** | A status indicator at the top of the chat panel shows the percentage when you hover the icon or conversation title. | Start a new Agent chat when a subtask is done. |
 
 </details>
 
-By splitting work into three short phases (planning, focused building and verification) the agent does not drown in its own chat history. In the next two labs you will build both the `project-init` project scanner and the phased `feature-slice` build skill from scratch.
+By splitting work into three short phases (planning, focused building, and verification) the agent does not drown in its own chat history. In the next two labs you will build both the `project-init` project scanner and the phased `feature-slice` build skill from scratch. *(In Module 6 we also look at when a dedicated manifest is genuinely worth it, such as large monorepos or external schemas, and when you can safely skip it in smaller single repo projects.)*

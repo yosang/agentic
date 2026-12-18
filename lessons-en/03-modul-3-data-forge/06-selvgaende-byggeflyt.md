@@ -89,6 +89,6 @@ git commit -m "Complete Module 3 setup and features in demo-app"
 
 You saw the full payoff in Step 3. One short sentence in a fresh chat triggered manifest refresh (`project-init`), a short plan with a stop point (`feature-slice`), implementation, Prettier, tests and independent review (`proof-verify`) without you writing a long prompt.
 
-So far, though, both the phase order and running the checks still rely on the agent following instructions voluntarily. When the context window heats up or work stretches across multiple sessions, the model can skip steps even when the text says stop. In Module 4 we lock the whole chain down mechanically with a state file, local hooks and GitHub Actions.
+So far, though, both the phase order and running the checks still rely on the agent following instructions voluntarily. When the context window heats up or work stretches out, the model can skip steps even when the text says stop. In Module 4 we lock down the core requirements with a lean `AGENTS.md` (Level 2), local hooks (`PreToolUse` and `Stop`), and GitHub Actions (Level 3).
 
 > **Before moving to Module 4.** Keep **`demo-app/` open as your active workspace** in the editor. We keep building directly inside `demo-app/` through both Lab 7 and Lab 8.

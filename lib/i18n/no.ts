@@ -1,7 +1,7 @@
 export const no = {
   site: {
     title: "Agent Skills",
-    description: "Praktisk fagmodul i flyttbare agentferdigheter, Proof Agent og Data Forge.",
+    description: "Praktisk workshop i flyttbare agentferdigheter, Proof Agent, Data Forge, hooks, CI og teknisk eierskap.",
   },
   nav: {
     openMenuLabel: "Åpne kursmeny",
@@ -18,7 +18,7 @@ export const no = {
   home: {
     title: "Agent Skills i praksis",
     leadBeforeLab:
-      "En praktisk workshop i å bygge faste rammer rundt KI med flyttbare agentferdigheter, sjekkskript, Proof Agent, Data Forge og kodekart for eierskap. Alt bygges steg for steg i",
+      "En praktisk workshop i å bygge faste rammer rundt KI med flyttbare agentferdigheter, sjekkskript, Proof Agent, Data Forge, hooks, CI og ARCHITECTURE.md. Alt bygges steg for steg i",
     leadBetween: "og testes direkte mot",
     leadAfterDemo: ".",
     kindLabShort: "Praktisk",

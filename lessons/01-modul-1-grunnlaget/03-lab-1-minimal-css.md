@@ -1,6 +1,6 @@
 ---
 title: "Lab 1. Din første AGENTS.md"
-description: "Bruk en enkel AGENTS.md til å få agenten til å bygge modulær HTML og CSS med variabler og @import, rett fra frontendpensum."
+description: "Bruk en enkel AGENTS.md til å få agenten til å bygge modulær HTML og CSS med variabler og @import uten inline stiler."
 order: 3
 duration: "25 min"
 kind: "lab"
@@ -10,9 +10,9 @@ kind: "lab"
 
 Ber du en KI modell om å lage en nettside uten rammer, får du nesten alltid en lang fil full av inline stiler, en eneste diger CSS fil med hardkodede fargekoder, og unødvendig JavaScript bare for å åpne en mobilmeny.
 
-På frontendstudiet lærer du derimot å bygge ryddig arkitektur helt uten rammeverk, der CSS er delt opp i gjenbrukbare småfiler med variabler og `@import`.
+God frontendarkitektur handler derimot om å bygge ryddig struktur helt uten rammeverk, der CSS er delt opp i gjenbrukbare småfiler med variabler og `@import`.
 
-I denne første øvelsen skal du ikke skrive CSS selv. Du skal skrive en kort `AGENTS.md` som får en KI agent til å kode etter nøyaktig denne pensumstrukturen på første forsøk.
+I denne første øvelsen skal du ikke skrive CSS selv. Du skal skrive en kort `AGENTS.md` som får en KI agent til å kode etter nøyaktig denne strukturen på første forsøk.
 
 ## Steg 1. Opprett øvingsmappen
 

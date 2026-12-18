@@ -22,7 +22,7 @@ Modellen er laget for å levere raskt og gjøre deg fornøyd, men selve arbeidsf
 
 ## Fra rask prototype til kode i produksjon
 
-Mange studenter kjenner på en uro for å bli erstattet av KI før de rekker å få sin første utviklerjobb. Begrensningene over er selve grunnen til at bransjen fortsatt trenger utviklere.
+Mange utviklere kjenner på en uro for å bli erstattet av KI. Begrensningene over er selve grunnen til at bransjen fortsatt trenger erfarne og tenkende utviklere.
 
 Hvem som helst kan skrive en lang superprompt på en kveld og få ut en imponerende prototype å vise frem til venner. Skal du bare lage en rask demo for deg selv, tåler du tjue runder i chatten for å komme i mål. Men en slik prototype overlever aldri møtet med en etablert kodebase i arbeidslivet. Så snart koden skal vokse over seks måneder, følge strenge sikkerhetskrav og vedlikeholdes av et team, bryter den sammen ved neste endring uten faste rammer fra start.
 
@@ -31,16 +31,16 @@ Hvem som helst kan skrive en lang superprompt på en kveld og få ut en imponere
 | Regler ligger spredt i en lang chathistorikk | Faste rammer ligger lagret på disk i prosjektet |
 | Du tester alt manuelt og håper modellen husker | Skript, tester, uavhengig kontroll og CI fanger feil mekanisk |
 | Hele appen bygges i en lang og støyete tråd | Funksjoner bygges i korte faser med ren kontekst mellom stegene |
-| Koden blir vanskelig å lese og farlig å endre senere | Kodekart og tydelige modulgrenser gir teamet fullt eierskap |
+| Koden blir vanskelig å lese og farlig å endre senere | `ARCHITECTURE.md` og tydelige modulgrenser gir teamet fullt eierskap |
 
 Utviklerrollen står støtt, og selve håndverket flytter seg et lag opp. Jobben handler om å sette opp arkitekturen, grensene og kontrollene som holder modellen på plass fra første linje, slik at koden faktisk tåler videre utvikling.
 
 ## Hva du aldri må sette bort til KI
 
-Når rammene fungerer så godt som i denne workshopen, kan det være fristende å bruke oppsettet som en snarvei for å komme raskere i mål på innleveringer og eksamen uten å sette seg ordentlig inn i koden selv. Det er en felle som straffer seg hardt så snart du skal ut i jobb.
+Når rammene fungerer så godt som i denne workshopen, kan det være fristende å bruke oppsettet som en snarvei for å komme raskere i mål før en frist eller release uten å sette seg ordentlig inn i koden selv. Det er en felle som straffer seg hardt så snart noe ryker i produksjon.
 
 I foredraget [7 AI Skills You Actually Need](https://www.youtube.com/watch?v=q90cWKfItQU) peker Bri Kopecki hos IBM på skillet mellom å be om alternativer og å ta reelle faglige valg. Ber du en språkmodell gjøre en vanskelig avveining, lister den høflig opp argumenter på begge sider og legger seg trygt i midten fordi den er trent til å gjøre deg fornøyd. Modellen kan hjelpe deg å kartlegge muligheter, men du må selv lukke skjermen, velge retning og stå inne for konsekvensene i arkitektur, sikkerhet og datamodell.
 
-Verktøy og ferdige oppskrifter går raskt ut på dato, mens grunnforståelsen blir med deg videre. Du klarer heller ikke å fange opp når en agent gjetter med selvsikker tone hvis du mangler det faglige grunnlaget i bunn. Setter du bort selve forståelsen og valgene for å spare tid før en frist, har du i praksis automatisert deg selv ut av rommet. Hver eneste arbeidsgiver merker raskt i et teknisk intervju om du faktisk behersker faget på egen hånd eller bare har levert noe en agent har skrevet for deg.
+Verktøy og ferdige oppskrifter går raskt ut på dato, mens grunnforståelsen blir med deg videre. Du klarer heller ikke å fange opp når en agent gjetter med selvsikker tone hvis du mangler det faglige grunnlaget i bunn. Setter du bort selve forståelsen og valgene for å spare tid før en frist, har du i praksis automatisert deg selv ut av rommet. Både kolleger i code review og arbeidsgivere i tekniske intervjuer merker raskt om du faktisk behersker koden på egen hånd eller bare har levert noe en agent har skrevet for deg.
 
 Målet med modulene som følger er nettopp at du skal sitte i førersetet for arkitekturen og forstå hver eneste byggestein selv. I neste leksjon forker vi prosjektet til din egen GitHub konto så du har din egen arbeidsmappe klar.
